@@ -1,6 +1,6 @@
 {
 const $=i=>document.getElementById(i),eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
-const C={rose:['Rose poudré','#f58fb4'],rouge:['Rouge','#d81e4a'],noir:['Noir','#2a1420'],bordeaux:['Bordeaux','#8a1844']};
+const C={noir:['Noir','#1c1216'],bordeaux:['Bordeaux','#641030'],rouge:['Rouge','#a80f2c'],rose:['Rose poudré','#cf8f98']};
 const G={culottes:'Les Douces',ensembles:'Les Accordées',nuit:'Les Nocturnes',sexy:'Les Interdites'};
 const letters=['XS','S','M','L','XL'],bra=['S','M','L','XL'];
 const brief='M62 92Q150 112 238 92L234 122Q182 152 170 212Q150 222 130 212Q118 152 66 122Z';
@@ -13,11 +13,7 @@ const P=[
 {id:'nuisette',bow:[150,114],g:'nuit',n:'Nuisette',p:39,d:"Courte, à fines bretelles, avec un décolleté en V.",s:bra,f:['M100 66Q125 60 150 112Q175 60 200 66L204 118Q192 150 228 254Q150 276 72 254Q108 150 96 118Z'],l:'M100 66L108 22M200 66L192 22M102 132Q150 148 198 132'},
 {id:'body',bow:[150,152],g:'sexy',n:'Body en dentelle',p:45,d:"Décolleté plongeant et jambes très échancrées.",s:bra,lace:1,f:['M92 54Q120 52 150 148Q180 52 208 54Q214 100 196 140Q192 168 228 196Q178 214 164 262Q150 268 136 262Q122 214 72 196Q108 168 104 140Q86 100 92 54Z'],l:'M92 54L102 20M208 54L198 20M106 152Q150 166 194 152'},
 {id:'jarretelles',bow:[150,101],g:'sexy',n:'Ensemble porte-jarretelles',p:49,d:"Soutien-gorge, porte-jarretelles et string assortis.",s:bra,lace:1,f:[cups,'M84 150Q150 164 216 150L220 184Q150 198 80 184Z','M112 204Q150 214 188 204L158 238Q150 244 142 238Z'],l:'M56 66L70 24M244 66L230 24M94 185L84 268M122 190L118 268M178 190L182 268M206 185L216 268'}];
-const bow=(x,y)=>`<g transform="translate(${x} ${y})" fill="#fff" stroke="#d6346f" stroke-width="2" stroke-linejoin="round"><path d="M0 0C-8-14-24-12-22 0C-24 12-8 14 0 0C8-14 24-12 22 0C24 12 8 14 0 0"/><path fill="none" d="M-2 3l-8 18M2 3l8 18"/><circle r="4.5"/></g>`;
-const shapes=(p,c)=>{let g=p.f.map(d=>`<path d="${d}" fill="${C[c][1]}" stroke="#b8386a" stroke-opacity=".45" stroke-width="2"/>${p.lace?`<path d="${d}" fill="url(#lace)"/>`:''}<path d="${d}" fill="url(#sheen)" opacity=".45"/>`).join('')+`<path d="${p.l}" fill="none" stroke="${C[c][1]}" stroke-width="3" stroke-linecap="round"/>`;
-if(!p.three)g+=bow(...(p.bow||[150,110]));
-return p.three?[[-8,-26],[78,48],[-8,118]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.75)">${g}</g>`).join(''):g};
-const art=(p,c,cls='')=>`<svg class="${cls}" viewBox="0 0 300 300" role="img" aria-label="${p.n}, couleur ${C[c][0]}">${shapes(p,c)}</svg>`;
+const art=(p,c)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.n}, couleur ${C[c][0]} (photo à venir)"><image href="img/${c}.jpg" width="300" height="400" preserveAspectRatio="xMidYMid slice"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#e6d3ae" stroke-opacity=".55"/><text x="150" y="212" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="54" fill="#fff" style="paint-order:stroke" stroke="#1d0a12" stroke-opacity=".25" stroke-width="6">V</text><text x="150" y="362" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" letter-spacing="4" fill="#fff" stroke="#1d0a12" stroke-opacity=".45" stroke-width="3" style="paint-order:stroke">PHOTO À VENIR</text></svg>`;
 const pageCat=document.body.dataset.cat;const asked=new URLSearchParams(location.search).get('couleur');
 let color=Object.hasOwn(C,asked)?asked:'noir',cat=pageCat||'',cart=[],cur,size;
 try{const c=JSON.parse(localStorage.getItem('velga-cart-2'));if(Array.isArray(c))cart=c.filter(x=>P.some(p=>p.id===x.id&&p.s.includes(x.s))&&Object.hasOwn(C,x.c)&&Number.isInteger(x.q)&&x.q>0&&x.q<=10)}catch{}
@@ -54,7 +50,7 @@ const quizPage=(title,sub,choices)=>{$('quiz').innerHTML=`<div><div class="row">
 const pages={'':'boutique',culottes:'culottes',ensembles:'ensembles',nuit:'nuit',sexy:'tres-sexy'};
 const toShop=(g,c)=>{location.replace(pages[g]+'.html'+(c?'?couleur='+c:''))};
 let wanted='';
-const askCat=()=>quizPage("Ce soir, tu te sens plutôt…","Deux questions pour trouver ta pièce.",[['culottes','Douce','Envie de confort','culotte'],['ensembles','Coordonnée','Tout assorti','ensemble'],['nuit','Rêveuse','Pour la nuit','nuisette'],['sexy','Audacieuse','Envie d\'oser','body'],['','Curieuse','Montre-moi tout','lot3']].map(([g,n,d,id])=>`<button class="choice" data-quiz="cat" data-v="${g}"><span>${n}<small>${d}</small></span>${art(P.find(p=>p.id===id),'rose')}</button>`).join(''));
+const askCat=()=>quizPage("Ce soir, tu te sens plutôt…","Deux questions pour trouver ta pièce.",[['culottes','Douce','Envie de confort','rose'],['ensembles','Coordonnée','Tout assorti','noir'],['nuit','Rêveuse','Pour la nuit','rouge'],['sexy','Audacieuse','Envie d\'oser','bordeaux'],['','Curieuse','Montre-moi tout','ivoire']].map(([g,n,d,img])=>`<button class="choice" data-quiz="cat" data-v="${g}"><span>${n}<small>${d}</small></span><img src="img/${img}.jpg" alt=""></button>`).join(''));
 const askColor=()=>quizPage('Et ta couleur ?','Encore une.',Object.entries(C).map(([k,[n,h]])=>`<button class="choice" data-quiz="color" data-v="${k}">${n}<i style="background:${h}"></i></button>`).join(''));
 $('goQuiz').onclick=()=>{$('quiz').showModal();askCat()};
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-quiz]');if(!b)return;const {quiz,v}=b.dataset;
@@ -71,9 +67,5 @@ $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
 if(prefs.includes(k))prefs=prefs.filter(x=>x!==k);else prefs=[...prefs.filter(x=>!(k.startsWith('big')&&x.startsWith('big'))),k];
 apply();$('opts').querySelector(`[data-a=${k}]`).focus()});
 apply();
-const put=(id,html)=>{if($(id))$(id).innerHTML=html};
-put('herop',shapes(P[6],'rose'));
-put('tiles',[['culottes','culotte','rose','culottes','Culottes'],['ensembles','ensemble','rouge','ensembles','Ensembles'],['nuit','nuisette','bordeaux','nuit','Nuit'],['sexy','body','noir','tres-sexy','Très sexy']].map(([g,id,c,page,n])=>`<a class="chapter" href="${page}.html"><span class="arch">${art(P.find(p=>p.id===id),c)}</span><div><em>${G[g]}</em><span>${n}</span></div></a>`).join(''));
-put('lot',shapes(P[1],'rouge'));
 }
 addEventListener('pageshow',e=>{if(e.persisted)$('quiz').close()});

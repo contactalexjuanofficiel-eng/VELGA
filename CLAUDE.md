@@ -20,7 +20,7 @@ Le nom VELGA (disponibilité à vérifier sur data.inpi.fr, domaine et réseaux)
 - `worker/` : paiement Stripe Checkout en mode test et catalogue serveur (`catalog.js`). `npm test` vérifie qu'il correspond à la page.
 - Mise en ligne : voir `DEPLOIEMENT.md` (pas encore faite).
 
-Identité voulue par le propriétaire : propre à VELGA LINGERIE, ne copier aucun site (les sites envoyés en exemple ne servent que d'inspiration). Signature : le nœud et le ruban, les visuels en arche, les collections « Les Douces, Les Accordées, Les Nocturnes, Les Interdites », le bouton « Trouve ta Velga », tutoiement. Crème #fff6f1, cerise #b4123f, prune #3d0b20, roses pâles ; fond clair uniquement. Polices : Cormorant Garamond (titres), Jost (texte). Pas de fausse promo ni d'urgence inventée.
+Identité voulue par le propriétaire : haut de gamme et propre à VELGA LINGERIE, ne copier aucun site. Ivoire #f8f4f0, bordeaux profond #2a0815, champagne #c6a477 ; angles droits, filets fins, beaucoup d'air ; fond clair uniquement. Polices : Bodoni Moda (titres, comme le logo), Jost léger (texte). Collections « Les Douces, Les Accordées, Les Nocturnes, Les Interdites », bouton « Trouver ma Velga », tutoiement. Le propriétaire veut d'abord un site abouti, les produits ensuite : pas de dessins de vêtements ; visuels de satin originaux dans `public/img/` et cadres « Photo à venir » en attendant les vraies photos. Pas de fausse promo ni d'urgence inventée.
 
 ## Étapes
 1. **Fournisseur** : obtenir les vrais prix d'achat, frais de livraison vers la France, références, couleurs et tailles ; puis ajuster le catalogue avec l'accord du propriétaire.
