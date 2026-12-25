@@ -333,3 +333,10 @@ html #a11yBtn svg{width:22px;height:22px}
 html #a11yBtn::before{content:"";position:absolute;inset:-4px;border-radius:50%}
 html #a11yBtn::after{top:0;right:0;width:9px;height:9px}
 html body:has(.go:not(.away)) #a11yBtn{bottom:84px}
+html #a11yBtn{transition:transform .3s,opacity .3s,bottom .3s}
+html #a11yBtn.tuck:not(:focus-visible){transform:translateX(70px);opacity:0;pointer-events:none}
+/* « Trouver ma Velga » : un filet champagne se dessine sous le texte tant que la barre est visible. */
+.go:not(.away) button::after{content:"";position:absolute;left:50%;bottom:7px;width:min(190px,60%);height:1px;background:var(--gold);transform:translateX(-50%) scaleX(0);animation:filet 3.6s cubic-bezier(.65,0,.35,1) .6s infinite}
+@keyframes filet{0%{transform:translateX(-50%) scaleX(0);opacity:1}35%,70%{transform:translateX(-50%) scaleX(1);opacity:1}100%{transform:translateX(-50%) scaleX(1);opacity:0}}
+html.a11y-still .go button::after{animation:none;display:none}
+@media(prefers-reduced-motion:reduce){.go button::after{display:none}html #a11yBtn{transition:none}}

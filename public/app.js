@@ -307,3 +307,5 @@ menu.addEventListener('touchend',e=>{if(!from)return;const dx=e.changedTouches[0
 if($('menuQuiz'))$('menuQuiz').onclick=()=>{menu.close();$('quiz').showModal();askCat()};
 }
 }
+// Le bouton de l'assistante se range quand on descend la page et revient quand on remonte.
+{let last=scrollY;addEventListener('scroll',()=>{const y=Math.max(0,scrollY);if(Math.abs(y-last)<8)return;document.getElementById('a11yBtn')?.classList.toggle('tuck',y>last&&y>200);last=y},{passive:true})}
