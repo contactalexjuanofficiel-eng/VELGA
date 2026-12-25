@@ -350,3 +350,8 @@ html #menu nav em{grid-column:2;grid-row:1;line-height:1.25}
 html #menu nav em:only-child{grid-row:1/span 2}
 html #menu nav small{display:block;grid-column:2;grid-row:2;text-align:left;font-size:9px;line-height:1.4}
 html #menu nav{margin-top:4px}html #menu .menu-quiz{margin-top:12px}
+/* Bouton de Giulia : bulle de discussion, un coin moins arrondi. */
+html body #a11yBtn{width:46px;height:46px;min-height:46px;border:0;border-radius:50% 9px 50% 50%;background:var(--wine);color:#f8f4f0;box-shadow:0 8px 22px #14020855}
+html #a11yBtn svg{width:25px;height:25px}html #a11yBtn .trait{stroke:var(--wine)}
+html #a11yBtn::after{display:none}
+html.a11y-contrast body #a11yBtn{background:#000;color:#fff}html.a11y-contrast #a11yBtn .trait{stroke:#000}
