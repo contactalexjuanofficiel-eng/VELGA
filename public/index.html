@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>VELGA, lingerie</title>
+<link rel="icon" href="logo/velga-monogramme.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="logo/velga-monogramme.png">
 <meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="Boutique en ligne VELGA, lingerie pour femmes, de la culotte du quotidien aux ensembles sexy. Collections Quotidien, Séduction et Très sexy, fiches produit, couleurs, tailles et panier.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,7 +22,7 @@ button:hover,.btn:hover{border-color:var(--hot)}
 .strip{background:var(--hot);color:var(--on);text-align:center;font-size:13px;font-weight:700;padding:7px 12px}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px dashed var(--line)}
 header .in{display:flex;align-items:center;gap:22px;padding:8px 16px}
-.logo{font:700 36px/1.2 "Dancing Script",cursive;color:var(--hot);text-decoration:none;margin-right:auto}
+.logo{margin-right:auto;display:flex;align-items:center;min-height:52px}.logo img{display:block;height:52px;width:auto}
 header a:not(.logo){text-decoration:none;font-weight:700;padding:10px 0}@media(max-width:620px){header a:not(.logo){display:none}}
 .hero{background:radial-gradient(circle at 20% 20%,#ffd3e4 0 18%,transparent 40%),linear-gradient(160deg,#ffc2d9,#ffe4ee 55%,#f6d4f2);color:#4a1233;text-align:center}
 .hero .in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:30px 16px 46px}
@@ -44,7 +45,7 @@ header a:not(.logo){text-decoration:none;font-weight:700;padding:10px 0}@media(m
 #marque li{background:var(--card);border-radius:28px;padding:22px;text-align:center}#marque li b{display:block;font:700 28px "Dancing Script",cursive;color:var(--hot)}
 details{background:var(--card);border:2px solid var(--soft);border-radius:22px;margin-top:12px;padding:0 20px}summary{cursor:pointer;padding:14px 0;font-weight:700}details p{padding-bottom:16px}
 #aide .in{max-width:720px}#aide h2{margin-bottom:14px}
-footer{background:linear-gradient(160deg,#ffc2d9,#f6d4f2);color:#4a1233;text-align:center}footer strong{font:700 clamp(64px,18vw,130px)/1.1 "Dancing Script",cursive;color:#a8134e;display:block}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;font-weight:700}footer nav a{padding:10px 0}
+footer{background:linear-gradient(160deg,#ffc2d9,#f6d4f2);color:#4a1233;text-align:center}footer img{display:block;width:min(340px,80%);margin:0 auto 12px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;font-weight:700}footer nav a{padding:10px 0}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:30px;max-height:92dvh;overflow:auto;width:min(820px,calc(100% - 24px))}dialog::backdrop{background:#4a123399}
 .sheet{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:14px}.sheet>div{padding:12px;display:grid;gap:14px;align-content:center;text-align:center}@media(max-width:640px){.sheet{grid-template-columns:1fr}.shot{max-height:250px}}
 .price{font-size:22px}.sizes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.sizes button{min-width:48px;padding:8px}
@@ -57,7 +58,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:30
 <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#4a1233" stop-opacity=".4"/></linearGradient>
 </defs></svg>
 <div class="strip">Boutique en préparation : le paiement n'est pas encore ouvert</div>
-<header><div class="in"><a class="logo" href="#top">Velga</a><a href="#boutique">Boutique</a><a href="#marque">Collections</a><a href="#aide">Aide</a><button id="openCart">Panier (<span id="count">0</span>)</button></div></header>
+<header><div class="in"><a class="logo" href="#top"><picture><source srcset="logo/velga-mot-blanc.svg" media="(prefers-color-scheme: dark)"><img src="logo/velga-mot.svg" alt="Velga"></picture></a><a href="#boutique">Boutique</a><a href="#marque">Collections</a><a href="#aide">Aide</a><button id="openCart">Panier (<span id="count">0</span>)</button></div></header>
 <section class="hero" id="top"><div class="in"><div><span class="script">Nouvelle collection</span><h1>Jolis dessous, rien que pour toi</h1><p>De la petite culotte toute simple à l'ensemble le plus sexy.</p><a class="btn" href="#boutique">Je découvre</a></div><svg viewBox="30 0 240 290" aria-hidden="true" id="herop"></svg></div></section>
 <div class="scallop"></div>
 <section class="band" id="boutique"><div class="in"><span class="script">Fais-toi plaisir</span><h2>La boutique</h2><div class="pick" id="cats" role="group" aria-label="Choisir une collection"></div><div class="grid" id="grid"></div><p class="note">Prix provisoires, produits illustrés, couleurs et tailles à confirmer.</p></div></section>
@@ -67,7 +68,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:30
 <details><summary>Quand vais-je recevoir ma commande ?</summary><p>Le délai exact et les frais de livraison seront affichés avant le paiement.</p></details>
 <details><summary>Puis-je retourner un article ?</summary><p>Vous avez 14 jours après réception pour changer d'avis. Pour des raisons d'hygiène, un article scellé que vous avez descellé ne peut pas être repris. La garantie légale de conformité s'applique toujours.</p></details>
 <details><summary>Mentions légales</summary><p>À compléter avant l'ouverture : nom de l'entreprise, adresse, SIRET, e-mail, téléphone, hébergeur, médiateur de la consommation, conditions de vente et politique de confidentialité.</p></details></div></section>
-<footer class="band"><strong>Velga</strong><nav aria-label="Pied de page"><a href="#boutique">Boutique</a><a href="#marque">Collections</a><a href="#aide">Aide et mentions légales</a></nav></footer>
+<footer class="band"><img src="logo/velga-logo.svg" alt="Velga lingerie"><nav aria-label="Pied de page"><a href="#boutique">Boutique</a><a href="#marque">Collections</a><a href="#aide">Aide et mentions légales</a></nav></footer>
 <dialog id="prod" aria-label="Fiche produit"></dialog>
 <dialog id="cart" aria-label="Panier"><div><div class="row"><h2>Panier</h2><button data-close>Fermer</button></div><div id="lines"></div><div class="row price"><span>Total</span><span id="total"></span></div><p id="msg" role="status" hidden></p><button class="main" id="pay">Passer commande</button></div></dialog>
 
