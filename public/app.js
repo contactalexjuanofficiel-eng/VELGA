@@ -130,17 +130,32 @@ addEventListener('pageshow',e=>{if(e.persisted)$('menu').close()});
 const go=document.querySelector('.go');
 if(go&&'IntersectionObserver'in window){
 const seenZones=new Set(),zones=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seenZones.add(e.target):seenZones.delete(e.target));go.classList.toggle('away',seenZones.size>0)},{rootMargin:'-35% 0px 0px 0px'});
-document.querySelectorAll('.hero,footer').forEach(el=>zones.observe(el));
+document.querySelectorAll('.film,.hero,footer').forEach(el=>zones.observe(el));
 }
 
 // Fenêtres : animation à la fermeture, et pas d'anneau de focus sur « Fermer » à l'ouverture.
 for(const d of document.querySelectorAll('dialog')){
 const show=d.showModal,close=d.close;let timer;
 d.tabIndex=-1;
-d.showModal=()=>{clearTimeout(timer);d.classList.remove('closing');if(!d.open)show.call(d);if(document.activeElement?.hasAttribute('data-close'))d.focus()};
+let intro;d.showModal=()=>{clearTimeout(timer);d.classList.remove('closing');if(!d.open){d.classList.add('entering');clearTimeout(intro);intro=setTimeout(()=>d.classList.remove('entering'),1100);show.call(d)}if(document.activeElement?.hasAttribute('data-close'))d.focus()};
 d.close=()=>{if(!d.open||d.classList.contains('closing'))return;
 if(document.documentElement.classList.contains('a11y-still')||matchMedia('(prefers-reduced-motion:reduce)').matches)return close.call(d);
 d.classList.add('closing');timer=setTimeout(()=>{d.classList.remove('closing');close.call(d)},280)};
 d.addEventListener('cancel',e=>{e.preventDefault();d.close()});
 }
+
+// Film d'accueil : en boucle, sans son ; arrêté si les animations sont coupées.
+const film=$('film');
+if(film){
+const still=()=>document.documentElement.classList.contains('a11y-still')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+const obey=()=>{if(still()){film.autoplay=false;film.pause()}else film.play().catch(()=>{})};
+film.muted=true;new MutationObserver(obey).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+// iPhone en économie d'énergie : la lecture démarre au premier toucher.
+document.addEventListener('pointerdown',()=>{if(film.paused)obey()},{once:true});
+obey();
+}
+
+// Un article retiré du panier glisse vers la sortie avant de disparaître.
+$('lines').addEventListener('click',e=>{const b=e.target.closest('[data-q="-1"]');if(!b||b.dataset.ok||cart[b.dataset.i]?.q!==1||document.documentElement.classList.contains('a11y-still'))return;
+e.stopPropagation();const line=b.closest('.line');if(!line||line.classList.contains('leaving'))return;line.classList.add('leaving');setTimeout(()=>{b.dataset.ok='1';b.click()},260)});
 }
