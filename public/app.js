@@ -116,4 +116,13 @@ $('asForm').addEventListener('submit',e=>{e.preventDefault();const i=$('asInput'
 $('asChips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')send(e.target.textContent)});
 box.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t)return;for(const b of box.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b===t);$('asChat').hidden=t.dataset.tab!=='chat';$('asView').hidden=t.dataset.tab!=='view'});
 }
+
+// Menu à trois traits et compte (la connexion viendra plus tard).
+if($('menu')){
+$('openMenu').onclick=()=>$('menu').showModal();
+$('openAccount').onclick=()=>$('account').showModal();
+// replace : le bouton retour du téléphone ne repasse pas par le menu.
+$('menu').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();location.replace(a.href)}});
+addEventListener('pageshow',e=>{if(e.persisted)$('menu').close()});
+}
 }
