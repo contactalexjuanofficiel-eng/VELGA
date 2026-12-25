@@ -90,7 +90,7 @@ function mountDressing({products,colors,eur,addAll}){
       render(Math.min(i,pieces.length-1));
       return;
     }
-    // Ne pas reconstruire les contrôles sous le doigt lors d'un choix.
+    // Ne pas reconstruire les contrôles sous le doigt lors d’un choix.
     if(shade){
       pieces[i].c=shade;
       slot.querySelector('.sample img').src='img/'+shade+'.jpg';

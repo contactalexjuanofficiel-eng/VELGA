@@ -19,7 +19,7 @@ let selection=Object.hasOwn(C,asked)?asked:'noir',color,cat=pageCat||'',cart=[],
 const load=()=>{try{const c=JSON.parse(localStorage.getItem('velga-cart-2'));cart=!Array.isArray(c)?[]:c.filter(x=>P.some(p=>p.id===x.id&&p.s.includes(x.s))&&Object.hasOwn(C,x.c)&&Number.isInteger(x.q)&&x.q>0&&x.q<=10)}catch{}};load();
 const pick=()=>Object.keys(C).map(k=>`<button data-c="${k}" aria-pressed="${k===color}"><i style="background:${C[k][1]}"></i>${C[k][0]}</button>`).join('');
 const shop=()=>{if($('grid'))$('grid').innerHTML=P.filter(p=>!cat||p.g===cat).map(p=>`<button class="card" data-p="${p.id}">${art(p,selection)}<small>${G[p.g]}</small><h2>${p.n}</h2><b>${eur(p.p)}</b></button>`).join('')};
-const sheet=()=>{$('prod').innerHTML=`<div class="sheet"><button class="x" data-close aria-label="Fermer">Fermer</button>${art(cur,color,'shot')}<div><h2>${cur.n}</h2><span class="price">${eur(cur.p)}</span><p>${cur.d}</p><div class="pick" role="group" aria-label="Couleur">${pick()}</div><div class="sizes" role="group" aria-label="Taille">${cur.s.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div><p id="sizeHint" role="status">Les mesures de chaque taille seront indiquées avant l'ouverture.</p><button class="main add" data-add>Ajouter au panier</button></div></div>`};
+const sheet=()=>{$('prod').innerHTML=`<div class="sheet"><button class="x" data-close aria-label="Fermer">Fermer</button>${art(cur,color,'shot')}<div><h2>${cur.n}</h2><span class="price">${eur(cur.p)}</span><p>${cur.d}</p><div class="pick" role="group" aria-label="Couleur">${pick()}</div><div class="sizes" role="group" aria-label="Taille">${cur.s.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div><p id="sizeHint" role="status">Les mesures de chaque taille seront indiquées avant l’ouverture.</p><button class="main add" data-add>Ajouter au panier</button></div></div>`};
 const draw=()=>{try{localStorage.setItem('velga-cart-2',JSON.stringify(cart))}catch{}
 const g=x=>P.find(p=>p.id===x.id);$('count').textContent=cart.reduce((a,x)=>a+x.q,0);$('total').textContent=eur(cart.reduce((a,x)=>a+x.q*g(x).p,0));$('pay').disabled=!cart.length;$('pay').style.opacity=cart.length?1:.45;$('msg').hidden=true;
 $('lines').innerHTML=cart.map((x,i)=>`<div class="line">${art(g(x),x.c)}<div><b>${g(x).n}</b><br>${C[x.c][0]}, ${x.s}<div class="row"><span class="qty"><button data-q="-1" data-i="${i}" aria-label="Retirer un article : ${g(x).n}">−</button>${x.q}<button data-q="1" data-i="${i}" aria-label="Ajouter un article : ${g(x).n}">+</button></span><span>${eur(x.q*g(x).p)}</span></div></div></div>`).join('')||'<p>Ton panier est vide. Choisis une pièce dans la boutique.</p>'};
@@ -33,7 +33,7 @@ else if(d.q){const x=cart[d.i];x.q=Math.min(10,x.q+ +d.q);if(x.q<1)cart.splice(d
 else if('close'in d)b.closest('dialog').close();
 else if(b.id==='openCart')$('cart').showModal();
 else if(b.id==='pay')pay()});
-const closed="Le paiement n'est pas encore ouvert. Rien n'a été débité et aucune commande n'a été passée.";
+const closed="Le paiement n’est pas encore ouvert. Rien n’a été débité et aucune commande n’a été passée.";
 const pay=async()=>{const say=t=>{$('msg').textContent=t;$('msg').hidden=false};$('pay').disabled=true;
 try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:cart.map(x=>({id:x.id,color:x.c,size:x.s,quantity:x.q}))})});
 const j=await r.json();if(!r.ok||!j.url)return say(j.error||closed);location.assign(j.url)}
@@ -43,7 +43,7 @@ shop();draw();
 if($('coeurs')&&typeof mountHearts==='function')mountHearts({products:P,colors:C,eur,art});
 if($('looks')){
   mountDressing({products:P,colors:C,eur,addAll(items){
-    // Contrôler l'ensemble avant de modifier le panier, y compris les doublons.
+    // Contrôler l’ensemble avant de modifier le panier, y compris les doublons.
     load();
     const next=cart.map(line=>({...line}));
     for(const {id,c,s} of items){
@@ -186,7 +186,7 @@ if($('grid')&&Object.hasOwn(C,asked)&&Object.hasOwn(G,pageCat)){
     shop();
   });
 }
-// réglages d'accessibilité, mémorisés sur l'appareil
+// réglages d’accessibilité, mémorisés sur l’appareil
 const A={big1:'Texte plus grand',big2:'Texte très grand',contrast:'Contraste élevé',mono:'Sans couleurs',font:'Police lisible',space:'Texte aéré',links:'Liens soulignés',targets:'Gros boutons',still:'Sans animations'};
 let prefs=[];try{const v=JSON.parse(localStorage.getItem('velga-a11y'));if(Array.isArray(v))prefs=v.filter(k=>Object.hasOwn(A,k))}catch{}
 const apply=()=>{for(const k in A)document.documentElement.classList.toggle('a11y-'+k,prefs.includes(k));
@@ -213,13 +213,13 @@ if(count)new MutationObserver(()=>{count.classList.remove('bump');void count.off
 const box=document.getElementById('a11y');
 if(box){
 const opts=$('opts'),reset=$('a11yReset');
-$('a11yBtn').setAttribute('aria-label',"Parler à l'assistante et régler l'affichage");
+$('a11yBtn').setAttribute('aria-label',"Parler à l’assistante et régler l’affichage");
 box.setAttribute('aria-label','Assistante Giulia');
 box.innerHTML=`<div class="as"><div class="as-head"><span class="as-mono" aria-hidden="true">G</span><div class="as-name"><h2 tabindex="-1" autofocus>Giulia</h2><small>Assistante IA</small></div><button data-close>Fermer</button></div>
 <div class="as-tabs"><button data-tab="chat" aria-pressed="true">Discuter</button><button data-tab="view" aria-pressed="false">Affichage</button></div>
 <div id="asChat"><div class="as-log" id="asLog" role="log" aria-live="polite"></div><div class="as-chips" id="asChips"></div>
 <form id="asForm"><input id="asInput" aria-label="Ta question" placeholder="Pose ta question..." maxlength="500" autocomplete="off"><button class="main">Envoyer</button></form>
-<p class="as-note">Une IA peut se tromper. N'écris rien de personnel.</p></div>
+<p class="as-note">Une IA peut se tromper. N’écris rien de personnel.</p></div>
 <div id="asView" hidden></div></div>`;
 $('asView').append(opts,reset);
 const log=$('asLog');let talk=[],busy=false;
@@ -234,16 +234,16 @@ bubble('assistant',"Bonjour, je suis Giulia. Une question sur les pièces, les t
 talk.forEach(m=>bubble(m.role,m.content));
 const chips=['Aide-moi à choisir','Quelle taille prendre ?','La livraison ?','Les retours ?','Texte plus grand'];
 $('asChips').innerHTML=chips.map(c=>`<button type="button">${c}</button>`).join('');
-// Demandes d'affichage comprises sur place, sans appeler l'IA.
+// Demandes d’affichage comprises sur place, sans appeler l’IA.
 const commands=[[/r[ée]initialise|affichage normal/i,null],[/(texte|[ée]cris).*(tr[èe]s|encore).*(grand|gros)/i,'big2'],[/(texte|[ée]cris|police).*(grand|gros)|agrandi[sr]? (le|la|les)? ?(texte|[ée]criture|police|lettres)|^ *agrandis? *$/i,'big1'],[/(mets?|active|ajoute|plus de|fort|[ée]lev[ée]).*contraste|contraste (fort|[ée]lev[ée])|^ *contraste *$/i,'contrast'],[/sans couleur|noir et blanc/i,'mono'],[/(sans|arr[êe]te|coupe|stop).*(animation|bouge)/i,'still'],[/souligne/i,'links'],[/gros bouton/i,'targets'],[/police lisible/i,'font']];
 const off=[[/texte|[ée]criture|police|lettres/i,['big1','big2','font','space']],[/contraste/i,['contrast']],[/couleur|noir et blanc/i,['mono']],[/soulign/i,['links']],[/gros bouton/i,['targets']]];
 const command=q=>{
-if(/enl[èe]ve|d[ée]sactive|retire|supprime|remets?|plus petit|r[ée]duis|trop (grand|gros)/i.test(q)){const hit=off.find(([re])=>re.test(q));if(hit){prefs=prefs.filter(x=>!hit[1].includes(x));apply();return "C'est fait, le réglage est retiré."}}
+if(/enl[èe]ve|d[ée]sactive|retire|supprime|remets?|plus petit|r[ée]duis|trop (grand|gros)/i.test(q)){const hit=off.find(([re])=>re.test(q));if(hit){prefs=prefs.filter(x=>!hit[1].includes(x));apply();return "C’est fait, le réglage est retiré."}}
 const c=commands.find(([re])=>re.test(q));if(!c)return;const k=c[1];
 if(!k)prefs=[];else{if(k==='big1'||k==='big2')prefs=prefs.filter(x=>x!=='big1'&&x!=='big2');if(!prefs.includes(k))prefs.push(k)}
-apply();return k?"C'est fait. Pour revenir en arrière, ouvre « Affichage » ou écris « affichage normal ».":"C'est fait, l'affichage est revenu à la normale."};
-// Réponses de secours quand l'IA ne répond pas.
-const help=[[/taille/i,"Le guide des tailles n'est pas encore publié. Les culottes vont de XS à XL, les ensembles, nuisette et body de S à XL."],[/livr|d[ée]lai|exp[ée]di/i,"Les frais et le délai de livraison en France seront affichés avant le paiement. Ils ne sont pas encore fixés."],[/retour|rembours|[ée]change/i,"Tu as 14 jours après réception. Pour l'hygiène, un article scellé puis descellé n'est pas repris."],[/mati[èe]re|coton|dentelle|composition/i,"La composition exacte sera indiquée sur chaque fiche avant l'ouverture."],[/pai|carte|commande/i,"Le paiement n'est pas encore ouvert. Rien ne peut être débité pour le moment."],[/choisir|conseil|prix|combien|cadeau/i,"Touche « Trouver ma Velga » : deux questions et je te montre les pièces. Les prix vont de "+eur(Math.min(...P.map(p=>p.p)))+" à "+eur(Math.max(...P.map(p=>p.p)))+"."]];
+apply();return k?"C’est fait. Pour revenir en arrière, ouvre « Affichage » ou écris « affichage normal ».":"C’est fait, l’affichage est revenu à la normale."};
+// Réponses de secours quand l’IA ne répond pas.
+const help=[[/taille/i,"Le guide des tailles n’est pas encore publié. Les culottes vont de XS à XL, les ensembles, nuisette et body de S à XL."],[/livr|d[ée]lai|exp[ée]di/i,"Les frais et le délai de livraison en France seront affichés avant le paiement. Ils ne sont pas encore fixés."],[/retour|rembours|[ée]change/i,"Tu as 14 jours après réception. Pour l’hygiène, un article scellé puis descellé n’est pas repris."],[/mati[èe]re|coton|dentelle|composition/i,"La composition exacte sera indiquée sur chaque fiche avant l’ouverture."],[/pai|carte|commande/i,"Le paiement n’est pas encore ouvert. Rien ne peut être débité pour le moment."],[/choisir|conseil|prix|combien|cadeau/i,"Touche « Trouver ma Velga » : deux questions et je te montre les pièces. Les prix vont de "+eur(Math.min(...P.map(p=>p.p)))+" à "+eur(Math.max(...P.map(p=>p.p)))+"."]];
 const fallback=q=>(help.find(([re])=>re.test(q))||[0,"Je ne peux pas répondre pour le moment. La page Aide couvre la livraison, les retours et les matières."])[1];
 const send=async q=>{q=q.trim();if(!q||busy)return;bubble('user',q);keep('user',q);
 const done=command(q);if(done){say(done);keep('assistant',done);return}
@@ -264,7 +264,7 @@ $('menu').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.pre
 addEventListener('pageshow',e=>{if(e.persisted)$('menu').close()});
 }
 
-// La barre du bas laisse la place au film et à la photo d'accueil.
+// La barre du bas laisse la place au film et à la photo d’accueil.
 const go=document.querySelector('.go');
 if(go&&'IntersectionObserver'in window){
 const seenZones=new Set(),zones=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seenZones.add(e.target):seenZones.delete(e.target));toggle()},{rootMargin:'-35% 0px 0px 0px'});
@@ -272,7 +272,7 @@ function toggle(){go.classList.toggle('away',seenZones.size>0)}
 document.querySelectorAll('.hero,.conseil,#cercle').forEach(el=>zones.observe(el));
 }
 
-// Fenêtres : animation à la fermeture, et pas d'anneau de focus sur « Fermer » à l'ouverture.
+// Fenêtres : animation à la fermeture, et pas d’anneau de focus sur « Fermer » à l’ouverture.
 for(const d of document.querySelectorAll('dialog')){
 const show=d.showModal,close=d.close;let timer;
 d.tabIndex=-1;
@@ -292,14 +292,14 @@ const reload=()=>{load();draw()};
 addEventListener('pageshow',e=>{if(e.persisted)reload()});
 addEventListener('storage',e=>{if(e.key==='velga-cart-2')reload()});
 
-// Essai des animations d'accueil (?anim=2 ou 3), à retirer une fois le choix fait.
+// Essai des animations d’accueil (?anim=2 ou 3), à retirer une fois le choix fait.
 const anim=new URLSearchParams(location.search).get('anim');
 if(anim==='2'||anim==='3')document.querySelector('.hero')?.classList.add('a'+anim);
 
 // En-tête : il se resserre quand on descend (deux seuils pour éviter les tremblements).
 const head=document.querySelector('header');
 if(head){const fit=()=>{if(scrollY>90)head.classList.add('small');else if(scrollY<20)head.classList.remove('small')};addEventListener('scroll',fit,{passive:true});fit()}
-// L'onglet de la collection ouverte reste visible sur les petits écrans.
+// L’onglet de la collection ouverte reste visible sur les petits écrans.
 const tab=document.querySelector('.tabs [aria-current]');
 if(tab)tab.parentNode.scrollLeft=tab.offsetLeft-(tab.parentNode.clientWidth-tab.offsetWidth)/2;
 const menu=$('menu');

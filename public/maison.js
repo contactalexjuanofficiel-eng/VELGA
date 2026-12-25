@@ -30,7 +30,7 @@
     observer.observe(stage);
   }
 
-  // Satin : champ de hauteurs amorti. L'éclairage suit les plis et le passage du doigt.
+  // Satin : champ de hauteurs amorti. L’éclairage suit les plis et le passage du doigt.
   const canvas=document.getElementById('satin');
   const ctx=canvas.getContext('2d',{alpha:false});
   if(!ctx)return;
