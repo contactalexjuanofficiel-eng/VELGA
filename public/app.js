@@ -134,7 +134,7 @@ const go=document.querySelector('.go');
 if(go&&'IntersectionObserver'in window){
 const seenZones=new Set(),zones=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seenZones.add(e.target):seenZones.delete(e.target));toggle()},{rootMargin:'-35% 0px 0px 0px'});
 function toggle(){go.classList.toggle('away',seenZones.size>0)}
-document.querySelectorAll('.film,.cta').forEach(el=>zones.observe(el));
+document.querySelectorAll('.hero').forEach(el=>zones.observe(el));
 }
 
 // Fenêtres : animation à la fermeture, et pas d'anneau de focus sur « Fermer » à l'ouverture.
@@ -148,16 +148,6 @@ d.classList.add('closing');timer=setTimeout(()=>{d.classList.remove('closing');c
 d.addEventListener('cancel',e=>{e.preventDefault();d.close()});
 }
 
-// Film d'accueil : en boucle, sans son ; arrêté si les animations sont coupées.
-const film=$('film');
-if(film){
-const still=()=>document.documentElement.classList.contains('a11y-still')||matchMedia('(prefers-reduced-motion:reduce)').matches;
-const obey=()=>{if(still()){film.autoplay=false;film.pause()}else film.play().catch(()=>{})};
-film.muted=true;new MutationObserver(obey).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-// iPhone en économie d'énergie : la lecture démarre au premier toucher.
-document.addEventListener('pointerdown',()=>{if(film.paused)obey()},{once:true});
-obey();
-}
 
 // Un article retiré du panier glisse vers la sortie avant de disparaître.
 $('lines').addEventListener('click',e=>{const b=e.target.closest('[data-q="-1"]');if(!b||b.dataset.ok||cart[b.dataset.i]?.q!==1||document.documentElement.classList.contains('a11y-still'))return;
@@ -166,4 +156,8 @@ e.stopPropagation();const line=b.closest('.line');if(!line||line.classList.conta
 const reload=()=>{load();draw()};
 addEventListener('pageshow',e=>{if(e.persisted)reload()});
 addEventListener('storage',e=>{if(e.key==='velga-cart-2')reload()});
+
+// Légère profondeur : la photo descend moins vite que la page.
+const top1=document.querySelector('.hero .silk');
+if(top1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{const off=document.documentElement.classList.contains('a11y-still');top1.style.translate=off||scrollY>innerHeight*1.2?'':`0 ${scrollY*.18}px`},{passive:true});
 }
