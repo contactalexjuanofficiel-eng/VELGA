@@ -1,9 +1,11 @@
-# VELGA
-Boutique en ligne Dropshipping
+# VELGA LINGERIE
 
-Lingerie pour femmes, de la culotte simple aux ensembles sexy, sans stock (expédition par le fournisseur).
+Boutique de lingerie pour femmes, sans stock (expédition par le fournisseur).
+En ligne : https://velga.contact-alexjuanofficiel.workers.dev (chaque envoi sur `main` la met à jour).
 
-- `public/index.html` : la boutique (dans `public/`)
-- `CLAUDE.md` : contexte, règles et étapes à suivre pour Claude Code
+- `public/` : les pages (accueil, collections, Dressing, aide), styles et scripts
+- `worker/` : paiement Stripe en mode test, assistante Giulia, cercle privé (e-mails)
+- `test/` : `npm test`
+- `CLAUDE.md` : contexte et règles
 
-État : maquette fonctionnelle. Le paiement n'est pas ouvert et les prix sont indicatifs.
+État : boutique en préparation. Le paiement et les inscriptions au cercle sont fermés, les prix sont provisoires.

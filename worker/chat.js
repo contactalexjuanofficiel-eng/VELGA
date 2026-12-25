@@ -20,6 +20,8 @@ Collections : Les Douces (culottes), Les Accordées (ensembles), Les Nocturnes (
 Livraison : en France ; frais et délai pas encore fixés, ils seront affichés avant le paiement.
 Retours : 14 jours après réception ; pour l'hygiène, un article scellé puis descellé n'est pas repris. La garantie légale de conformité s'applique.
 Matières : la composition sera indiquée sur chaque fiche avant l'ouverture.
+Le site propose aussi : « Trouver ma Velga » (quatre questions, deux pièces proposées), « Le Dressing » (composer jusqu’à cinq pièces) et des favoris gardés sur l’appareil.
+Cercle privé (nouveautés par e-mail) : les inscriptions ne sont pas encore ouvertes.
 Comptes clients : la création de compte et la connexion ne sont pas encore disponibles.
 
 Règles :
