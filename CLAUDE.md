@@ -20,7 +20,7 @@ Le nom VELGA (disponibilité à vérifier sur data.inpi.fr, domaine et réseaux)
 - `worker/` : paiement Stripe Checkout en mode test et catalogue serveur (`catalog.js`). `npm test` vérifie qu'il correspond à la page.
 - Mise en ligne : voir `DEPLOIEMENT.md` (pas encore faite).
 
-Style voulu par le propriétaire : girly, avec une structure de grande marque de lingerie (inspiration sans copie), tutoiement. Nom de la marque : VELGA LINGERIE. Logo : « VELGA » en majuscules Bodoni avec « LINGERIE » dessous (`public/logo/`). Couleurs : framboise #c2185b, rose pâle, prune #2a0f1e. Polices : Bodoni Moda (titres), Jost (texte). Pas de fausse promo ni d'urgence inventée.
+Identité voulue par le propriétaire : propre à VELGA LINGERIE, ne copier aucun site (les sites envoyés en exemple ne servent que d'inspiration). Signature : le nœud et le ruban, les visuels en arche, les collections « Les Douces, Les Accordées, Les Nocturnes, Les Interdites », le bouton « Trouve ta Velga », tutoiement. Crème #fff6f1, cerise #b4123f, prune #3d0b20, roses pâles ; fond clair uniquement. Polices : Cormorant Garamond (titres), Jost (texte). Pas de fausse promo ni d'urgence inventée.
 
 ## Étapes
 1. **Fournisseur** : obtenir les vrais prix d'achat, frais de livraison vers la France, références, couleurs et tailles ; puis ajuster le catalogue avec l'accord du propriétaire.

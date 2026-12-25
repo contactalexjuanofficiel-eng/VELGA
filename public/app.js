@@ -1,7 +1,7 @@
 {
 const $=i=>document.getElementById(i),eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 const C={rose:['Rose poudré','#f58fb4'],rouge:['Rouge','#d81e4a'],noir:['Noir','#2a1420'],bordeaux:['Bordeaux','#8a1844']};
-const G={culottes:'Culottes',ensembles:'Ensembles',nuit:'Nuit',sexy:'Très sexy'};
+const G={culottes:'Les Douces',ensembles:'Les Accordées',nuit:'Les Nocturnes',sexy:'Les Interdites'};
 const letters=['XS','S','M','L','XL'],bra=['S','M','L','XL'];
 const brief='M62 92Q150 112 238 92L234 122Q182 152 170 212Q150 222 130 212Q118 152 66 122Z';
 const cups='M56 66Q100 50 140 92L150 100L160 92Q200 50 244 66Q238 122 188 122Q166 120 150 104Q134 120 112 122Q62 122 56 66Z';
@@ -50,12 +50,12 @@ const sync=()=>{const open=!!document.querySelector('dialog[open]');if(open&&!pu
 new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
 addEventListener('popstate',()=>{if(pushed){pushed=false;document.querySelectorAll('dialog[open]').forEach(x=>x.close())}});
 // mini quiz : envie, puis couleur
-const quizPage=(title,sub,choices)=>{$('quiz').innerHTML=`<div><div class="row"><button data-quiz="skip">Passer le quiz</button><button data-close>Fermer</button></div><p>${sub}</p><h2>${title}</h2>${choices}</div>`;$('quiz').querySelector('.choice').focus()};
+const quizPage=(title,sub,choices)=>{$('quiz').innerHTML=`<div><div class="row"><button data-quiz="skip">Tout voir</button><button data-close>Fermer</button></div><p>${sub}</p><h2>${title}</h2>${choices}</div>`;$('quiz').querySelector('.choice').focus()};
 const pages={'':'boutique',culottes:'culottes',ensembles:'ensembles',nuit:'nuit',sexy:'tres-sexy'};
 const toShop=(g,c)=>{location.replace(pages[g]+'.html'+(c?'?couleur='+c:''))};
 let wanted='';
-const askCat=()=>quizPage("Qu'est-ce que tu cherches aujourd'hui ?","C'est parti, ce sera rapide.",[['culottes','Culottes','culotte'],['ensembles','Ensembles','ensemble'],['nuit','Nuit','nuisette'],['sexy','Très sexy','body'],['','Je regarde juste','lot3']].map(([g,n,id])=>`<button class="choice" data-quiz="cat" data-v="${g}">${n}${art(P.find(p=>p.id===id),'rose')}</button>`).join(''));
-const askColor=()=>quizPage('Quelle couleur te fait envie ?','Dernière question.',Object.entries(C).map(([k,[n,h]])=>`<button class="choice" data-quiz="color" data-v="${k}">${n}<i style="background:${h}"></i></button>`).join(''));
+const askCat=()=>quizPage("Ce soir, tu te sens plutôt…","Deux questions pour trouver ta pièce.",[['culottes','Douce','Envie de confort','culotte'],['ensembles','Coordonnée','Tout assorti','ensemble'],['nuit','Rêveuse','Pour la nuit','nuisette'],['sexy','Audacieuse','Envie d\'oser','body'],['','Curieuse','Montre-moi tout','lot3']].map(([g,n,d,id])=>`<button class="choice" data-quiz="cat" data-v="${g}"><span>${n}<small>${d}</small></span>${art(P.find(p=>p.id===id),'rose')}</button>`).join(''));
+const askColor=()=>quizPage('Et ta couleur ?','Encore une.',Object.entries(C).map(([k,[n,h]])=>`<button class="choice" data-quiz="color" data-v="${k}">${n}<i style="background:${h}"></i></button>`).join(''));
 $('goQuiz').onclick=()=>{$('quiz').showModal();askCat()};
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-quiz]');if(!b)return;const {quiz,v}=b.dataset;
 if(quiz==='color')toShop(wanted,v);else if(quiz==='cat'&&v){wanted=v;askColor()}else toShop('')});
@@ -73,7 +73,7 @@ apply();$('opts').querySelector(`[data-a=${k}]`).focus()});
 apply();
 const put=(id,html)=>{if($(id))$(id).innerHTML=html};
 put('herop',shapes(P[6],'rose'));
-put('tiles',[['culottes','culotte','rouge','culottes'],['ensembles','ensemble','noir','ensembles'],['nuit','nuisette','rose','nuit'],['sexy','body','bordeaux','tres-sexy']].map(([g,id,c,page])=>`<a href="${page}.html">${art(P.find(p=>p.id===id),c)}<span>${G[g]}</span></a>`).join(''));
+put('tiles',[['culottes','culotte','rose','culottes','Culottes'],['ensembles','ensemble','rouge','ensembles','Ensembles'],['nuit','nuisette','bordeaux','nuit','Nuit'],['sexy','body','noir','tres-sexy','Très sexy']].map(([g,id,c,page,n])=>`<a class="chapter" href="${page}.html"><span class="arch">${art(P.find(p=>p.id===id),c)}</span><div><em>${G[g]}</em><span>${n}</span></div></a>`).join(''));
 put('lot',shapes(P[1],'rouge'));
 }
 addEventListener('pageshow',e=>{if(e.persisted)$('quiz').close()});

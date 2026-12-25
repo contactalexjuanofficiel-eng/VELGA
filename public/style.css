@@ -2,7 +2,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#170a11);--ink:light-dark(#2a0f1e,#fbeaf1);--tile:light-dark(#f8f3f5,#f6dde7);--blush:light-dark(#ffdde9,#3a1528);--line:light-dark(#e9dbe1,#4a2337);--hot:light-dark(#c2185b,#ff8fbb)}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:120px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Cormorant Garamond",Didot,Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4.5vw,42px);text-transform:uppercase;letter-spacing:.04em;text-align:center}p{margin:0;max-width:62ch}a{color:inherit}[hidden]{display:none!important}
 button,.btn{font:500 14px Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:inherit;cursor:pointer;min-height:48px;border:1px solid var(--ink);background:none;padding:12px 24px;border-radius:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -19,13 +19,13 @@ header nav{display:flex;justify-content:safe center;gap:clamp(14px,3.5vw,28px);o
 header nav a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:12px 0}
 .hero{background:radial-gradient(ellipse at 75% 30%,#8a1844,transparent 65%),#2a0f1e;color:#fff;text-align:center;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:36px 16px 56px;min-height:min(600px,76vh)}
-.hero em{font:italic 500 28px "Bodoni Moda",serif;color:#ffc2d9}.hero h1{font-size:clamp(46px,9vw,92px);text-transform:uppercase;letter-spacing:.03em;margin:6px 0 14px}
+.hero em{font:italic 500 28px "Cormorant Garamond",serif;color:#ffc2d9}.hero h1{font-size:clamp(46px,9vw,92px);text-transform:uppercase;letter-spacing:.03em;margin:6px 0 14px}
 .hero p{margin:0 auto 24px;max-width:30ch;color:#ffe6f0}.hero .btn{background:#fff;border-color:#fff;color:#2a0f1e;min-width:220px}
 .hero svg{width:100%;max-width:420px;margin:auto;filter:drop-shadow(0 20px 30px #0008)}
 @media(max-width:700px){.hero .in{grid-template-columns:1fr;gap:0;min-height:0;padding-top:12px}.hero svg{max-width:300px}}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}@media(max-width:800px){.tiles{grid-template-columns:1fr 1fr}}
 .tiles a{background:var(--tile);color:#2a0f1e;text-decoration:none;text-align:center;padding:8px 8px 20px}.tiles svg{display:block;width:100%}
-.tiles span{font:500 clamp(19px,2.6vw,27px) "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:.03em}
+.tiles span{font:500 clamp(19px,2.6vw,27px) "Cormorant Garamond",serif;text-transform:uppercase;letter-spacing:.03em}
 .pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.pick button{border-color:var(--line);padding:10px 16px;display:inline-flex;gap:8px;align-items:center}
 .pick [aria-pressed=true],.sizes [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .pick i{width:16px;height:16px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px var(--line)}
@@ -39,7 +39,7 @@ header nav a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-de
 .duo{background:var(--blush)}.duo .in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px;text-align:center}@media(max-width:700px){.duo .in{grid-template-columns:1fr}}
 .duo svg{width:100%;max-width:320px;margin:auto}.duo p{margin:14px auto 22px}
 .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}@media(max-width:700px){.perks{grid-template-columns:1fr}}
-.perks b{display:block;font:500 20px "Bodoni Moda",serif;text-transform:uppercase;margin-bottom:6px}.perks p{margin:auto}
+.perks b{display:block;font:500 20px "Cormorant Garamond",serif;text-transform:uppercase;margin-bottom:6px}.perks p{margin:auto}
 #aide .in{max-width:760px}#aide h2{margin-bottom:24px}details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:500}details p{padding-bottom:18px}
 footer{background:#2a0f1e;color:#fff;text-align:center;padding:48px 16px 40px}footer img{width:min(230px,70%);display:block;margin:0 auto 30px}
 footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:760px;margin:auto}@media(max-width:600px){footer .cols{grid-template-columns:1fr}}
@@ -79,3 +79,29 @@ html.a11y-contrast .logo img{filter:brightness(0)}html.a11y-mono dialog{filter:g
 @media(max-width:640px){.shot{max-height:30dvh}.sheet>div{padding:18px;gap:12px}}
 header nav a[aria-current]{border-bottom:2px solid var(--hot);font-weight:600}
 .head{padding:44px 16px 0;text-align:center}.head h1{font-size:clamp(34px,7vw,60px);text-transform:uppercase;letter-spacing:.04em}.head p{margin:10px auto 0;opacity:.8}
+
+/* Identité VELGA LINGERIE : le ruban, les arches, crème et cerise. Fond clair pour tout le monde. */
+:root{color-scheme:light;--bg:#fff6f1;--ink:#3d0b20;--tile:#ffe3e8;--blush:#ffd3dc;--line:#f1c3cd;--hot:#b4123f}
+h1,h2,.hero em,.chapter em,#quiz h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;text-transform:none;letter-spacing:0}
+.strip{background:var(--hot)}
+button,.btn{border-radius:999px;border-color:var(--hot);letter-spacing:.08em}.main{background:var(--hot);border-color:var(--hot);color:#fff}
+.pick [aria-pressed=true],.sizes [aria-pressed=true],#a11y .opts [aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+header{border:0}
+.ribbon{display:block;width:100%;height:34px;color:var(--hot)}
+.hero{background:none;color:var(--ink)}.hero .in{display:block;min-height:0;padding:44px 20px 20px;text-align:center}
+.hero .emblem{filter:none;width:88px;height:70px;display:block;margin:0 auto 8px;color:var(--hot)}
+.hero h1{font-size:clamp(52px,13vw,112px);font-style:italic;line-height:.95;margin:0 auto 18px;max-width:12ch;color:var(--hot)}
+.hero p{color:var(--ink);font-size:18px}.hero .btn{background:var(--hot);border-color:var(--hot);color:#fff;min-width:240px}
+.chapters{max-width:900px;margin:auto;padding:10px 16px 50px;display:grid;gap:18px}
+.chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px;text-decoration:none}
+.chapter:nth-child(even) .arch{order:2}.chapter:nth-child(even) div{text-align:right}
+.arch{background:var(--tile);border-radius:999px 999px 20px 20px;padding:26px 8px 8px}.arch svg{display:block;width:100%}
+.chapter em{display:block;font-size:clamp(30px,6vw,54px);font-style:italic;line-height:1;color:var(--hot)}.chapter span{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}
+.card svg{border-radius:999px 999px 18px 18px}.card{text-align:center;align-items:center}.shot,.line svg{border-radius:999px 999px 14px 14px}
+.head h1{font-style:italic;text-transform:none;letter-spacing:0;font-size:clamp(46px,11vw,84px);color:var(--hot)}
+.duo{background:var(--blush);border-radius:36px;max-width:1000px;margin:0 16px}@media(min-width:1040px){.duo{margin:0 auto}}
+dialog{border-radius:28px}#cart{border-radius:28px 0 0 28px}#quiz{border-radius:0}
+.go{border:0}.go button{background:var(--hot);border-color:var(--hot);color:#fff;text-transform:none;font:italic 600 22px "Cormorant Garamond",Georgia,serif;letter-spacing:.02em}
+.choice{border-radius:999px 24px 24px 999px;flex-direction:row-reverse;justify-content:flex-end;gap:18px;text-transform:none;letter-spacing:0;padding:8px 20px 8px 8px;font:italic 600 26px "Cormorant Garamond",Georgia,serif}
+.choice svg{background:#fff;border-radius:50%;padding:8px}.choice i{margin:0 0 0 14px}.choice small{display:block;font:400 13px Jost,sans-serif;font-style:normal;letter-spacing:.04em}
+footer{background:var(--ink);border-radius:36px 36px 0 0;margin-top:50px}
