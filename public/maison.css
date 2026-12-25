@@ -125,7 +125,7 @@ html.a11y-contrast .conseil{background:white}
 @media(max-width:740px){
  .conseil,.recit{grid-template-columns:1fr}
  .conseil img{aspect-ratio:16/10}
- .papier{min-height:unset;aspect-ratio:1.55;grid-row:1}
+ .papier{width:100%;min-height:unset;aspect-ratio:1.55;grid-row:1}
  .recit{margin-top:52px}
  .texte p,#cercle>p{font-size:16px}
 }
