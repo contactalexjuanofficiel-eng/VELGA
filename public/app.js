@@ -18,7 +18,7 @@ const pageCat=document.body.dataset.cat;const asked=new URLSearchParams(location
 let color=Object.hasOwn(C,asked)?asked:'noir',cat=pageCat||'',cart=[],cur,size;
 const load=()=>{try{const c=JSON.parse(localStorage.getItem('velga-cart-2'));cart=!Array.isArray(c)?[]:c.filter(x=>P.some(p=>p.id===x.id&&p.s.includes(x.s))&&Object.hasOwn(C,x.c)&&Number.isInteger(x.q)&&x.q>0&&x.q<=10)}catch{}};load();
 const pick=()=>Object.keys(C).map(k=>`<button data-c="${k}" aria-pressed="${k===color}"><i style="background:${C[k][1]}"></i>${C[k][0]}</button>`).join('');
-const shop=()=>{if($('grid'))$('grid').innerHTML=P.filter(p=>!cat||p.g===cat).map(p=>`<button class="card" data-p="${p.id}">${art(p,color)}<small>${G[p.g]}</small><h3>${p.n}</h3><b>${eur(p.p)}</b></button>`).join('')};
+const shop=()=>{if($('grid'))$('grid').innerHTML=P.filter(p=>!cat||p.g===cat).map(p=>`<button class="card" data-p="${p.id}">${art(p,color)}<small>${G[p.g]}</small><h2>${p.n}</h2><b>${eur(p.p)}</b></button>`).join('')};
 const sheet=()=>{$('prod').innerHTML=`<div class="sheet"><button class="x" data-close aria-label="Fermer">Fermer</button>${art(cur,color,'shot')}<div><h2>${cur.n}</h2><span class="price">${eur(cur.p)}</span><p>${cur.d}</p><div class="pick" role="group" aria-label="Couleur">${pick()}</div><div class="sizes" role="group" aria-label="Taille">${cur.s.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div><p id="sizeHint" role="status">Les mesures de chaque taille seront indiquées avant l'ouverture.</p><button class="main add" data-add>Ajouter au panier</button></div></div>`};
 const draw=()=>{try{localStorage.setItem('velga-cart-2',JSON.stringify(cart))}catch{}
 const g=x=>P.find(p=>p.id===x.id);$('count').textContent=cart.reduce((a,x)=>a+x.q,0);$('total').textContent=eur(cart.reduce((a,x)=>a+x.q*g(x).p,0));$('pay').disabled=!cart.length;$('pay').style.opacity=cart.length?1:.45;$('msg').hidden=true;
@@ -164,4 +164,18 @@ addEventListener('storage',e=>{if(e.key==='velga-cart-2')reload()});
 // Essai des animations d'accueil (?anim=2 ou 3), à retirer une fois le choix fait.
 const anim=new URLSearchParams(location.search).get('anim');
 if(anim==='2'||anim==='3')document.querySelector('.hero')?.classList.add('a'+anim);
+
+// En-tête : il se resserre quand on descend (deux seuils pour éviter les tremblements).
+const head=document.querySelector('header');
+if(head){const fit=()=>{if(scrollY>90)head.classList.add('small');else if(scrollY<20)head.classList.remove('small')};addEventListener('scroll',fit,{passive:true});fit()}
+// L'onglet de la collection ouverte reste visible sur les petits écrans.
+const tab=document.querySelector('.tabs [aria-current]');
+if(tab)tab.parentNode.scrollLeft=tab.offsetLeft-(tab.parentNode.clientWidth-tab.offsetWidth)/2;
+const menu=$('menu');
+if(menu){
+// Glisser le menu vers la gauche le ferme.
+let from=null;menu.addEventListener('touchstart',e=>{from=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+menu.addEventListener('touchend',e=>{if(!from)return;const dx=e.changedTouches[0].clientX-from[0],dy=e.changedTouches[0].clientY-from[1];from=null;if(dx<-60&&Math.abs(dy)<50)menu.close()},{passive:true});
+if($('menuQuiz'))$('menuQuiz').onclick=()=>{menu.close();$('quiz').showModal();askCat()};
+}
 }

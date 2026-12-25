@@ -42,3 +42,5 @@ Identité voulue par le propriétaire : haut de gamme et propre à VELGA LINGERI
 - Pas de cosmétiques sans dossier réglementaire (personne responsable, notification CPNP).
 - Conserver les 14 jours de rétractation et afficher prix, livraison et délai avant le paiement.
 - Vérifier chaque changement en largeur 390 px, en thème clair et sombre.
+
+- Navigation : les onglets des collections (`.tabs`), le menu et le lien « Collection suivante » sont recopiés dans chaque page HTML ; toute modification va partout.
