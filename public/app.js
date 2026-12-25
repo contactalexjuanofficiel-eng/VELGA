@@ -292,9 +292,6 @@ const reload=()=>{load();draw()};
 addEventListener('pageshow',e=>{if(e.persisted)reload()});
 addEventListener('storage',e=>{if(e.key==='velga-cart-2')reload()});
 
-// Essai des animations d’accueil (?anim=2 ou 3), à retirer une fois le choix fait.
-const anim=new URLSearchParams(location.search).get('anim');
-if(anim==='2'||anim==='3')document.querySelector('.hero')?.classList.add('a'+anim);
 
 // En-tête : il se resserre quand on descend (deux seuils pour éviter les tremblements).
 const head=document.querySelector('header');
