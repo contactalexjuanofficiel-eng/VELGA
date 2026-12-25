@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="dressing.css">
+<link rel="stylesheet" href="dressing.css?v=2">
 </head><body data-cat="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <pattern id="lace" width="22" height="22" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e8cfa6" stroke-opacity=".34" stroke-width=".7"><path d="M11 2q5 4 0 9q-5-5 0-9M11 20q5-4 0-9q-5 5 0 9M2 11q4-5 9 0q-5 5-9 0M20 11q-4-5-9 0q5 5 9 0"/><circle cx="0" cy="0" r="3.4"/><circle cx="22" cy="0" r="3.4"/><circle cx="0" cy="22" r="3.4"/><circle cx="22" cy="22" r="3.4"/></g></pattern>
@@ -20,21 +20,21 @@
 <nav class="tabs" aria-label="Collections"><a href="boutique.html">Tout</a><a href="culottes.html">Douces</a><a href="ensembles.html">Accordées</a><a href="nuit.html">Nocturnes</a><a href="tres-sexy.html">Interdites</a></nav>
 </header>
 <main id="top" class="atelier">
-  <div class="head"><h1>Le Dressing</h1><p>Choisis tes pièces, accorde les couleurs et ajuste chaque taille.</p></div>
+  <div class="head"><h1>Le Dressing</h1><p>Choisis une couleur et une taille pour chaque pièce.</p></div>
   <div class="fitting">
     <section class="pairing" aria-label="Ma composition">
       <div id="looks"></div>
       <button id="another">Ajouter une pièce</button>
     </section>
-    <section class="adjust" aria-label="Personnaliser la pièce">
-      <div id="fittings"></div>
+    <section class="adjust" aria-label="Résumé de la composition">
       <div class="sum"><span>Total hors livraison</span><strong id="lookTotal" aria-live="polite"></strong></div>
-      <button class="main" id="lookCart">Tout ajouter au panier</button>
+      <p id="sizeProgress" role="status"></p>
+      <p id="lookStatus" role="status"></p>
+      <button class="main" id="lookCart" aria-describedby="sizeProgress lookStatus">Choisir les tailles</button>
       <div class="remember">
         <button id="keepLook">Enregistrer sur cet appareil</button>
         <button id="forgetLook" hidden>Effacer la sauvegarde</button>
       </div>
-      <p id="lookStatus" role="status"></p>
       <p class="note">Aperçu des couleurs. Photos à venir. Prix et tailles provisoires.</p>
     </section>
   </div>
@@ -51,6 +51,6 @@
 <dialog id="cart" aria-label="Panier"><div><div class="row"><h2>Panier</h2><button data-close>Fermer</button></div><div id="lines"></div><div class="row price"><span>Total</span><span id="total"></span></div><p><small>Hors livraison, frais affichés avant le paiement.</small></p><p id="msg" role="status" hidden></p><p class="soon-pay">Le paiement n'est pas encore ouvert.</p><button class="main" id="pay">Passer commande</button><button data-close>Continuer mes achats</button></div></dialog>
 <dialog id="menu" aria-label="Menu"><div><div class="row"><span class="kicker">Menu</span><button data-close>Fermer</button></div><nav aria-label="Pages"><a href="index.html" style="--i:0"><em>Accueil</em></a><a href="boutique.html" style="--i:1"><em>La collection</em><small>Tout voir</small></a><a href="culottes.html" style="--i:2"><em>Les Douces</em><small>Culottes</small></a><a href="ensembles.html" style="--i:3"><em>Les Accordées</em><small>Ensembles</small></a><a href="nuit.html" style="--i:4"><em>Les Nocturnes</em><small>Nuit</small></a><a href="tres-sexy.html" style="--i:5"><em>Les Interdites</em><small>Très sexy</small></a><a href="dressing.html" aria-current="page" style="--i:6"><em>Le Dressing</em><small>Composer</small></a><a href="aide.html" style="--i:7"><em>Aide</em><small>Livraison, retours</small></a></nav><button class="menu-quiz" id="menuQuiz">Trouver ma Velga</button></div></dialog>
 <dialog id="account" aria-label="Mon compte"><div><div class="row"><h2>Mon compte</h2><button data-close>Fermer</button></div><p>Bientôt, tu pourras créer ton compte et te connecter ici pour suivre tes commandes.</p><p class="soon">La connexion n'est pas encore ouverte.</p></div></dialog>
-<script src="dressing.js"></script>
+<script src="dressing.js?v=2"></script>
 <script src="app.js"></script>
 </body></html>

@@ -1,11 +1,13 @@
-// Seul le choix des références, teintes et tailles est conservé. Les prix viennent du catalogue.
+// Les prix et les tailles autorisées viennent toujours du catalogue.
 function mountDressing({products,colors,eur,addAll}){
   const el=id=>document.getElementById(id);
   const key='velga-dressing-1', max=5;
   const product=id=>products.find(p=>p.id===id);
   const piece=(id,c)=>({id,c,s:''});
   const say=message=>{el('lookStatus').textContent=message};
-  let pieces=[piece('ensemble','bordeaux'),piece('tanga','noir')], current=0;
+  const looks=el('looks');
+  let pieces=[piece('ensemble','bordeaux'),piece('tanga','noir')];
+  let checking=false;
 
   try{
     const saved=JSON.parse(localStorage.getItem(key));
@@ -18,69 +20,84 @@ function mountDressing({products,colors,eur,addAll}){
     }
   }catch{/* La personnalisation reste disponible sans stockage local. */}
 
-  function preview(){
-    el('looks').innerHTML=pieces.map(({id,c,s},i)=>`
-      <button class="fabric" data-slot="${i}" aria-pressed="${current===i}">
-        <span class="sample"><img src="img/${c}.jpg" alt=""><i>V</i></span>
-        <span>${product(id).n}</span>
-        <small>${colors[c][0]} · ${s||'Choisir la taille'}</small>
-      </button>`).join('');
-    el('lookTotal').textContent=eur(pieces.reduce((t,line)=>t+product(line.id).p,0));
+  function row({id,c,s},i){
+    const p=product(id);
+    return `<section class="garment" data-slot="${i}" aria-label="Pièce ${i+1} · ${p.n}">
+      <div class="sample" aria-hidden="true"><img src="img/${c}.jpg" alt=""><i>V</i></div>
+      <div class="options">
+        <div class="lineTitle">
+          <label for="ref-${i}">Pièce ${i+1} · ${eur(p.p)}</label>
+          ${pieces.length>1?`<button data-remove aria-label="Retirer la pièce ${i+1} · ${p.n}">Retirer</button>`:''}
+        </div>
+        <select id="ref-${i}">${products.map(item=>`<option value="${item.id}" ${item.id===id?'selected':''}>${item.n} · ${eur(item.p)}</option>`).join('')}</select>
+        <p class="description">${p.d}</p>
+        <fieldset><legend>Couleur · <span class="colourName">${colors[c][0]}</span></legend>
+          <div class="variants">${Object.entries(colors).map(([k,[name]])=>`<button data-shade="${k}" aria-label="${name}" aria-pressed="${k===c}"><img src="img/${k}.jpg" alt=""></button>`).join('')}</div>
+        </fieldset>
+        <fieldset class="measure"><legend>Taille <span></span></legend>
+          <div class="variants">${p.s.map(v=>`<button data-fit="${v}" aria-pressed="${v===s}">${v}</button>`).join('')}</div>
+        </fieldset>
+      </div>
+    </section>`;
+  }
+  function update(){
+    const left=pieces.filter(x=>!x.s).length;
+    if(!left)checking=false;
+    pieces.forEach(({s},i)=>{
+      const group=looks.children[i].querySelector('.measure');
+      group.classList.toggle('missing',checking&&!s);
+      group.querySelector('legend span').textContent=s?'· '+s:'· à choisir';
+    });
     el('another').hidden=pieces.length>=max;
+    el('lookTotal').textContent=eur(pieces.reduce((t,line)=>t+product(line.id).p,0));
+    el('sizeProgress').textContent=left===0?'Toutes les tailles sont choisies.':
+      left===1?'Il reste une taille à choisir.':`Il reste ${left} tailles à choisir.`;
+    el('lookCart').textContent=left?(left===1?'Choisir la taille manquante':'Choisir les tailles'):
+      (pieces.length===1?'Ajouter au panier':`Ajouter les ${pieces.length} pièces au panier`);
   }
-  function edit(){
-    preview();
-    const {id,c,s}=pieces[current], p=product(id);
-    el('fittings').innerHTML=`
-      <div class="row"><label for="reference">Pièce ${current+1} sur ${pieces.length}</label>
-      ${pieces.length>1?'<button id="removeLook">Retirer cette pièce</button>':''}</div>
-      <select id="reference">${products.map(item=>`<option value="${item.id}" ${item.id===id?'selected':''}>${item.n} · ${eur(item.p)}</option>`).join('')}</select>
-      <p>${p.d}</p>
-      <fieldset><legend>Couleur · ${colors[c][0]}</legend>
-        ${Object.entries(colors).map(([k,[name]])=>`<button data-shade="${k}" aria-label="${name}" aria-pressed="${k===c}"><img src="img/${k}.jpg" alt=""></button>`).join('')}
-      </fieldset>
-      <fieldset><legend>Taille</legend>
-        ${p.s.map(v=>`<button data-fit="${v}" aria-pressed="${v===s}">${v}</button>`).join('')}
-      </fieldset>`;
+  function render(focusIndex){
+    looks.innerHTML=pieces.map(row).join('');
+    update();
+    if(focusIndex!==undefined)el('ref-'+focusIndex).focus();
   }
-  function refresh(focus){
-    say('');
-    edit();
-    document.querySelector(focus).focus();
-  }
-  el('looks').onclick=e=>{
-    const slot=e.target.closest('[data-slot]');
-    if(!slot)return;
-    current=Number(slot.dataset.slot);
-    refresh('#reference');
-  };
   el('another').onclick=()=>{
     if(pieces.length>=max)return;
     const unused=products.find(p=>!pieces.some(x=>x.id===p.id));
-    pieces.push(piece((unused||products[0]).id,pieces[current].c));
-    current=pieces.length-1;
-    refresh('#reference');
+    pieces.push(piece((unused||products[0]).id,pieces.at(-1).c));
+    say('');
+    render(pieces.length-1);
   };
-  el('fittings').onchange=e=>{
-    if(e.target.id!=='reference')return;
-    pieces[current]=piece(e.target.value,pieces[current].c);
-    refresh('#reference');
+  looks.onchange=e=>{
+    if(!e.target.matches('select'))return;
+    const slot=e.target.closest('[data-slot]');
+    const i=Number(slot.dataset.slot);
+    if(e.target.value===pieces[i].id)return;
+    pieces[i]=piece(e.target.value,pieces[i].c);
+    slot.outerHTML=row(pieces[i],i);
+    say('');
+    update();
+    el('ref-'+i).focus({preventScroll:true});
   };
-  el('fittings').onclick=e=>{
+  looks.onclick=e=>{
     const button=e.target.closest('button');
     if(!button)return;
+    const slot=button.closest('[data-slot]');
+    const i=Number(slot.dataset.slot);
     const {shade,fit}=button.dataset;
-    if(shade){
-      pieces[current].c=shade;
-      refresh('[data-shade][aria-pressed=true]');
-    }else if(fit){
-      pieces[current].s=fit;
-      refresh('[data-fit][aria-pressed=true]');
-    }else if(button.id==='removeLook'&&pieces.length>1){
-      pieces.splice(current,1);
-      current=Math.min(current,pieces.length-1);
-      refresh('#reference');
+    say('');
+    if(button.hasAttribute('data-remove')&&pieces.length>1){
+      pieces.splice(i,1);
+      render(Math.min(i,pieces.length-1));
+      return;
     }
+    // Ne pas reconstruire les contrôles sous le doigt lors d'un choix.
+    if(shade){
+      pieces[i].c=shade;
+      slot.querySelector('.sample img').src='img/'+shade+'.jpg';
+      slot.querySelector('.colourName').textContent=colors[shade][0];
+    }else if(fit)pieces[i].s=fit;
+    for(const choice of button.parentElement.children)choice.setAttribute('aria-pressed',choice===button);
+    update();
   };
   el('keepLook').onclick=()=>{
     try{
@@ -100,12 +117,15 @@ function mountDressing({products,colors,eur,addAll}){
   el('lookCart').onclick=()=>{
     const missing=pieces.findIndex(x=>!x.s);
     if(missing>=0){
-      current=missing;
-      refresh('[data-fit]');
-      say('Choisis une taille pour la pièce '+(current+1)+' · '+product(pieces[current].id).n+'.');
+      checking=true;
+      say('Choisis la taille de la pièce '+(missing+1)+' · '+product(pieces[missing].id).n+'.');
+      update();
+      const group=looks.children[missing].querySelector('.measure');
+      group.querySelector('button').focus({preventScroll:true});
+      group.scrollIntoView({block:'center'});
       return;
     }
     say(addAll(pieces)||'Composition ajoutée au panier.');
   };
-  edit();
+  render();
 }
