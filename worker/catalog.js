@@ -13,4 +13,7 @@ export const PRODUCTS = {
   nuisette: { name: 'Nuisette', cents: 3900, sizes: bra },
   body: { name: 'Body en dentelle', cents: 4500, sizes: bra },
   jarretelles: { name: 'Ensemble porte-jarretelles', cents: 4900, sizes: bra },
+  collant: { name: 'Collant voile', cents: 900, sizes: bra },
+  resille: { name: 'Collant résille', cents: 1000, sizes: bra },
+  bas: { name: 'Bas autofixants', cents: 1200, sizes: bra },
 };

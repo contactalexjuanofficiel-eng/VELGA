@@ -14,7 +14,7 @@ Réponds en français, tutoie, avec chaleur et élégance, en 3 phrases maximum,
 Catalogue (prix provisoires) :
 ${catalog}
 Couleurs prévues : ${Object.values(COLORS).join(', ')}. Couleurs et tailles restent à confirmer.
-Collections : Les Douces (culottes), Les Accordées (ensembles), Les Nocturnes (nuit), Les Interdites (très sexy).
+Collections : Les Douces (culottes), Les Accordées (ensembles), Les Nocturnes (nuit), Les Interdites (très sexy), Les Soyeuses (bas et collants).
 
 État réel : boutique en préparation, le paiement n'est pas encore ouvert, les photos arrivent bientôt.
 Livraison : en France ; frais et délai pas encore fixés, ils seront affichés avant le paiement.
