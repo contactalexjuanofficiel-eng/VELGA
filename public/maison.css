@@ -86,8 +86,6 @@ html.a11y-contrast #satin,html.a11y-still #satin{display:none}
 .hero h1 i{padding-inline:.16em}
 .hero .secret{font-size:14px}
 .hero #discover{font-size:11px;letter-spacing:.15em;max-width:100%;padding:14px 18px}
-#pauseFilm{position:absolute;bottom:11px;left:12px;z-index:3;display:grid;place-items:center;min-height:44px;width:44px;padding:0;border:1px solid #fff7;border-radius:50%;background:#16020833}
-#pauseFilm[hidden]{display:none}
 @media(min-width:800px){
  .hero .silk{width:60%;left:auto;object-position:50% 20%;mask-image:linear-gradient(95deg,transparent 4%,#000 46%);-webkit-mask-image:linear-gradient(95deg,transparent 4%,#000 46%)}
  .hero .in{width:54%;margin:0;justify-content:center;min-height:max(550px,calc(100svh - var(--chrome,100px)))}
@@ -103,8 +101,7 @@ html.a11y-contrast #satin,html.a11y-still #satin{display:none}
  main{transition:opacity .32s ease,transform .32s ease}
  .visite main{opacity:0;transform:translateY(-8px)}
 }
-html.a11y-contrast #film,html.a11y-contrast #pauseFilm{display:none}
-html.a11y-contrast .hero h1 i{color:white;background:none}
+html.a11y-contrast #film,html.a11y-contrast html.a11y-contrast .hero h1 i{color:white;background:none}
 .signature,#cercle{text-align:center;padding:clamp(65px,9vw,125px) 20px}
 .signature h2{max-width:26ch;margin:22px auto 26px;font-size:clamp(27px,4vw,48px);line-height:1.34;text-wrap:balance}
 .signature i{white-space:nowrap;color:var(--gold-ink)}

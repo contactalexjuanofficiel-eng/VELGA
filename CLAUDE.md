@@ -44,3 +44,4 @@ Identité voulue par le propriétaire : haut de gamme et propre à VELGA LINGERI
 - Vérifier chaque changement en largeur 390 px, en thème clair et sombre.
 
 - Navigation : les onglets des collections (`.tabs`), le menu et le lien « Collection suivante » sont recopiés dans chaque page HTML ; toute modification va partout.
+- Film d'accueil : le propriétaire l'adore ; aucun bouton lecture/pause. Il s'arrête avec « Sans animations » ou le réglage « réduire les animations » du téléphone.

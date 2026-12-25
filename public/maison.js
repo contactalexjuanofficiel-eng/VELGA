@@ -94,27 +94,19 @@
 
 (() => {
   const film=document.getElementById('film');
-  const pause=document.getElementById('pauseFilm');
   const hero=film.closest('.hero');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const still=()=>motion.matches||document.documentElement.matches('.a11y-still,.a11y-contrast');
-  let visible=true,manualPause=false;
-  const icon=()=>{
-    pause.setAttribute('aria-label',film.paused?'Lire la vidéo':'Mettre la vidéo en pause');
-    pause.querySelector('path').setAttribute('d',film.paused?'M6 3l14 9L6 21Z':'M6 4h4v16H6zM14 4h4v16h-4z');
-  };
+  let visible=true;
   function refresh(){
-    pause.hidden=still()||!!film.error;
-    if(still()||!visible||document.hidden||manualPause||film.error){film.pause();return}
+    if(still()||!visible||document.hidden||film.error){film.pause();return}
     if(!film.hasAttribute('src')){
       film.muted=true;
       film.src=film.dataset.src;
     }
-    film.play().catch(icon);
+    // Lecture refusée (mode économie d'énergie) : la photo reste, et on réessaie au premier toucher.
+    film.play().catch(()=>document.addEventListener('pointerdown',refresh,{once:true}));
   }
-  film.onpause=film.onplaying=icon;
-  film.onerror=()=>{pause.hidden=true};
-  pause.onclick=()=>{manualPause=!film.paused;refresh()};
   motion.addEventListener('change',refresh);
   document.addEventListener('visibilitychange',refresh);
   new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
@@ -126,7 +118,7 @@
     hero.style.setProperty('--chrome',chrome+'px');
   };
   measure(); document.fonts.ready.then(measure); window.addEventListener('resize',measure);
-  icon();refresh();
+  refresh();
   document.getElementById('debutConseil').onclick=()=>document.getElementById('goQuiz').click();
   document.getElementById('discover').onclick=event=>{
     if(still()||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
