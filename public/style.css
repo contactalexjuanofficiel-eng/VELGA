@@ -184,9 +184,11 @@ summary{font-size:15.5px;padding:16px 0}dialog h2,.sheet h2,#cart h2,#account h2
 #quiz h2{font-size:23px}.choice{font-size:17px;min-height:80px}.choice small{font-size:12px}.choice img{width:66px;height:66px}
 .msg{font-size:13.5px}.as-chips button{font-size:13px}#a11y .opts button{font-size:13px;min-height:52px}.go button{font-size:11px}
 
-/* Film de la marque en tête d'accueil */
-.film{position:relative;height:max(460px,calc(100svh - 140px));background:#140208}.film video{display:block;width:100%;height:100%;object-fit:cover}
-@media(min-width:700px){.film video{object-fit:contain}}
+/* Film de la marque : la seule grande image de l'accueil */
+.film{width:100%;aspect-ratio:4/5;max-height:calc(100svh - 150px);background:#140208}.film video{display:block;width:100%;height:100%;object-fit:cover}
+@media(min-width:700px){.film{max-height:78vh}.film video{object-fit:contain}}
+.cta{padding:14px 16px;text-align:center}.cta .btn{width:min(100%,360px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Menu et panier : ouverture en douceur, contenu en cascade */
 #menu,#cart{--ease:cubic-bezier(.22,1,.36,1)}

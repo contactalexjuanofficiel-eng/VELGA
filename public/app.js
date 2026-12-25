@@ -134,7 +134,7 @@ const go=document.querySelector('.go');
 if(go&&'IntersectionObserver'in window){
 const seenZones=new Set(),zones=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seenZones.add(e.target):seenZones.delete(e.target));toggle()},{rootMargin:'-35% 0px 0px 0px'});
 function toggle(){go.classList.toggle('away',seenZones.size>0)}
-document.querySelectorAll('.film,.hero').forEach(el=>zones.observe(el));
+document.querySelectorAll('.film,.cta').forEach(el=>zones.observe(el));
 }
 
 // Fenêtres : animation à la fermeture, et pas d'anneau de focus sur « Fermer » à l'ouverture.
