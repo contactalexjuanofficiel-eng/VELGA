@@ -343,3 +343,10 @@ html.a11y-still .go button::after{animation:none;display:none}
 /* Cinq collections : la cinquième prend toute la ligne sur petit écran ; six onglets tiennent à 390 px. */
 .chapters{grid-template-columns:repeat(5,1fr)}@media(max-width:860px){.chapters{grid-template-columns:repeat(2,1fr)}.chapter:last-child{grid-column:1/-1;aspect-ratio:16/10}}
 @media(max-width:600px){html .tabs a{padding:0 3px;letter-spacing:.02em;font-size:9.5px}}
+/* Menu : le nom puis son libellé dessous, pour que rien ne se chevauche. */
+html #menu nav a{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:0;align-content:center;align-items:center;min-height:50px;padding:5px 0}
+html #menu nav a::before{grid-column:1;grid-row:1/span 2}
+html #menu nav em{grid-column:2;grid-row:1;line-height:1.25}
+html #menu nav em:only-child{grid-row:1/span 2}
+html #menu nav small{display:block;grid-column:2;grid-row:2;text-align:left;font-size:9px;line-height:1.4}
+html #menu nav{margin-top:4px}html #menu .menu-quiz{margin-top:12px}
