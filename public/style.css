@@ -215,3 +215,4 @@ summary{font-size:15.5px;padding:16px 0}dialog h2,.sheet h2,#cart h2,#account h2
 @keyframes fromRight{from{opacity:0;transform:translateX(48px)}}
 #cart .line.leaving{animation:leave .28s ease-in forwards}@keyframes leave{to{opacity:0;transform:translateX(60px) scale(.95)}}
 html.a11y-still #menu *,html.a11y-still #cart *{animation:none!important}
+html:has(dialog[open]){overflow:hidden}dialog{overscroll-behavior:contain}

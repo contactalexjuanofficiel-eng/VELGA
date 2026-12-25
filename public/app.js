@@ -16,7 +16,7 @@ const P=[
 const art=(p,c,cls='')=>`<svg class="${cls}" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.n}, couleur ${C[c][0]} (photo à venir)"><image href="img/${c}.jpg" width="300" height="400" preserveAspectRatio="xMidYMid slice"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#e6d3ae" stroke-opacity=".55"/><text x="150" y="212" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="54" fill="#fff" style="paint-order:stroke" stroke="#1d0a12" stroke-opacity=".25" stroke-width="6">V</text><text x="150" y="362" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" letter-spacing="4" fill="#fff" stroke="#1d0a12" stroke-opacity=".45" stroke-width="3" style="paint-order:stroke">PHOTO À VENIR</text></svg>`;
 const pageCat=document.body.dataset.cat;const asked=new URLSearchParams(location.search).get('couleur');
 let color=Object.hasOwn(C,asked)?asked:'noir',cat=pageCat||'',cart=[],cur,size;
-try{const c=JSON.parse(localStorage.getItem('velga-cart-2'));if(Array.isArray(c))cart=c.filter(x=>P.some(p=>p.id===x.id&&p.s.includes(x.s))&&Object.hasOwn(C,x.c)&&Number.isInteger(x.q)&&x.q>0&&x.q<=10)}catch{}
+const load=()=>{try{const c=JSON.parse(localStorage.getItem('velga-cart-2'));cart=!Array.isArray(c)?[]:c.filter(x=>P.some(p=>p.id===x.id&&p.s.includes(x.s))&&Object.hasOwn(C,x.c)&&Number.isInteger(x.q)&&x.q>0&&x.q<=10)}catch{}};load();
 const pick=()=>Object.keys(C).map(k=>`<button data-c="${k}" aria-pressed="${k===color}"><i style="background:${C[k][1]}"></i>${C[k][0]}</button>`).join('');
 const shop=()=>{if($('grid'))$('grid').innerHTML=P.filter(p=>!cat||p.g===cat).map(p=>`<button class="card" data-p="${p.id}">${art(p,color)}<small>${G[p.g]}</small><h3>${p.n}</h3><b>${eur(p.p)}</b></button>`).join('')};
 const sheet=()=>{$('prod').innerHTML=`<div class="sheet">${art(cur,color,'shot')}<div><h2>${cur.n}</h2><span class="price">${eur(cur.p)}</span><p>${cur.d}</p><div class="pick" role="group" aria-label="Couleur">${pick()}</div><div class="sizes" role="group" aria-label="Taille">${cur.s.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div><p id="sizeHint" role="status">Les mesures de chaque taille seront indiquées avant l'ouverture.</p><button class="main add" data-add>Ajouter au panier</button><button data-close>Fermer</button></div></div>`};
@@ -100,8 +100,11 @@ talk.forEach(m=>bubble(m.role,m.content));
 const chips=['Aide-moi à choisir','Quelle taille prendre ?','La livraison ?','Les retours ?','Texte plus grand'];
 $('asChips').innerHTML=chips.map(c=>`<button type="button">${c}</button>`).join('');
 // Demandes d'affichage comprises sur place, sans appeler l'IA.
-const commands=[[/r[ée]initialise|affichage normal/i,null],[/(texte|[ée]cris).*(tr[èe]s|encore).*(grand|gros)/i,'big2'],[/(texte|[ée]cris|police).*(grand|gros)|agrandi/i,'big1'],[/contraste/i,'contrast'],[/sans couleur|noir et blanc/i,'mono'],[/(sans|arr[êe]te|coupe|stop).*(animation|bouge)/i,'still'],[/souligne/i,'links'],[/gros bouton/i,'targets'],[/police lisible/i,'font']];
-const command=q=>{const c=commands.find(([re])=>re.test(q));if(!c)return;const k=c[1];
+const commands=[[/r[ée]initialise|affichage normal/i,null],[/(texte|[ée]cris).*(tr[èe]s|encore).*(grand|gros)/i,'big2'],[/(texte|[ée]cris|police).*(grand|gros)|agrandi[sr]? (le|la|les)? ?(texte|[ée]criture|police|lettres)|^ *agrandis? *$/i,'big1'],[/(mets?|active|ajoute|plus de|fort|[ée]lev[ée]).*contraste|contraste (fort|[ée]lev[ée])|^ *contraste *$/i,'contrast'],[/sans couleur|noir et blanc/i,'mono'],[/(sans|arr[êe]te|coupe|stop).*(animation|bouge)/i,'still'],[/souligne/i,'links'],[/gros bouton/i,'targets'],[/police lisible/i,'font']];
+const off=[[/texte|[ée]criture|police|lettres/i,['big1','big2','font','space']],[/contraste/i,['contrast']],[/couleur|noir et blanc/i,['mono']],[/soulign/i,['links']],[/gros bouton/i,['targets']]];
+const command=q=>{
+if(/enl[èe]ve|d[ée]sactive|retire|supprime|remets?|plus petit|r[ée]duis|trop (grand|gros)/i.test(q)){const hit=off.find(([re])=>re.test(q));if(hit){prefs=prefs.filter(x=>!hit[1].includes(x));apply();return "C'est fait, le réglage est retiré."}}
+const c=commands.find(([re])=>re.test(q));if(!c)return;const k=c[1];
 if(!k)prefs=[];else{if(k==='big1'||k==='big2')prefs=prefs.filter(x=>x!=='big1'&&x!=='big2');if(!prefs.includes(k))prefs.push(k)}
 apply();return k?"C'est fait. Pour revenir en arrière, ouvre « Affichage » ou écris « affichage normal ».":"C'est fait, l'affichage est revenu à la normale."};
 // Réponses de secours quand l'IA ne répond pas.
@@ -110,7 +113,7 @@ const fallback=q=>(help.find(([re])=>re.test(q))||[0,"Je ne peux pas répondre p
 const send=async q=>{q=q.trim();if(!q||busy)return;bubble('user',q);keep('user',q);
 const done=command(q);if(done){bubble('assistant',done);keep('assistant',done);return}
 busy=true;const wait=bubble('assistant wait','...');let reply;
-try{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:talk.slice(-8)}),signal:AbortSignal.timeout(20000)});if(r.ok)reply=(await r.json()).reply}catch{}
+try{const stop=new AbortController();setTimeout(()=>stop.abort(),20000);const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:talk.slice(-8)}),signal:stop.signal});if(r.ok)reply=(await r.json()).reply}catch{}
 reply=reply||fallback(q);wait.remove();bubble('assistant',reply);keep('assistant',reply);busy=false};
 $('asForm').addEventListener('submit',e=>{e.preventDefault();const i=$('asInput'),q=i.value;if(busy)return;i.value='';send(q)});
 $('asChips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')send(e.target.textContent)});
@@ -126,11 +129,12 @@ $('menu').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.pre
 addEventListener('pageshow',e=>{if(e.persisted)$('menu').close()});
 }
 
-// La barre du bas laisse la place à l'accueil et au pied de page.
+// La barre du bas laisse la place au film et à la photo d'accueil.
 const go=document.querySelector('.go');
 if(go&&'IntersectionObserver'in window){
-const seenZones=new Set(),zones=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seenZones.add(e.target):seenZones.delete(e.target));go.classList.toggle('away',seenZones.size>0)},{rootMargin:'-35% 0px 0px 0px'});
-document.querySelectorAll('.film,.hero,footer').forEach(el=>zones.observe(el));
+const seenZones=new Set(),zones=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seenZones.add(e.target):seenZones.delete(e.target));toggle()},{rootMargin:'-35% 0px 0px 0px'});
+function toggle(){go.classList.toggle('away',seenZones.size>0)}
+document.querySelectorAll('.film,.hero').forEach(el=>zones.observe(el));
 }
 
 // Fenêtres : animation à la fermeture, et pas d'anneau de focus sur « Fermer » à l'ouverture.
@@ -158,4 +162,8 @@ obey();
 // Un article retiré du panier glisse vers la sortie avant de disparaître.
 $('lines').addEventListener('click',e=>{const b=e.target.closest('[data-q="-1"]');if(!b||b.dataset.ok||cart[b.dataset.i]?.q!==1||document.documentElement.classList.contains('a11y-still'))return;
 e.stopPropagation();const line=b.closest('.line');if(!line||line.classList.contains('leaving'))return;line.classList.add('leaving');setTimeout(()=>{b.dataset.ok='1';b.click()},260)});
+
+const reload=()=>{load();draw()};
+addEventListener('pageshow',e=>{if(e.persisted)reload()});
+addEventListener('storage',e=>{if(e.key==='velga-cart-2')reload()});
 }
