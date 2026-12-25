@@ -67,7 +67,6 @@ $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
 if(prefs.includes(k))prefs=prefs.filter(x=>x!==k);else prefs=[...prefs.filter(x=>!(k.startsWith('big')&&x.startsWith('big'))),k];
 apply();$('opts').querySelector(`[data-a=${k}]`).focus()});
 apply();
-}
 addEventListener('pageshow',e=>{if(e.persisted)$('quiz').close()});
 
 // Apparition au défilement (sans JavaScript, tout reste visible).
@@ -78,3 +77,43 @@ document.querySelectorAll('.intro,.chapter,.maison>*,.perks>div,.card,.head>*,de
 // Le compteur du panier rebondit à chaque ajout.
 const count=document.getElementById('count');
 if(count)new MutationObserver(()=>{count.classList.remove('bump');void count.offsetWidth;count.classList.add('bump')}).observe(count,{childList:true,characterData:true,subtree:true});
+
+// Assistante : la fenêtre du bonhomme devient une discussion, avec un onglet « Affichage ».
+const box=document.getElementById('a11y');
+if(box){
+const opts=$('opts'),reset=$('a11yReset');
+$('a11yBtn').setAttribute('aria-label',"Parler à l'assistante et régler l'affichage");
+box.setAttribute('aria-label','Assistante Giulia');
+box.innerHTML=`<div class="as"><div class="as-head"><div><h2 tabindex="-1" autofocus>Giulia</h2><small>Assistante IA</small></div><button data-close>Fermer</button></div>
+<div class="as-tabs"><button data-tab="chat" aria-pressed="true">Discuter</button><button data-tab="view" aria-pressed="false">Affichage</button></div>
+<div id="asChat"><div class="as-log" id="asLog" role="log" aria-live="polite"></div><div class="as-chips" id="asChips"></div>
+<form id="asForm"><input id="asInput" aria-label="Ta question" placeholder="Pose ta question..." maxlength="500" autocomplete="off"><button class="main">Envoyer</button></form>
+<p class="as-note">Une IA peut se tromper. N'écris rien de personnel.</p></div>
+<div id="asView" hidden></div></div>`;
+$('asView').append(opts,reset);
+const log=$('asLog');let talk=[],busy=false;
+try{const v=JSON.parse(sessionStorage.getItem('velga-chat'));if(Array.isArray(v))talk=v.filter(m=>m&&typeof m.content==='string')}catch{}
+const bubble=(role,text)=>{const p=document.createElement('p');p.className='msg '+role;p.textContent=text;log.append(p);log.scrollTop=log.scrollHeight;return p};
+const keep=(role,content)=>{talk.push({role,content:content.slice(0,600)});talk=talk.slice(-12);try{sessionStorage.setItem('velga-chat',JSON.stringify(talk))}catch{}};
+bubble('assistant',"Bonjour, je suis Velga. Une question sur les pièces, les tailles, la livraison ou les retours ? Je peux aussi agrandir le texte.");
+talk.forEach(m=>bubble(m.role,m.content));
+const chips=['Aide-moi à choisir','Quelle taille prendre ?','La livraison ?','Les retours ?','Texte plus grand'];
+$('asChips').innerHTML=chips.map(c=>`<button type="button">${c}</button>`).join('');
+// Demandes d'affichage comprises sur place, sans appeler l'IA.
+const commands=[[/r[ée]initialise|affichage normal/i,null],[/(texte|[ée]cris).*(tr[èe]s|encore).*(grand|gros)/i,'big2'],[/(texte|[ée]cris|police).*(grand|gros)|agrandi/i,'big1'],[/contraste/i,'contrast'],[/sans couleur|noir et blanc/i,'mono'],[/(sans|arr[êe]te|coupe|stop).*(animation|bouge)/i,'still'],[/souligne/i,'links'],[/gros bouton/i,'targets'],[/police lisible/i,'font']];
+const command=q=>{const c=commands.find(([re])=>re.test(q));if(!c)return;const k=c[1];
+if(!k)prefs=[];else{if(k==='big1'||k==='big2')prefs=prefs.filter(x=>x!=='big1'&&x!=='big2');if(!prefs.includes(k))prefs.push(k)}
+apply();return k?"C'est fait. Pour revenir en arrière, ouvre « Affichage » ou écris « affichage normal ».":"C'est fait, l'affichage est revenu à la normale."};
+// Réponses de secours quand l'IA ne répond pas.
+const help=[[/taille/i,"Le guide des tailles n'est pas encore publié. Les culottes vont de XS à XL, les ensembles, nuisette et body de S à XL."],[/livr|d[ée]lai|exp[ée]di/i,"Les frais et le délai de livraison en France seront affichés avant le paiement. Ils ne sont pas encore fixés."],[/retour|rembours|[ée]change/i,"Tu as 14 jours après réception. Pour l'hygiène, un article scellé puis descellé n'est pas repris."],[/mati[èe]re|coton|dentelle|composition/i,"La composition exacte sera indiquée sur chaque fiche avant l'ouverture."],[/pai|carte|commande/i,"Le paiement n'est pas encore ouvert. Rien ne peut être débité pour le moment."],[/choisir|conseil|prix|combien|cadeau/i,"Touche « Trouver ma Velga » : deux questions et je te montre les pièces. Les prix vont de "+eur(Math.min(...P.map(p=>p.p)))+" à "+eur(Math.max(...P.map(p=>p.p)))+"."]];
+const fallback=q=>(help.find(([re])=>re.test(q))||[0,"Je ne peux pas répondre pour le moment. La page Aide couvre la livraison, les retours et les matières."])[1];
+const send=async q=>{q=q.trim();if(!q||busy)return;bubble('user',q);keep('user',q);
+const done=command(q);if(done){bubble('assistant',done);keep('assistant',done);return}
+busy=true;const wait=bubble('assistant wait','...');let reply;
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:talk.slice(-8)}),signal:AbortSignal.timeout(20000)});if(r.ok)reply=(await r.json()).reply}catch{}
+reply=reply||fallback(q);wait.remove();bubble('assistant',reply);keep('assistant',reply);busy=false};
+$('asForm').addEventListener('submit',e=>{e.preventDefault();const i=$('asInput'),q=i.value;if(busy)return;i.value='';send(q)});
+$('asChips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')send(e.target.textContent)});
+box.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t)return;for(const b of box.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b===t);$('asChat').hidden=t.dataset.tab!=='chat';$('asView').hidden=t.dataset.tab!=='view'});
+}
+}

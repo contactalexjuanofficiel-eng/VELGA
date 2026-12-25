@@ -1,5 +1,6 @@
-// Seule fonction serveur de la boutique : créer une page de paiement Stripe (mode test uniquement).
+// Fonctions serveur de la boutique : paiement Stripe (mode test uniquement) et assistante (chat.js).
 import { COLORS, PRODUCTS } from './catalog.js';
+import { chat } from './chat.js';
 
 const json = (body, status = 200) => Response.json(body, { status });
 const CLOSED = "Le paiement n'est pas encore ouvert. Rien n'a été débité et aucune commande n'a été passée.";
@@ -62,7 +63,9 @@ async function checkout(request, env) {
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname === '/api/checkout') return checkout(request, env);
+    const { pathname } = new URL(request.url);
+    if (pathname === '/api/checkout') return checkout(request, env);
+    if (pathname === '/api/chat') return chat(request, env);
     return env.ASSETS.fetch(request);
   },
 };

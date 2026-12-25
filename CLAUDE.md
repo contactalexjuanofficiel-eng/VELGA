@@ -17,6 +17,7 @@ Le nom VELGA (disponibilité à vérifier sur data.inpi.fr, domaine et réseaux)
 
 ## État actuel
 - `public/` : une page HTML par catégorie (`index`, `boutique`, `culottes`, `ensembles`, `nuit`, `tres-sexy`, `aide`), `style.css` et `app.js` (`P` produits, `C` couleurs, `G` catégories, panier `velga-cart-2`). En-tête, pied de page et fenêtres sont répétés dans chaque page : toute modification va dans toutes.
+- Le bouton bonhomme ouvre Giulia, l'assistante (IA Workers AI, `worker/chat.js`, `/api/chat`, liaison `AI`) avec l'onglet « Affichage » (accessibilité). Les consignes de l'assistante doivent suivre tout changement de prix, produit, livraison ou retours.
 - `worker/` : paiement Stripe Checkout en mode test et catalogue serveur (`catalog.js`). `npm test` vérifie qu'il correspond à la page.
 - Mise en ligne : voir `DEPLOIEMENT.md` (pas encore faite).
 
