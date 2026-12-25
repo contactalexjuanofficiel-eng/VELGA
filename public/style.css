@@ -323,3 +323,6 @@ body #cart .line>div,body #cart h2,body #cart .price{text-align:center}body #car
 body #adhesion form{text-align:center}
 body .garment .options,body .garment fieldset{width:100%}body .garment fieldset{min-inline-size:0}
 body [data-remove]{min-width:44px}
+/* Logo centré sur l’écran : deux côtés de même largeur, quel que soit le nombre d’icônes. */
+html header .bar{grid-template-columns:92px minmax(0,1fr) 92px}html header .logo{justify-content:center;justify-self:stretch}
+html:is(.a11y-big1,.a11y-big2) header .bar{grid-template-columns:80px minmax(0,1fr) 80px}
