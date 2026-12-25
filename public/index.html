@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>VELGA boutique</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="Boutique en ligne VELGA, marque d'accessoires et de vêtements de nuit en satin pour femmes. On choisit un motif, on ouvre une fiche produit, on ajoute au panier et on voit le total. Page bordeaux, rose poudré et vermillon avec illustrations. Site e-commerce, shop, maquette fonctionnelle avec paiement en démonstration.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;500;600&display=swap">
@@ -92,7 +93,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-height:92dvh
 .qty{display:flex;align-items:center;gap:10px}.qty button{width:44px;padding:0}#lines{flex:1}#msg{background:var(--soft);padding:14px}
 </style>
 <dialog id="prod" aria-label="Fiche produit"></dialog>
-<dialog id="cart" aria-label="Panier"><div><div class="row"><h2>Panier</h2><button data-close>Fermer</button></div><div id="lines"></div><div class="row price"><span>Total</span><span id="total"></span></div><p id="msg" role="status" hidden>Le paiement n'est pas encore ouvert. Rien n'a été débité et aucune commande n'a été passée.</p><button class="main" id="pay">Passer commande</button></div></dialog>
+<dialog id="cart" aria-label="Panier"><div><div class="row"><h2>Panier</h2><button data-close>Fermer</button></div><div id="lines"></div><div class="row price"><span>Total</span><span id="total"></span></div><p id="msg" role="status" hidden></p><button class="main" id="pay">Passer commande</button></div></dialog>
 
 <script>
 {
@@ -126,7 +127,13 @@ else if('add'in d){const x=cart.find(x=>x.id===cur.id&&x.m===motif&&x.s===size);
 else if(d.q){const x=cart[d.i];x.q+=+d.q;if(x.q<1)cart.splice(d.i,1);draw()}
 else if('close'in d)b.closest('dialog').close();
 else if(b.id==='openCart')$('cart').showModal();
-else if(b.id==='pay')$('msg').hidden=false});
+else if(b.id==='pay')pay()});
+const closed="Le paiement n'est pas encore ouvert. Rien n'a été débité et aucune commande n'a été passée.";
+const pay=async()=>{const say=t=>{$('msg').textContent=t;$('msg').hidden=false};$('pay').disabled=true;
+try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:cart.map(x=>({id:x.id,motif:x.m,size:x.s,quantity:x.q}))})});
+const j=await r.json();if(!r.ok||!j.url)return say(j.error||closed);location.assign(j.url)}
+catch{say(closed)}finally{$('pay').disabled=!cart.length}};
+addEventListener('pageshow',()=>{$('pay').disabled=!cart.length});
 shop();draw();
 }
 </script></body></html>
