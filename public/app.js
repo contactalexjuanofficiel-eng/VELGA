@@ -41,10 +41,10 @@ catch{say(closed)}finally{$('pay').disabled=!cart.length}};
 addEventListener('pageshow',()=>{$('pay').disabled=!cart.length});
 shop();draw();
 const openHash=()=>{const t=location.hash&&$(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true};addEventListener('hashchange',openHash);openHash();
-let pushed=false;history.scrollRestoration='manual';
-const sync=()=>{const open=!!document.querySelector('dialog[open]');if(open&&!pushed){history.pushState({velga:1},'');pushed=true}else if(!open&&pushed){pushed=false;history.back()}};
+let pushed=false;history.scrollRestoration='auto';
+const sync=()=>{const open=!!document.querySelector('dialog[open]');if(open&&!pushed){history.scrollRestoration='manual';history.pushState({velga:1},'');pushed=true}else if(!open&&pushed){pushed=false;history.back()}};
 new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
-addEventListener('popstate',()=>{if(pushed){pushed=false;document.querySelectorAll('dialog[open]').forEach(x=>x.close())}});
+addEventListener('popstate',()=>{setTimeout(()=>{if(!pushed)history.scrollRestoration='auto'});if(pushed){pushed=false;document.querySelectorAll('dialog[open]').forEach(x=>x.close())}});
 // mini quiz : envie, puis couleur
 const quizPage=(title,sub,choices)=>{$('quiz').innerHTML=`<div><div class="row"><button data-quiz="skip">Tout voir</button><button data-close>Fermer</button></div><p>${sub}</p><h2>${title}</h2>${choices}</div>`;$('quiz').querySelector('.choice').focus()};
 const pages={'':'boutique',culottes:'culottes',ensembles:'ensembles',nuit:'nuit',sexy:'tres-sexy'};
@@ -161,7 +161,7 @@ const reload=()=>{load();draw()};
 addEventListener('pageshow',e=>{if(e.persisted)reload()});
 addEventListener('storage',e=>{if(e.key==='velga-cart-2')reload()});
 
-// Légère profondeur : la photo descend moins vite que la page.
-const top1=document.querySelector('.hero .silk');
-if(top1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{const off=document.documentElement.classList.contains('a11y-still');top1.style.translate=off||scrollY>innerHeight*1.2?'':`0 ${scrollY*.18}px`},{passive:true});
+// Essai des animations d'accueil (?anim=2 ou 3), à retirer une fois le choix fait.
+const anim=new URLSearchParams(location.search).get('anim');
+if(anim==='2'||anim==='3')document.querySelector('.hero')?.classList.add('a'+anim);
 }
