@@ -129,3 +129,9 @@ html.a11y-still .rv{opacity:1;transform:none}html.a11y-still .hero h1 i{backgrou
 #menu[open]{animation:slideLeft .45s cubic-bezier(.2,.7,.2,1)}@keyframes slideLeft{from{transform:translateX(-100%)}}@keyframes enter{from{opacity:0;transform:translateX(-30px)}}
 #account{width:min(420px,calc(100% - 20px));border-radius:22px}#account>div{padding:24px;display:grid;gap:16px}#account p{color:var(--soft)}#account .soon{background:var(--tile);padding:14px;border-radius:12px;color:var(--ink);text-align:center}
 html.a11y-contrast #menu{background:#000}html.a11y-contrast #menu>div{background:#000}
+
+/* Photos d'ambiance : elles ne montrent pas les articles en vente. */
+.ambiance{position:absolute;top:8px;right:8px;z-index:1;font:400 8px Jost,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#14020899;padding:4px 8px}
+.hero .silk{object-position:50% 40%;animation-name:slowzoom}@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.chapter img{object-position:50% 25%}
+.hero::before{background:linear-gradient(#14020822,#14020811 45%,#140208e6 82%)}
