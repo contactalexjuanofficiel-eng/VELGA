@@ -1,5 +1,10 @@
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bodoni-moda-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/bodoni-moda-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/jost-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format("woff2")}
 /* VELGA LINGERIE : ivoire, bordeaux profond, champagne. Filets fins, angles droits, beaucoup d'air. */
-:root{color-scheme:light;--bg:#f8f4f0;--paper:#fff;--ink:#1d0a12;--soft:#6e5a61;--wine:#2a0815;--gold:#c6a477;--gold-ink:#7c5a2c;--line:#e4d9d1;--tile:#efe7e1}
+:root{color-scheme:light;--bg:#f8f4f0;--paper:#fff;--ink:#1d0a12;--soft:#55424a;--wine:#2a0815;--gold:#c6a477;--gold-ink:#7c5a2c;--line:#e4d9d1;--tile:#efe7e1}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:130px;scroll-padding-bottom:90px;scroll-behavior:smooth}
 body{margin:0;padding-bottom:76px;background:var(--bg);color:var(--ink);font:300 16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
@@ -73,7 +78,7 @@ dialog h2{font-size:28px}.row{display:flex;justify-content:space-between;align-i
 
 html.a11y-big1{zoom:1.15;--z:1.15}html.a11y-big2{zoom:1.3;--z:1.3}html.a11y-mono,html.a11y-mono dialog{filter:grayscale(1)}
 html.a11y-contrast{--ink:#000;--bg:#fff;--soft:#000;--line:#000;--gold-ink:#000;--tile:#eee;--wine:#000;--gold:#fff}
-html.a11y-contrast :is(.hero,.chapter,.strip,footer){background:#000;color:#fff}html.a11y-contrast :is(.hero::before,.chapter::after){display:none}html.a11y-contrast .maison{background:#fff}html.a11y-contrast :is(.hero p,footer a,footer>p){color:#fff}
+html.a11y-contrast :is(.hero,.chapter,.strip,footer){background:#000;color:#fff}html.a11y-contrast .hero::before,html.a11y-contrast .chapter::after{display:none}html.a11y-contrast .maison{background:#fff}html.a11y-contrast :is(.hero p,footer a,footer>p){color:#fff}
 html.a11y-contrast #a11yBtn{color:#000;border-color:#000}
 html.a11y-font body,html.a11y-font body *{font-family:Arial,Verdana,sans-serif!important}
 html.a11y-space body,html.a11y-space body *{letter-spacing:.06em!important;word-spacing:.16em!important;line-height:1.8!important}
@@ -135,3 +140,48 @@ html.a11y-contrast #menu{background:#000}html.a11y-contrast #menu>div{background
 .hero .silk{object-position:50% 40%;animation-name:slowzoom}@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 .chapter img{object-position:50% 25%}
 .hero::before{background:linear-gradient(#14020822,#14020811 45%,#140208e6 82%)}
+
+/* Relecture des agents */
+.grid{display:flex;flex-wrap:wrap;justify-content:center}.grid>.card{width:calc((100% - 40px)/3)}@media(max-width:800px){.grid>.card{width:calc((100% - 8px)/2)}}
+.strip,.kicker,.chapter span{letter-spacing:.18em}.strip{font-size:11px}
+.hero em,.hero p{text-shadow:0 1px 12px #000,0 0 3px #000}
+#menu :focus-visible,footer :focus-visible,.hero :focus-visible,.as-head :focus-visible{outline-color:#f0ddb8}
+.bar{grid-template-columns:1fr minmax(0,auto) 1fr}.logo{min-width:0}.logo img{max-width:100%;object-fit:contain}
+.go{transition:transform .35s}.go.away{transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility 0s .35s}
+.banner{position:relative;height:clamp(240px,46vh,460px);margin-top:36px}.banner img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.maison{background-image:url(img/photo-pose.jpg);position:relative}.maison::before{content:"";position:absolute;inset:0;background:#f8f4f0d1}.maison>*{position:relative}
+html.a11y-contrast .maison::before{background:#fff}
+#cart .soon-pay{font-size:13px;text-align:center;margin:auto}
+/* Très grand texte aéré : l'en-tête se resserre au lieu de se chevaucher. */
+:is(html.a11y-big1,html.a11y-big2) .logo img{height:34px}:is(html.a11y-big1,html.a11y-big2) .icon{min-width:40px}:is(html.a11y-big1,html.a11y-big2) .bar{grid-template-columns:auto minmax(0,1fr) auto}:is(html.a11y-big1,html.a11y-big2) .logo{justify-content:center}
+
+/* Menu plus petit, ouverture et fermeture en douceur */
+dialog:focus{outline:0}
+#menu{width:min(290px,76%);border-radius:0 24px 24px 0;box-shadow:20px 0 60px #14020866}#menu>div{padding:14px 20px 28px}
+#menu nav{margin-top:8px}#menu nav a{padding:11px 0;align-items:center;animation:enter .5s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(.14s + var(--i) * .045s)}
+#menu em{font-size:19px}#menu small{font-size:8px;letter-spacing:.2em}#menu a:hover em,#menu a[aria-current] em{transform:translateX(4px)}
+#menu[open]{animation:slideLeft .5s cubic-bezier(.32,.72,0,1)}@keyframes enter{from{opacity:0;transform:translateX(-14px)}}
+dialog.closing{pointer-events:none}
+dialog[open].closing{animation:sink .28s cubic-bezier(.4,0,1,1) forwards}@keyframes sink{to{opacity:0;transform:translateY(22px) scale(.97)}}
+#menu[open].closing{animation:outLeft .28s cubic-bezier(.4,0,1,1) forwards}@keyframes outLeft{to{transform:translateX(-100%)}}
+#cart[open].closing{animation:outRight .28s cubic-bezier(.4,0,1,1) forwards}@keyframes outRight{to{transform:translateX(100%)}}
+dialog[open].closing::backdrop{animation:fade .28s reverse forwards}
+/* Bouton fermer : une croix dans un rond (le mot reste lu par les lecteurs d'écran) */
+dialog .row>[data-close],.as-head>[data-close]{position:relative;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;font-size:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);transition:transform .3s,background-color .3s}
+dialog .row>[data-close]::before,dialog .row>[data-close]::after,.as-head>[data-close]::before,.as-head>[data-close]::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.5px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+dialog .row>[data-close]::after,.as-head>[data-close]::after{transform:translate(-50%,-50%) rotate(-45deg)}
+dialog .row>[data-close]:hover,.as-head>[data-close]:hover{transform:rotate(90deg)}
+#menu .row>[data-close],.as-head>[data-close]{background:#ffffff1a;border-color:#ffffff4d;color:#fff}
+html.a11y-still dialog{animation:none!important}
+/* Tailles de texte plus fines (le propriétaire les trouvait trop grandes) */
+body{font-size:14.5px;line-height:1.6}.strip{font-size:9.5px;padding:7px 12px}
+h2{font-size:clamp(23px,3.6vw,36px)}.hero h1{font-size:clamp(38px,9.5vw,88px);margin:10px 0}.hero p{font-size:14px;margin-bottom:22px}.hero .btn{min-width:220px}
+.head h1{font-size:clamp(30px,6.5vw,54px)}.head{padding-top:clamp(32px,6vw,64px)}
+button,.btn{font-size:11px;min-height:44px;padding:12px 22px;letter-spacing:.18em}
+.logo img{height:36px}footer img{width:min(180px,60%);margin-bottom:30px}footer a{font-size:13px;padding:8px 0}
+.intro{padding-top:clamp(40px,8vw,90px);padding-bottom:24px}.chapter em{font-size:clamp(18px,4.6vw,27px)}.chapter span{font-size:9px}
+.maison{padding-block:clamp(56px,10vw,110px)}.perks b{font-size:18px}.perks p{font-size:13px}
+.card h3{font-size:14.5px}.card small{font-size:8.5px}.card b{font-size:13.5px}
+summary{font-size:15.5px;padding:16px 0}dialog h2,.sheet h2,#cart h2,#account h2{font-size:21px}.price{font-size:15px}.sheet>div{gap:12px}
+#quiz h2{font-size:23px}.choice{font-size:17px;min-height:80px}.choice small{font-size:12px}.choice img{width:66px;height:66px}
+.msg{font-size:13.5px}.as-chips button{font-size:13px}#a11y .opts button{font-size:13px;min-height:52px}.go button{font-size:11px}

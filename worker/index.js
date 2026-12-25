@@ -46,7 +46,7 @@ async function checkout(request, env) {
 
   const body = await request.json().catch(() => null);
   const params = buildParams(body?.items, url.origin, shipping);
-  if (!params) return json({ error: 'Panier invalide. Videz-le puis réessayez.' }, 400);
+  if (!params) return json({ error: 'Panier invalide. Vide-le puis réessaie.' }, 400);
 
   const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',

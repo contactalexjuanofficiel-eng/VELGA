@@ -13,7 +13,7 @@ const P=[
 {id:'nuisette',bow:[150,114],g:'nuit',n:'Nuisette',p:39,d:"Courte, à fines bretelles, avec un décolleté en V.",s:bra,f:['M100 66Q125 60 150 112Q175 60 200 66L204 118Q192 150 228 254Q150 276 72 254Q108 150 96 118Z'],l:'M100 66L108 22M200 66L192 22M102 132Q150 148 198 132'},
 {id:'body',bow:[150,152],g:'sexy',n:'Body en dentelle',p:45,d:"Décolleté plongeant et jambes très échancrées.",s:bra,lace:1,f:['M92 54Q120 52 150 148Q180 52 208 54Q214 100 196 140Q192 168 228 196Q178 214 164 262Q150 268 136 262Q122 214 72 196Q108 168 104 140Q86 100 92 54Z'],l:'M92 54L102 20M208 54L198 20M106 152Q150 166 194 152'},
 {id:'jarretelles',bow:[150,101],g:'sexy',n:'Ensemble porte-jarretelles',p:49,d:"Soutien-gorge, porte-jarretelles et string assortis.",s:bra,lace:1,f:[cups,'M84 150Q150 164 216 150L220 184Q150 198 80 184Z','M112 204Q150 214 188 204L158 238Q150 244 142 238Z'],l:'M56 66L70 24M244 66L230 24M94 185L84 268M122 190L118 268M178 190L182 268M206 185L216 268'}];
-const art=(p,c)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.n}, couleur ${C[c][0]} (photo à venir)"><image href="img/${c}.jpg" width="300" height="400" preserveAspectRatio="xMidYMid slice"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#e6d3ae" stroke-opacity=".55"/><text x="150" y="212" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="54" fill="#fff" style="paint-order:stroke" stroke="#1d0a12" stroke-opacity=".25" stroke-width="6">V</text><text x="150" y="362" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" letter-spacing="4" fill="#fff" stroke="#1d0a12" stroke-opacity=".45" stroke-width="3" style="paint-order:stroke">PHOTO À VENIR</text></svg>`;
+const art=(p,c,cls='')=>`<svg class="${cls}" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.n}, couleur ${C[c][0]} (photo à venir)"><image href="img/${c}.jpg" width="300" height="400" preserveAspectRatio="xMidYMid slice"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#e6d3ae" stroke-opacity=".55"/><text x="150" y="212" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="54" fill="#fff" style="paint-order:stroke" stroke="#1d0a12" stroke-opacity=".25" stroke-width="6">V</text><text x="150" y="362" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" letter-spacing="4" fill="#fff" stroke="#1d0a12" stroke-opacity=".45" stroke-width="3" style="paint-order:stroke">PHOTO À VENIR</text></svg>`;
 const pageCat=document.body.dataset.cat;const asked=new URLSearchParams(location.search).get('couleur');
 let color=Object.hasOwn(C,asked)?asked:'noir',cat=pageCat||'',cart=[],cur,size;
 try{const c=JSON.parse(localStorage.getItem('velga-cart-2'));if(Array.isArray(c))cart=c.filter(x=>P.some(p=>p.id===x.id&&p.s.includes(x.s))&&Object.hasOwn(C,x.c)&&Number.isInteger(x.q)&&x.q>0&&x.q<=10)}catch{}
@@ -22,7 +22,7 @@ const shop=()=>{if($('grid'))$('grid').innerHTML=P.filter(p=>!cat||p.g===cat).ma
 const sheet=()=>{$('prod').innerHTML=`<div class="sheet">${art(cur,color,'shot')}<div><h2>${cur.n}</h2><span class="price">${eur(cur.p)}</span><p>${cur.d}</p><div class="pick" role="group" aria-label="Couleur">${pick()}</div><div class="sizes" role="group" aria-label="Taille">${cur.s.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div><p id="sizeHint" role="status">Les mesures de chaque taille seront indiquées avant l'ouverture.</p><button class="main add" data-add>Ajouter au panier</button><button data-close>Fermer</button></div></div>`};
 const draw=()=>{try{localStorage.setItem('velga-cart-2',JSON.stringify(cart))}catch{}
 const g=x=>P.find(p=>p.id===x.id);$('count').textContent=cart.reduce((a,x)=>a+x.q,0);$('total').textContent=eur(cart.reduce((a,x)=>a+x.q*g(x).p,0));$('pay').disabled=!cart.length;$('pay').style.opacity=cart.length?1:.45;$('msg').hidden=true;
-$('lines').innerHTML=cart.map((x,i)=>`<div class="line">${art(g(x),x.c)}<div><b>${g(x).n}</b><br>${C[x.c][0]}, ${x.s}<div class="row"><span class="qty"><button data-q="-1" data-i="${i}" aria-label="Retirer un article : ${g(x).n}">−</button>${x.q}<button data-q="1" data-i="${i}" aria-label="Ajouter un article : ${g(x).n}">+</button></span><span>${eur(x.q*g(x).p)}</span></div></div></div>`).join('')||'<p>Votre panier est vide. Choisissez une pièce dans la boutique.</p>'};
+$('lines').innerHTML=cart.map((x,i)=>`<div class="line">${art(g(x),x.c)}<div><b>${g(x).n}</b><br>${C[x.c][0]}, ${x.s}<div class="row"><span class="qty"><button data-q="-1" data-i="${i}" aria-label="Retirer un article : ${g(x).n}">−</button>${x.q}<button data-q="1" data-i="${i}" aria-label="Ajouter un article : ${g(x).n}">+</button></span><span>${eur(x.q*g(x).p)}</span></div></div></div>`).join('')||'<p>Ton panier est vide. Choisis une pièce dans la boutique.</p>'};
 document.addEventListener('click',e=>{const b=e.target.closest('button');
 if(e.target.tagName==='DIALOG')return e.target.close();if(!b)return;const d=b.dataset;
 if(d.c){color=d.c;sheet();$('prod').querySelector(`[data-c=${color}]`).focus()}
@@ -95,7 +95,7 @@ const log=$('asLog');let talk=[],busy=false;
 try{const v=JSON.parse(sessionStorage.getItem('velga-chat'));if(Array.isArray(v))talk=v.filter(m=>m&&typeof m.content==='string')}catch{}
 const bubble=(role,text)=>{const p=document.createElement('p');p.className='msg '+role;p.textContent=text;log.append(p);log.scrollTop=log.scrollHeight;return p};
 const keep=(role,content)=>{talk.push({role,content:content.slice(0,600)});talk=talk.slice(-12);try{sessionStorage.setItem('velga-chat',JSON.stringify(talk))}catch{}};
-bubble('assistant',"Bonjour, je suis Velga. Une question sur les pièces, les tailles, la livraison ou les retours ? Je peux aussi agrandir le texte.");
+bubble('assistant',"Bonjour, je suis Giulia. Une question sur les pièces, les tailles, la livraison ou les retours ? Je peux aussi agrandir le texte.");
 talk.forEach(m=>bubble(m.role,m.content));
 const chips=['Aide-moi à choisir','Quelle taille prendre ?','La livraison ?','Les retours ?','Texte plus grand'];
 $('asChips').innerHTML=chips.map(c=>`<button type="button">${c}</button>`).join('');
@@ -124,5 +124,23 @@ $('openAccount').onclick=()=>$('account').showModal();
 // replace : le bouton retour du téléphone ne repasse pas par le menu.
 $('menu').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();location.replace(a.href)}});
 addEventListener('pageshow',e=>{if(e.persisted)$('menu').close()});
+}
+
+// La barre du bas laisse la place à l'accueil et au pied de page.
+const go=document.querySelector('.go');
+if(go&&'IntersectionObserver'in window){
+const seenZones=new Set(),zones=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seenZones.add(e.target):seenZones.delete(e.target));go.classList.toggle('away',seenZones.size>0)},{rootMargin:'-35% 0px 0px 0px'});
+document.querySelectorAll('.hero,footer').forEach(el=>zones.observe(el));
+}
+
+// Fenêtres : animation à la fermeture, et pas d'anneau de focus sur « Fermer » à l'ouverture.
+for(const d of document.querySelectorAll('dialog')){
+const show=d.showModal,close=d.close;let timer;
+d.tabIndex=-1;
+d.showModal=()=>{clearTimeout(timer);d.classList.remove('closing');if(!d.open)show.call(d);if(document.activeElement?.hasAttribute('data-close'))d.focus()};
+d.close=()=>{if(!d.open||d.classList.contains('closing'))return;
+if(document.documentElement.classList.contains('a11y-still')||matchMedia('(prefers-reduced-motion:reduce)').matches)return close.call(d);
+d.classList.add('closing');timer=setTimeout(()=>{d.classList.remove('closing');close.call(d)},280)};
+d.addEventListener('cancel',e=>{e.preventDefault();d.close()});
 }
 }

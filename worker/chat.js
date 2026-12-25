@@ -33,12 +33,15 @@ export function cleanMessages(messages) {
   const last = messages.slice(-8);
   const ok = last.every((m) => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string' && m.content.trim() && m.content.length <= 600);
   if (!ok || last.at(-1).role !== 'user') return null;
-  return last.map(({ role, content }) => ({ role, content }));
+  // Les réponses renvoyées par le navigateur ne sont pas fiables : seules les questions partent vers l'IA.
+  return last.filter((m) => m.role === 'user').map(({ role, content }) => ({ role, content }));
 }
 
 export async function chat(request, env) {
   if (request.method !== 'POST') return json({ error: 'Méthode non autorisée.' }, 405);
   if (request.headers.get('origin') !== new URL(request.url).origin) return json({ error: 'Origine refusée.' }, 403);
+  if (Number(request.headers.get('content-length')) > 8000) return json({ error: 'Message trop long.' }, 413);
+  if (env.CHAT_LIMIT && !(await env.CHAT_LIMIT.limit({ key: request.headers.get('cf-connecting-ip') ?? 'inconnu' })).success) return json({ error: 'Trop de messages, réessaie dans une minute.' }, 429);
   const text = await request.text();
   if (text.length > 8000) return json({ error: 'Message trop long.' }, 413);
   let body = null;
