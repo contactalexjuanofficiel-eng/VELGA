@@ -326,3 +326,10 @@ body [data-remove]{min-width:44px}
 /* Logo centré sur l’écran : deux côtés de même largeur, quel que soit le nombre d’icônes. */
 html header .bar{grid-template-columns:92px minmax(0,1fr) 92px}html header .logo{justify-content:center;justify-self:stretch}
 html:is(.a11y-big1,.a11y-big2) header .bar{grid-template-columns:80px minmax(0,1fr) 80px}
+/* Bouton assistante discret, au-dessus de la barre ; « Trouver ma Velga » centré sur toute la largeur. */
+html .go{padding:12px 14px}
+html body #a11yBtn{width:38px;height:38px;min-height:38px;right:14px}
+html #a11yBtn svg{width:22px;height:22px}
+html #a11yBtn::before{content:"";position:absolute;inset:-4px;border-radius:50%}
+html #a11yBtn::after{top:0;right:0;width:9px;height:9px}
+html body:has(.go:not(.away)) #a11yBtn{bottom:84px}

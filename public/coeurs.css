@@ -46,3 +46,13 @@
   #coeurs .vc-rail{grid-auto-columns:min(84%,320px)}
   #coeurs .vc-rail:has(article:not([hidden]) ~ article:not([hidden])){margin-right:calc(-1 * clamp(16px,4vw,48px));padding-right:clamp(16px,4vw,48px)}
 }
+/* Téléphone : une carte à la fois, entière à l'écran (image, nom, prix, couleurs, aperçu). */
+@media(max-width:600px){
+  html #coeurs{--vc-gap:52px}
+  html #coeurs .vc-rail{grid-auto-columns:100%;margin-right:0;padding-right:0}
+  #coeurs article{--w:min(100%,max(230px,37svh))}
+  #coeurs .vc-art{width:var(--w);margin-inline:auto}
+  #coeurs .vc-save{right:calc((100% - var(--w)) / 2)}
+  #coeurs .vc-palette{justify-content:center}
+  #coeurs .vc-palette span{margin:0;width:100%;text-align:center}
+}
