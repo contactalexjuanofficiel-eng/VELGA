@@ -40,6 +40,24 @@ const j=await r.json();if(!r.ok||!j.url)return say(j.error||closed);location.ass
 catch{say(closed)}finally{$('pay').disabled=!cart.length}};
 addEventListener('pageshow',()=>{$('pay').disabled=!cart.length});
 shop();draw();
+if($('looks')){
+  mountDressing({products:P,colors:C,eur,addAll(items){
+    // Contrôler l'ensemble avant de modifier le panier, y compris les doublons.
+    load();
+    const next=cart.map(line=>({...line}));
+    for(const {id,c,s} of items){
+      const line=next.find(x=>x.id===id&&x.c===c&&x.s===s);
+      if(line){
+        if(line.q>=10)return 'Limite de 10 exemplaires par taille et couleur. Le panier reste inchangé.';
+        line.q++;
+      }else next.push({id,c,s,q:1});
+    }
+    if(next.length>30)return 'Ton panier dépasserait 30 références. Retire quelques pièces avant de continuer.';
+    cart=next;
+    draw();
+    $('cart').showModal();
+  }});
+}
 const openHash=()=>{const t=location.hash&&$(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true};addEventListener('hashchange',openHash);openHash();
 let pushed=false;history.scrollRestoration='auto';
 const sync=()=>{const open=!!document.querySelector('dialog[open]');if(open&&!pushed){history.scrollRestoration='manual';history.pushState({velga:1},'');pushed=true}else if(!open&&pushed){pushed=false;history.back()}};

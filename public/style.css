@@ -291,3 +291,5 @@ body:has(footer){padding-bottom:0}body:has(.go) footer{padding-bottom:120px}
   html:not(.a11y-still) .swatch img{transition:transform .65s var(--ease)}
   html:not(.a11y-still) button:is(:hover,:active,:focus-visible) .swatch img{transform:scale(1.14) translateX(3%)}
 }
+
+#menu a[href="dressing.html"]::before{background-image:url(img/rose.jpg)}
