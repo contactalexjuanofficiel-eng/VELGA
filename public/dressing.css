@@ -47,7 +47,7 @@
 @media(max-width:560px){
   .atelier .head{padding-top:20px}
   .atelier .head p{margin-top:8px}
-  .garment{grid-template-columns:min(21%,calc(100% - 304px)) 1fr;gap:12px;padding-bottom:16px}
+  .garment{grid-template-columns:64px minmax(0,1fr);gap:10px;padding-bottom:16px}
   .garment+.garment{padding-top:16px}
   .lineTitle{margin:0}
   .description{display:none}
@@ -60,3 +60,4 @@
   .sample{height:56px}
   .adjust{padding:12px}
 }
+@media(max-width:560px){.garment .variants{gap:3px}}

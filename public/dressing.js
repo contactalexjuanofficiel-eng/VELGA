@@ -73,10 +73,13 @@ function mountDressing({products,colors,eur,addAll}){
     const i=Number(slot.dataset.slot);
     if(e.target.value===pieces[i].id)return;
     pieces[i]=piece(e.target.value,pieces[i].c);
-    slot.outerHTML=row(pieces[i],i);
+    // La liste reste en place : la recréer puis la réactiver la faisait se rouvrir sur iPhone.
+    const next=document.createElement('template');
+    next.innerHTML=row(pieces[i],i);
+    for(const part of ['.lineTitle','.description','.measure'])slot.querySelector(part).replaceWith(next.content.querySelector(part));
+    slot.setAttribute('aria-label',next.content.firstElementChild.getAttribute('aria-label'));
     say('');
     update();
-    el('ref-'+i).focus({preventScroll:true});
   };
   looks.onclick=e=>{
     const button=e.target.closest('button');
