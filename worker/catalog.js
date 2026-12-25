@@ -1,12 +1,16 @@
 // Catalogue de référence du paiement : le serveur ne fait confiance qu'à ces prix (en centimes).
-// Doit rester identique à la liste `P` de public/index.html (vérifié par `npm test`).
-export const MOTIFS = { eclipse: 'Éclipse', onde: 'Onde', braise: 'Braise' };
+// Prix provisoires. Doit rester identique à la liste `P` de public/index.html (vérifié par `npm test`).
+export const COLORS = { noir: 'Noir', rouge: 'Rouge', bordeaux: 'Bordeaux', rose: 'Rose poudré' };
+
+const letters = ['XS', 'S', 'M', 'L', 'XL'];
+const bra = ['S', 'M', 'L', 'XL'];
 
 export const PRODUCTS = {
-  taie: { name: "Taie d'oreiller", cents: 3400, sizes: ['50 × 75 cm', '65 × 65 cm'] },
-  pyjama: { name: 'Pyjama short', cents: 7900, sizes: ['XS', 'S', 'M', 'L', 'XL'] },
-  bonnet: { name: 'Bonnet de nuit', cents: 2400, sizes: ['Taille unique'] },
-  chouchou: { name: 'Trio de chouchous', cents: 1600, sizes: ['Taille unique'] },
-  bandeau: { name: 'Bandeau noué', cents: 1800, sizes: ['Taille unique'] },
-  masque: { name: 'Masque de sommeil', cents: 2200, sizes: ['Taille unique'] },
+  culotte: { name: 'Culotte simple', cents: 1200, sizes: letters },
+  lot3: { name: 'Lot de 3 culottes', cents: 2900, sizes: letters },
+  tanga: { name: 'Tanga en dentelle', cents: 1500, sizes: letters },
+  ensemble: { name: 'Ensemble en dentelle', cents: 3900, sizes: bra },
+  nuisette: { name: 'Nuisette', cents: 3900, sizes: bra },
+  body: { name: 'Body en dentelle', cents: 4500, sizes: bra },
+  jarretelles: { name: 'Ensemble porte-jarretelles', cents: 4900, sizes: bra },
 };

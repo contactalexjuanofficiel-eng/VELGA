@@ -1,5 +1,5 @@
 // Seule fonction serveur de la boutique : créer une page de paiement Stripe (mode test uniquement).
-import { MOTIFS, PRODUCTS } from './catalog.js';
+import { COLORS, PRODUCTS } from './catalog.js';
 
 const json = (body, status = 200) => Response.json(body, { status });
 const CLOSED = "Le paiement n'est pas encore ouvert. Rien n'a été débité et aucune commande n'a été passée.";
@@ -18,8 +18,8 @@ export function buildParams(items, origin, shippingCents) {
     'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'eur',
   });
   for (const [i, item] of items.entries()) {
-    const { id, motif, size, quantity } = item ?? {};
-    if (!Object.hasOwn(PRODUCTS, id) || !Object.hasOwn(MOTIFS, motif)) return null;
+    const { id, color, size, quantity } = item ?? {};
+    if (!Object.hasOwn(PRODUCTS, id) || !Object.hasOwn(COLORS, color)) return null;
     const product = PRODUCTS[id];
     if (!product.sizes.includes(size)) return null;
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) return null;
@@ -27,8 +27,8 @@ export function buildParams(items, origin, shippingCents) {
     params.set(`${line}[quantity]`, String(quantity));
     params.set(`${line}[price_data][currency]`, 'eur');
     params.set(`${line}[price_data][unit_amount]`, String(product.cents));
-    params.set(`${line}[price_data][product_data][name]`, `${product.name}, ${MOTIFS[motif]}, ${size}`);
-    params.set(`${line}[price_data][product_data][metadata][sku]`, `${id}|${motif}|${size}`);
+    params.set(`${line}[price_data][product_data][name]`, `${product.name}, ${COLORS[color]}, ${size}`);
+    params.set(`${line}[price_data][product_data][metadata][sku]`, `${id}|${color}|${size}`);
   }
   return params;
 }

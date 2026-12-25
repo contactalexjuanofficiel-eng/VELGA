@@ -1,9 +1,9 @@
 # VELGA
 Boutique en ligne Dropshipping
 
-Linge de nuit et accessoires en satin pour femmes, imprimés et fabriqués à la commande, sans stock.
+Lingerie pour femmes, de la culotte simple aux ensembles sexy, sans stock (expédition par le fournisseur).
 
-- `index.html` : la boutique (aucune installation, il suffit de l'ouvrir dans un navigateur)
+- `public/index.html` : la boutique (dans `public/`)
 - `CLAUDE.md` : contexte, règles et étapes à suivre pour Claude Code
 
 État : maquette fonctionnelle. Le paiement n'est pas ouvert et les prix sont indicatifs.
