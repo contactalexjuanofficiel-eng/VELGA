@@ -20,7 +20,7 @@ header nav{display:flex;justify-content:safe center;gap:clamp(16px,4vw,44px);ove
 header nav a{flex:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:13px 0;border-bottom:1px solid transparent}
 header nav a[aria-current]{border-color:var(--ink);font-weight:500}
 
-.hero{background:#2a0815 url(img/hero.jpg) center/cover;color:#fff;text-align:center;position:relative}
+.hero{background:#2a0815;overflow:hidden;color:#fff;text-align:center;position:relative}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#14020866,#14020833 35%,#140208d9)}
 .hero .in{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:max(540px,calc(100svh - 210px));padding:48px 24px 40px}
 .hero em,.kicker{display:block;font:400 11px Jost,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#e6d3ae}
@@ -28,7 +28,8 @@ header nav a[aria-current]{border-color:var(--ink);font-weight:500}
 .hero p{max-width:32ch;margin-bottom:30px}.hero .btn{background:#f8f4f0;border-color:#f8f4f0;color:var(--ink);min-width:260px}
 .intro{text-align:center;padding:clamp(64px,9vw,120px) 24px 40px}.intro .kicker,.maison .kicker{color:var(--gold-ink);margin-bottom:16px}.intro p{margin:16px auto 0;color:var(--soft);max-width:36ch}
 .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 12px;max-width:1400px;margin:auto}@media(max-width:860px){.chapters{grid-template-columns:repeat(2,1fr);gap:8px;padding:0 8px}}
-.chapter{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/5;padding:18px 8px 22px;text-align:center;text-decoration:none;color:#fff;background:center/cover;isolation:isolate}
+.chapter{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/5;padding:18px 8px 22px;text-align:center;text-decoration:none;color:#fff;overflow:hidden;isolation:isolate}
+.chapter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.chapter:hover img,.chapter:active img{transform:scale(1.1)}
 .chapter::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#140208cc);z-index:-1;transition:background .4s}.chapter:hover::after{background:linear-gradient(#14020822,#140208dd)}
 .chapter em{font:italic 400 clamp(22px,5.4vw,32px) "Bodoni Moda",serif;line-height:1.15}.chapter span{margin-top:8px;font-size:10px;letter-spacing:.34em;text-transform:uppercase}
 .maison{margin-top:clamp(64px,9vw,120px);background:#e9e0d8 url(img/ivoire.jpg) center/cover;text-align:center;padding:clamp(80px,12vw,150px) 24px}.maison h2{max-width:16ch;margin:auto}.maison p{margin:20px auto 0;max-width:34ch}
@@ -83,3 +84,27 @@ html.a11y-font body,html.a11y-font body *{font-family:Arial,Verdana,sans-serif!i
 html.a11y-space body,html.a11y-space body *{letter-spacing:.06em!important;word-spacing:.16em!important;line-height:1.8!important}
 html.a11y-links a{text-decoration:underline!important}html.a11y-targets :is(button,.btn,header nav a,footer a,summary){min-height:60px}
 html.a11y-still *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* Animations. Coupées par « réduire les animations » et par le menu d'accessibilité. */
+@view-transition{navigation:auto}
+.silk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.22) translate(-4%,-3%) rotate(2deg)}}
+.hero .in>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.hero .in>:nth-child(2){animation-delay:.15s}.hero .in>:nth-child(3){animation-delay:.35s}.hero .in>:nth-child(4){animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.hero h1 i{background:linear-gradient(100deg,#f0ddb8 35%,#fff 50%,#f0ddb8 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em;animation:shine 5s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rv.on{opacity:1;transform:none}
+.btn,.main,.go button{position:relative;overflow:hidden}
+.go button::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,#ffffff38,transparent);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-40%}100%{left:130%}}
+.btn,button{transition:background-color .3s,color .3s,transform .15s}.btn:active,button:active{transform:scale(.97)}
+header nav a{position:relative}header nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s}header nav a:hover::after{transform:scaleX(1)}
+.card svg image{transform-origin:center;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.card:hover svg image,.card:active svg image{transform:scale(1.09)}
+.logo img{animation:rise .9s both}
+dialog[open]{animation:rise .45s cubic-bezier(.2,.7,.2,1)}#cart[open]{animation:slide .45s cubic-bezier(.2,.7,.2,1)}@keyframes slide{from{transform:translateX(100%)}}
+dialog[open]::backdrop{animation:fade .45s}@keyframes fade{from{opacity:0}}
+.choice{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.choice:nth-of-type(2){animation-delay:.07s}.choice:nth-of-type(3){animation-delay:.14s}.choice:nth-of-type(4){animation-delay:.21s}.choice:nth-of-type(5){animation-delay:.28s}
+#count{display:inline-block}#count.bump{animation:bump .6s}@keyframes bump{40%{transform:scale(1.7);color:var(--gold-ink)}}
+html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important}
+html.a11y-still .rv{opacity:1;transform:none}html.a11y-still .hero h1 i{background:none;color:#f0ddb8}html.a11y-contrast .silk{display:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero h1 i{background:none;color:#f0ddb8}@view-transition{navigation:none}}

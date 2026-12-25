@@ -69,3 +69,12 @@ apply();$('opts').querySelector(`[data-a=${k}]`).focus()});
 apply();
 }
 addEventListener('pageshow',e=>{if(e.persisted)$('quiz').close()});
+
+// Apparition au défilement (sans JavaScript, tout reste visible).
+if('IntersectionObserver'in window){
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');seen.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.intro,.chapter,.maison>*,.perks>div,.card,.head>*,details,footer .cols>*').forEach((el,i)=>{el.style.setProperty('--d',(i%4)*.09+'s');el.classList.add('rv');seen.observe(el)});
+}
+// Le compteur du panier rebondit à chaque ajout.
+const count=document.getElementById('count');
+if(count)new MutationObserver(()=>{count.classList.remove('bump');void count.offsetWidth;count.classList.add('bump')}).observe(count,{childList:true,characterData:true,subtree:true});
