@@ -114,7 +114,6 @@ html.a11y-still .rv{opacity:1;transform:none}html.a11y-still .hero h1 i{backgrou
 .as-log{height:calc(36dvh / var(--z,1));overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:85%;padding:11px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;animation:rise .4s both}
 .msg.assistant{align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:4px}.msg.user{align-self:flex-end;background:var(--wine);color:#fff;border-bottom-right-radius:4px}
-.msg.wait{letter-spacing:.3em;animation:blink 1s infinite alternate}@keyframes blink{from{opacity:.3}}
 .as-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px}.as-chips button{flex:none;border-radius:99px;border-color:var(--line);background:var(--paper);letter-spacing:0;text-transform:none;font-size:14px;min-height:44px;padding:8px 16px}
 #asForm{display:flex;gap:8px;padding:0 16px}#asInput{flex:1;font:300 16px Jost,sans-serif;border:1px solid var(--line);border-radius:99px;padding:0 18px;min-height:48px;background:var(--paper);color:var(--ink)}#asForm button{border-radius:99px;padding:8px 18px;letter-spacing:.14em}
 .as-note{font-size:11px;color:var(--soft);text-align:center;padding:10px 16px 14px;margin:auto}#asView{padding:18px;display:grid;gap:12px}#asView[hidden]{display:none}
@@ -241,3 +240,19 @@ html:has(dialog[open]){overflow:hidden}dialog{overscroll-behavior:contain}
 html.a11y-still :is(.blades,.frame){display:none}html.a11y-still :is(.rv,.rv img,.intro>*,.chapter em,.chapter span){clip-path:none!important;transform:none!important;opacity:1!important}html.a11y-still .intro::before{transform:none}html.a11y-contrast :is(.blades,.frame){display:none}
 @media(prefers-reduced-motion:reduce){.blades,.frame{display:none}.hero .silk,.hero .mask>*,.hero .in>*:nth-child(n){animation:none}.rv,.rv img,.intro>*,.chapter em,.chapter span,.intro::before{clip-path:none!important;transform:none!important;transition:none!important;opacity:1!important}}
 #prod .sheet{position:relative}#prod .x{position:absolute;top:10px;right:10px;z-index:3}
+/* Giulia : arrivée des messages, trois points en vague, anneau qui tourne pendant qu'elle écrit. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.msg.assistant{animation:from-left .55s cubic-bezier(.16,1,.3,1) both;transform-origin:left bottom}.msg.user{animation:from-right .55s cubic-bezier(.16,1,.3,1) both;transform-origin:right bottom}
+@keyframes from-left{from{opacity:0;transform:translateX(-18px) scale(.94)}}@keyframes from-right{from{opacity:0;transform:translateX(18px) scale(.94)}}
+.msg .w{animation:word .5s ease both}@keyframes word{from{opacity:0;filter:blur(4px)}}
+.msg.wait{display:flex;gap:6px;padding:17px 18px}.msg.wait i{width:8px;height:8px;border-radius:50%;background:var(--wine);animation:dot 1.2s ease-in-out infinite}.msg.wait i:nth-child(2){animation-delay:.16s}.msg.wait i:nth-child(3){animation-delay:.32s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.3}30%{transform:translateY(-7px);opacity:1}}
+.as-head{justify-content:flex-start}.as-head>[data-close]{margin-left:auto}
+.as-mono{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;font:italic 400 24px "Bodoni Moda",serif;color:#f0ddb8}
+.as-mono::before,.as-mono::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #f0ddb855}
+.as-mono::after{border-color:#f0ddb8 transparent transparent;animation:turn 6s linear infinite}.as-head.thinking .as-mono::after{animation-duration:1s}
+@keyframes turn{to{transform:rotate(1turn)}}
+.as-chips button{animation:chip .6s cubic-bezier(.16,1,.3,1) both}.as-chips button:nth-child(2){animation-delay:.08s}.as-chips button:nth-child(3){animation-delay:.16s}.as-chips button:nth-child(4){animation-delay:.24s}.as-chips button:nth-child(5){animation-delay:.32s}
+@keyframes chip{from{opacity:0;transform:translateY(12px)}}
+html.a11y-still :is(.msg,.msg .w,.msg.wait i,.as-chips button){animation:none}
+@media(prefers-reduced-motion:reduce){.msg,.msg .w,.msg.wait i,.as-chips button,.as-mono::after{animation:none!important}}

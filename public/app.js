@@ -84,7 +84,7 @@ if(box){
 const opts=$('opts'),reset=$('a11yReset');
 $('a11yBtn').setAttribute('aria-label',"Parler à l'assistante et régler l'affichage");
 box.setAttribute('aria-label','Assistante Giulia');
-box.innerHTML=`<div class="as"><div class="as-head"><div><h2 tabindex="-1" autofocus>Giulia</h2><small>Assistante IA</small></div><button data-close>Fermer</button></div>
+box.innerHTML=`<div class="as"><div class="as-head"><span class="as-mono" aria-hidden="true">G</span><div class="as-name"><h2 tabindex="-1" autofocus>Giulia</h2><small>Assistante IA</small></div><button data-close>Fermer</button></div>
 <div class="as-tabs"><button data-tab="chat" aria-pressed="true">Discuter</button><button data-tab="view" aria-pressed="false">Affichage</button></div>
 <div id="asChat"><div class="as-log" id="asLog" role="log" aria-live="polite"></div><div class="as-chips" id="asChips"></div>
 <form id="asForm"><input id="asInput" aria-label="Ta question" placeholder="Pose ta question..." maxlength="500" autocomplete="off"><button class="main">Envoyer</button></form>
@@ -94,6 +94,10 @@ $('asView').append(opts,reset);
 const log=$('asLog');let talk=[],busy=false;
 try{const v=JSON.parse(sessionStorage.getItem('velga-chat'));if(Array.isArray(v))talk=v.filter(m=>m&&typeof m.content==='string')}catch{}
 const bubble=(role,text)=>{const p=document.createElement('p');p.className='msg '+role;p.textContent=text;log.append(p);log.scrollTop=log.scrollHeight;return p};
+const say=text=>{const p=bubble('assistant',''),words=text.split(/(\s+)/),step=Math.min(.045,1.8/words.length);
+words.forEach((w,i)=>{if(!w.trim()){p.append(w);return}const s=document.createElement('span');s.className='w';s.textContent=w;s.style.animationDelay=i*step+'s';p.append(s)});
+log.scrollTop=p.offsetHeight>log.clientHeight?p.offsetTop-log.offsetTop-10:log.scrollHeight;return p};
+const typing=()=>{const p=bubble('assistant wait','');p.innerHTML='<i></i><i></i><i></i><span class="sr">Giulia écrit</span>';box.querySelector('.as-head').classList.add('thinking');return p};
 const keep=(role,content)=>{talk.push({role,content:content.slice(0,600)});talk=talk.slice(-12);try{sessionStorage.setItem('velga-chat',JSON.stringify(talk))}catch{}};
 bubble('assistant',"Bonjour, je suis Giulia. Une question sur les pièces, les tailles, la livraison ou les retours ? Je peux aussi agrandir le texte.");
 talk.forEach(m=>bubble(m.role,m.content));
@@ -111,10 +115,10 @@ apply();return k?"C'est fait. Pour revenir en arrière, ouvre « Affichage » ou
 const help=[[/taille/i,"Le guide des tailles n'est pas encore publié. Les culottes vont de XS à XL, les ensembles, nuisette et body de S à XL."],[/livr|d[ée]lai|exp[ée]di/i,"Les frais et le délai de livraison en France seront affichés avant le paiement. Ils ne sont pas encore fixés."],[/retour|rembours|[ée]change/i,"Tu as 14 jours après réception. Pour l'hygiène, un article scellé puis descellé n'est pas repris."],[/mati[èe]re|coton|dentelle|composition/i,"La composition exacte sera indiquée sur chaque fiche avant l'ouverture."],[/pai|carte|commande/i,"Le paiement n'est pas encore ouvert. Rien ne peut être débité pour le moment."],[/choisir|conseil|prix|combien|cadeau/i,"Touche « Trouver ma Velga » : deux questions et je te montre les pièces. Les prix vont de "+eur(Math.min(...P.map(p=>p.p)))+" à "+eur(Math.max(...P.map(p=>p.p)))+"."]];
 const fallback=q=>(help.find(([re])=>re.test(q))||[0,"Je ne peux pas répondre pour le moment. La page Aide couvre la livraison, les retours et les matières."])[1];
 const send=async q=>{q=q.trim();if(!q||busy)return;bubble('user',q);keep('user',q);
-const done=command(q);if(done){bubble('assistant',done);keep('assistant',done);return}
-busy=true;const wait=bubble('assistant wait','...');let reply;
+const done=command(q);if(done){say(done);keep('assistant',done);return}
+busy=true;const wait=typing(),since=Date.now();let reply;
 try{const stop=new AbortController();setTimeout(()=>stop.abort(),20000);const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:talk.slice(-8)}),signal:stop.signal});if(r.ok)reply=(await r.json()).reply}catch{}
-reply=reply||fallback(q);wait.remove();bubble('assistant',reply);keep('assistant',reply);busy=false};
+reply=reply||fallback(q);await new Promise(ok=>setTimeout(ok,Math.max(0,900-(Date.now()-since))));wait.remove();box.querySelector('.as-head').classList.remove('thinking');say(reply);keep('assistant',reply);busy=false};
 $('asForm').addEventListener('submit',e=>{e.preventDefault();const i=$('asInput'),q=i.value;if(busy)return;i.value='';send(q)});
 $('asChips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')send(e.target.textContent)});
 box.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t)return;for(const b of box.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b===t);$('asChat').hidden=t.dataset.tab!=='chat';$('asView').hidden=t.dataset.tab!=='view'});
