@@ -1,0 +1,12 @@
+#adhesion{max-width:440px;margin:26px auto 0;color:var(--gold-ink);font:italic 400 clamp(18px,2vw,22px)/1.45 "Bodoni Moda",serif;text-wrap:balance}
+#adhesion::before{content:"";display:block;width:52px;height:1px;background:var(--gold);margin:0 auto 22px}
+#adhesion form{display:grid;gap:12px;text-align:left;color:var(--ink);font:400 15px/1.5 Jost,system-ui,sans-serif;text-wrap:wrap}
+#cercle-mail{font:400 16px Jost,system-ui,sans-serif;min-height:50px;width:100%;border:1px solid var(--line);border-radius:0;color:var(--ink);background:var(--paper);padding:10px 12px}
+#cercle-mail::placeholder{color:var(--soft)}
+#adhesion .optin{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-weight:300}
+#adhesion [type=checkbox]{flex-shrink:0;width:21px;height:21px;margin:1px 0 0;accent-color:var(--wine)}
+#adhesion small{color:var(--soft);font-size:14px}
+#adhesion a{text-underline-offset:3px}
+#adhesion button{min-height:50px;margin-top:8px;white-space:normal}
+#adhesion button:disabled{opacity:.68;cursor:progress}
+#adhesion [role=status]:not(:empty){margin:16px auto 0;max-width:36ch;color:var(--wine);font:400 16px/1.55 Jost,system-ui,sans-serif}

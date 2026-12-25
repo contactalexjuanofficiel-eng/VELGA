@@ -76,3 +76,70 @@ html.a11y-contrast #satin,html.a11y-still #satin{display:none}
  #satin{display:none}
  #ecrin *{transition:none!important}
 }
+
+/* Le film de satin est continu, même au moment où le portrait apparaît. */
+#film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero .silk{object-position:center 19%;mask-image:linear-gradient(180deg,#000 22%,#000e 45%,#0000 90%);-webkit-mask-image:linear-gradient(180deg,#000 22%,#000e 45%,#0000 90%)}
+.hero::before{background:linear-gradient(180deg,#14020800 20%,#14020830 38%,#14020885 78%,#1402083d)}
+.hero .in{padding:40px 18px 34px;min-height:max(510px,calc(100svh - var(--chrome,108px)))}
+.hero h1{font-size:clamp(46px,min(15.8vw,9svh),90px);line-height:1.04;margin-bottom:32px}
+.hero h1 i{padding-inline:.16em}
+.hero .secret{font-size:14px}
+.hero #discover{font-size:11px;letter-spacing:.15em;max-width:100%;padding:14px 18px}
+#pauseFilm{position:absolute;bottom:11px;left:12px;z-index:3;display:grid;place-items:center;min-height:44px;width:44px;padding:0;border:1px solid #fff7;border-radius:50%;background:#16020833}
+#pauseFilm[hidden]{display:none}
+@media(min-width:800px){
+ .hero .silk{width:60%;left:auto;object-position:50% 20%;mask-image:linear-gradient(95deg,transparent 4%,#000 46%);-webkit-mask-image:linear-gradient(95deg,transparent 4%,#000 46%)}
+ .hero .in{width:54%;margin:0;justify-content:center;min-height:max(550px,calc(100svh - var(--chrome,100px)))}
+ .hero::before{background:linear-gradient(90deg,#1d040b68,#1d040b38 48%,transparent 77%)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero:not(.a2,.a3) .silk{animation:apparition 2.4s cubic-bezier(.16,.76,.35,1) both}
+ @keyframes apparition{from{opacity:0}to{opacity:1}}
+ .hero h1 i{color:transparent;background:linear-gradient(110deg,#f3dbb7 32%,#fff5df 46%,#fffae9 49%,#dfb37d 58%,#f3dbb7 68%) 100% 50% / 300% 100% text}
+ .hero:not(.a2,.a3) .in>h1 i{animation:glide 1s var(--ease) .38s both,or 3s ease .7s both}
+ @keyframes or{to{background-position:0 50%}}
+ .hero:not(.a2,.a3) .in>a{animation-delay:.64s}
+ main{transition:opacity .32s ease,transform .32s ease}
+ .visite main{opacity:0;transform:translateY(-8px)}
+}
+html.a11y-contrast #film,html.a11y-contrast #pauseFilm{display:none}
+html.a11y-contrast .hero h1 i{color:white;background:none}
+.signature,#cercle{text-align:center;padding:clamp(65px,9vw,125px) 20px}
+.signature h2{max-width:26ch;margin:22px auto 26px;font-size:clamp(27px,4vw,48px);line-height:1.34;text-wrap:balance}
+.signature i{white-space:nowrap;color:var(--gold-ink)}
+.monogram{font:400 25px/1 "Bodoni Moda",serif;color:var(--gold-ink);display:flex;align-items:center;justify-content:center;gap:14px}
+.monogram::before,.monogram::after{content:"";height:1px;width:48px;background:var(--gold)}
+.conseil,.recit{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;max-width:1440px;margin:auto}
+.conseil{background:#eee5df}
+.conseil img{width:100%;height:100%;min-height:0;aspect-ratio:6/5;object-fit:cover}
+.texte{align-self:center;text-align:center;padding:clamp(40px,6vw,90px) clamp(22px,4vw,68px)}
+.texte p,#cercle>p{margin:18px auto 0;color:var(--soft);max-width:40ch;font-size:17px;line-height:1.62;text-wrap:pretty}
+.texte h2,#titre-cercle{margin-top:20px;font-size:clamp(30px,3.8vw,46px);line-height:1.22}
+.texte .kicker,.signature .kicker{color:var(--gold-ink)}
+.texte .main{margin-top:24px;padding-inline:34px}
+#ecrin{margin-top:0;scroll-margin-top:65px}
+.papier{background:var(--wine) url(img/bordeaux.jpg) center/cover;display:grid;place-items:center;min-height:300px;overflow:hidden}
+.papier div{width:56%;aspect-ratio:1.62;background:#fbf5eb;box-shadow:0 22px 30px #12010880;display:grid;place-items:center;transform:rotate(-9deg);outline:1px solid #b5905e8a;outline-offset:-9px}
+.papier img{width:59%}
+#cercle{border-top:1px solid var(--line);scroll-margin-top:52px}
+#cercle>p{margin-bottom:20px}
+html.a11y-contrast .conseil{background:white}
+@media(max-width:740px){
+ .conseil,.recit{grid-template-columns:1fr}
+ .conseil img{aspect-ratio:16/10}
+ .papier{min-height:unset;aspect-ratio:1.55;grid-row:1}
+ .recit{margin-top:52px}
+ .texte p,#cercle>p{font-size:16px}
+}
+@media(max-width:365px){
+ .hero .in{padding-bottom:63px}
+ .hero #discover{min-width:0}
+ .hero h1{font-size:45px}
+}
+html:is(.a11y-big1,.a11y-big2) .hero .in{min-height:max(510px,calc(100svh / var(--z,1) - var(--chrome,108px)))}
+@media(max-width:480px){
+ html:is(.a11y-big1,.a11y-big2) .hero .in{padding:24px 12px 64px}
+ html:is(.a11y-big1,.a11y-big2) .hero h1{font-size:clamp(34px,10vw,46px);margin-bottom:20px}
+ html:is(.a11y-big1,.a11y-big2) .hero #discover{min-width:0}
+}

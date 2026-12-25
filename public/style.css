@@ -293,3 +293,30 @@ body:has(footer){padding-bottom:0}body:has(.go) footer{padding-bottom:120px}
 }
 
 #menu a[href="dressing.html"]::before{background-image:url(img/rose.jpg)}
+
+/* Le conseil personnel VELGA */
+#quiz .adviser{padding:16px clamp(14px,5vw,36px) 36px;grid-template-columns:minmax(0,1fr);gap:12px;overflow-wrap:anywhere}
+#quiz .adviser .row{display:grid;grid-template-columns:1fr minmax(64px,90px) 1fr;gap:6px}
+#quiz .adviser .row img{width:100%;height:auto}
+#quiz .adviser .row button:first-child{justify-self:start}
+#quiz .adviser .row button:last-child{justify-self:end}
+#quiz .path{display:flex;gap:6px;margin:6px 0 clamp(10px,4svh,32px)}
+#quiz .path span{flex:1;background:var(--line);height:2px}
+#quiz .path .done{background:var(--gold-ink)}
+#quiz .adviser h2{font-size:clamp(24px,6.8vw,33px);line-height:1.24;margin:0 auto}
+#quiz .adviser .recap,#quiz .adviser .advice{line-height:1.5;margin:0 auto 10px;font-size:15px;text-wrap:balance}
+#quiz .adviser .recap{font-size:14px;color:var(--gold-ink)}
+#quiz .choice{padding:8px 8px 8px 16px;gap:10px;font-size:clamp(17px,5vw,21px)}
+#quiz .choice small{margin-top:3px;font-size:14px}
+#quiz .choice img{width:clamp(52px,18vw,82px);height:clamp(62px,10svh,86px)}
+#quiz .choice[aria-pressed=true]{border-color:var(--wine);box-shadow:inset 3px 0 var(--wine)}
+#quiz .suggestion{background:var(--paper);color:var(--ink);border-color:var(--line);padding:10px;display:grid;grid-template-columns:22% 1fr;gap:14px;text-align:left;text-transform:none;letter-spacing:0;font:300 14px/1.45 Jost,sans-serif}
+#quiz .suggestion:hover{border-color:var(--gold-ink)}
+#quiz .suggestion .swatch{position:relative}
+#quiz .suggestion img{position:absolute;width:100%;height:100%}
+#quiz .suggestion small{display:block;color:var(--gold-ink);text-transform:uppercase;letter-spacing:.15em;font:400 10px Jost,sans-serif}
+#quiz .suggestion strong{display:block;margin:4px 0;font:400 19px/1.18 "Bodoni Moda",serif}
+#quiz .suggestion b{display:block;margin-top:8px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+#quiz .redo{border:none;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:640px){#quiz{height:auto;max-height:calc(94dvh / var(--z,1))}}
+@media(max-height:740px){#quiz .adviser{gap:9px;padding-top:10px}#quiz .path{margin:0 0 6px}#quiz .choice{min-height:70px}#quiz .choice img{height:56px}}

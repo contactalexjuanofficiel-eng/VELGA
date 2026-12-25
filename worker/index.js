@@ -1,6 +1,7 @@
-// Fonctions serveur de la boutique : paiement Stripe (mode test uniquement) et assistante (chat.js).
+// Fonctions serveur de la boutique. Le paiement Stripe reste en mode test uniquement.
 import { COLORS, PRODUCTS } from './catalog.js';
 import { chat } from './chat.js';
+import { cercle } from './cercle.js';
 
 const json = (body, status = 200) => Response.json(body, { status });
 const CLOSED = "Le paiement n'est pas encore ouvert. Rien n'a été débité et aucune commande n'a été passée.";
@@ -66,6 +67,7 @@ export default {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/checkout') return checkout(request, env);
     if (pathname === '/api/chat') return chat(request, env);
+    if (pathname === '/api/cercle') return cercle(request, env);
     return env.ASSETS.fetch(request);
   },
 };

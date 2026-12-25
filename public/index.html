@@ -7,7 +7,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="maison.css">
+<link rel="stylesheet" href="maison.css?v=3">
+<link rel="stylesheet" href="coeurs.css">
+<link rel="stylesheet" href="cercle.css">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <pattern id="lace" width="22" height="22" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e8cfa6" stroke-opacity=".34" stroke-width=".7"><path d="M11 2q5 4 0 9q-5-5 0-9M11 20q5-4 0-9q-5 5 0 9M2 11q4-5 9 0q-5 5-9 0M20 11q-4-5-9 0q5 5 9 0"/><circle cx="0" cy="0" r="3.4"/><circle cx="22" cy="0" r="3.4"/><circle cx="0" cy="22" r="3.4"/><circle cx="22" cy="22" r="3.4"/></g></pattern>
@@ -18,9 +20,36 @@
 <header><div class="bar"><button class="icon burger" id="openMenu" aria-label="Menu" aria-haspopup="dialog"><i></i><i></i><i></i></button><a class="logo" href="index.html"><picture><img src="logo/velga-mot.svg" alt="Velga Lingerie"></picture></a><div class="acts"><button class="icon" id="openAccount" aria-label="Mon compte" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></button><button class="icon" id="openCart" aria-label="Panier"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="count">0</span></button></div></div>
 </header>
 <main id="top">
-<section class="hero"><img class="silk" src="img/photo-accueil.jpg" alt="" fetchpriority="high" width="1100" height="1588"><div class="in"><em>Velga Lingerie</em><h1>L'art du <i>dessous</i></h1><p>Des pièces pour les jours ordinaires, et pour les soirs qui ne le sont pas.</p><a class="btn" href="boutique.html">Découvrir la maison</a><a class="secret" href="#ecrin">Explorer l’écrin</a></div></section>
+<section class="hero" aria-label="La collection VELGA">
+  <video id="film" aria-hidden="true" muted playsinline loop preload="none" poster="img/bordeaux.jpg" data-src="img/velga.mp4"></video>
+  <img class="silk" src="img/photo-accueil.jpg" alt="" fetchpriority="high" width="1100" height="1588">
+  <div class="in">
+    <em>Velga Lingerie</em>
+    <h1>L’art du <i>dessous</i></h1>
+    <a class="btn" id="discover" href="boutique.html">Découvrir la collection</a>
+    <a class="secret" href="#ecrin">Explorer l’écrin</a>
+  </div>
+  <button id="pauseFilm" hidden aria-label="Mettre la vidéo en pause">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+  </button>
+</section>
 <div class="intro"><span class="kicker">Les collections</span><h2>Quatre façons d'être toi</h2><p>La douceur, l'accord parfait, la nuit, l'interdit.</p></div>
 <nav class="chapters" aria-label="Nos collections"><a class="chapter" href="culottes.html"><img src="img/photo-rose.jpg" alt="" loading="lazy"><em>Les Douces</em><span>Culottes</span></a><a class="chapter" href="ensembles.html"><img src="img/photo-marine.jpg" alt="" loading="lazy"><em>Les Accordées</em><span>Ensembles</span></a><a class="chapter" href="nuit.html"><img src="img/photo-matin.jpg" alt="" loading="lazy"><em>Les Nocturnes</em><span>Nuit</span></a><a class="chapter" href="tres-sexy.html"><img src="img/photo-body.jpg" alt="" loading="lazy"><em>Les Interdites</em><span>Très sexy</span></a></nav>
+<section class="signature" aria-label="La signature VELGA">
+  <span class="kicker">La signature Velga</span>
+  <h2>La première personne à qui tu dois plaire, <i>c’est toi.</i></h2>
+  <div class="monogram" aria-hidden="true">V</div>
+</section>
+<section class="conseil" aria-labelledby="titre-conseil">
+  <img src="img/photo-pose.jpg" alt="" loading="lazy" width="620" height="520">
+  <div class="texte">
+    <span class="kicker">Le conseil personnel</span>
+    <h2 id="titre-conseil">Trouver <i>ma Velga</i></h2>
+    <p>Une coupe que tu aimes, une couleur qui te tente… Réponds à quatre questions pour découvrir les pièces qui te correspondent.</p>
+    <button class="main" id="debutConseil" aria-haspopup="dialog">Commencer</button>
+  </div>
+</section>
+<section id="coeurs" aria-label="Les coups de cœur"></section>
 <section id="ecrin" aria-labelledby="titre-ecrin">
   <div class="stage">
     <canvas id="satin" aria-hidden="true"></canvas>
@@ -68,7 +97,23 @@
     <noscript><a class="btn main" href="dressing.html">Composer ma tenue</a></noscript>
   </div>
 </section>
-<section class="maison"><span class="kicker">La maison</span><h2>Ce qui se porte en secret mérite du soin</h2><p>VELGA LINGERIE se construit pièce après pièce. Les premières photos arrivent bientôt.</p></section>
+<section class="recit" aria-labelledby="histoire">
+  <div class="texte">
+    <span class="kicker">L’histoire de Velga</span>
+    <h2 id="histoire">Quatre prénoms.<br><i>Cinq lettres.</i></h2>
+    <p>Avant d’être une marque de lingerie, VELGA était un jeu de lettres en famille. On a mêlé les lettres de quatre prénoms, les nôtres, jusqu’à trouver ce nom.</p>
+    <p>Ce qu’on aime dans la lingerie, c’est cette même part d’intimité. Un détail qu’on garde pour soi, juste pour le plaisir de le porter.</p>
+  </div>
+  <div class="papier" aria-hidden="true">
+    <div><img src="logo/velga-mot.svg" alt="" loading="lazy"></div>
+  </div>
+</section>
+<section id="cercle" aria-labelledby="titre-cercle">
+  <div class="monogram" aria-hidden="true">V</div>
+  <h2 id="titre-cercle">Le cercle privé <i>VELGA</i></h2>
+  <p>Les nouveautés, les collections en avant-première et les offres exclusives, dans ta boîte mail.</p>
+  <div id="adhesion">Les inscriptions ouvriront prochainement.</div>
+</section>
 <section class="band"><div class="in perks"><div><b>14 jours</b><p>Pour changer d'avis, sauf article descellé.</p></div><div><b>France</b><p>Frais et délai de livraison affichés avant de payer.</p></div><div><b>Paiement</b><p>Par carte, avec Stripe, dès l'ouverture.</p></div></div></section>
 </main>
 <footer><img src="logo/velga-logo-blanc.svg" alt="Velga Lingerie"><div class="cols">
@@ -83,6 +128,8 @@
 <dialog id="cart" aria-label="Panier"><div><div class="row"><h2>Panier</h2><button data-close>Fermer</button></div><div id="lines"></div><div class="row price"><span>Total</span><span id="total"></span></div><p><small>Hors livraison, frais affichés avant le paiement.</small></p><p id="msg" role="status" hidden></p><p class="soon-pay">Le paiement n'est pas encore ouvert.</p><button class="main" id="pay">Passer commande</button><button data-close>Continuer mes achats</button></div></dialog>
 <dialog id="menu" aria-label="Menu"><div><div class="row"><span class="kicker">Menu</span><button data-close>Fermer</button></div><nav aria-label="Pages"><a href="index.html" style="--i:0" aria-current="page"><em>Accueil</em></a><a href="boutique.html" style="--i:1"><em>La collection</em><small>Tout voir</small></a><a href="culottes.html" style="--i:2"><em>Les Douces</em><small>Culottes</small></a><a href="ensembles.html" style="--i:3"><em>Les Accordées</em><small>Ensembles</small></a><a href="nuit.html" style="--i:4"><em>Les Nocturnes</em><small>Nuit</small></a><a href="tres-sexy.html" style="--i:5"><em>Les Interdites</em><small>Très sexy</small></a><a href="dressing.html" style="--i:6"><em>Le Dressing</em><small>Composer</small></a><a href="aide.html" style="--i:7"><em>Aide</em><small>Livraison, retours</small></a></nav><button class="menu-quiz" id="menuQuiz">Trouver ma Velga</button></div></dialog>
 <dialog id="account" aria-label="Mon compte"><div><div class="row"><h2>Mon compte</h2><button data-close>Fermer</button></div><p>Bientôt, tu pourras créer ton compte et te connecter ici pour suivre tes commandes.</p><p class="soon">La connexion n'est pas encore ouverte.</p></div></dialog>
+<script src="coeurs.js"></script>
 <script src="app.js"></script>
-<script src="maison.js"></script>
+<script src="maison.js?v=3"></script>
+<script src="cercle.js"></script>
 </body></html>
