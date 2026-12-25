@@ -20,7 +20,7 @@ Le nom VELGA (disponibilité à vérifier sur data.inpi.fr, domaine et réseaux)
 - `worker/` : paiement Stripe Checkout en mode test et catalogue serveur (`catalog.js`). `npm test` vérifie qu'il correspond à la page.
 - Mise en ligne : voir `DEPLOIEMENT.md` (pas encore faite).
 
-Style voulu par le propriétaire : girly (rose, formes arrondies, nœuds, tutoiement). Couleurs : framboise #c2185b, roses pâles, prune #4a1233. Polices : Dancing Script (accents), Playfair Display (titres), Quicksand (texte).
+Style voulu par le propriétaire : girly, avec une structure de grande marque de lingerie (inspiration sans copie), tutoiement. Logo : « VELGA » en majuscules Bodoni (`public/logo/`). Couleurs : framboise #c2185b, rose pâle, prune #2a0f1e. Polices : Bodoni Moda (titres), Jost (texte). Pas de fausse promo ni d'urgence inventée.
 
 ## Étapes
 1. **Fournisseur** : obtenir les vrais prix d'achat, frais de livraison vers la France, références, couleurs et tailles ; puis ajuster le catalogue avec l'accord du propriétaire.
