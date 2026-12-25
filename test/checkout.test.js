@@ -10,7 +10,7 @@ const call = (items, e = env, origin = 'https://shop.test') =>
   worker.fetch(new Request('https://shop.test/api/checkout', { method: 'POST', headers: { origin }, body: JSON.stringify({ items }) }), e);
 
 test('le catalogue serveur correspond à la page', () => {
-  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
   const shown = [...html.matchAll(/\{id:'(\w+)',(?:bow:\[\d+,\d+\],)?g:'\w+',n:'([^']*)',p:(\d+),.*?s:(letters|bra),/g)];
   assert.equal(shown.length, Object.keys(PRODUCTS).length);
   for (const [, id, name, euros, sizes] of shown) {

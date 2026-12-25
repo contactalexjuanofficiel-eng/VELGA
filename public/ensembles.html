@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Ensembles · VELGA LINGERIE</title>
+<link rel="icon" href="logo/velga-monogramme.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="logo/velga-monogramme.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="VELGA LINGERIE pour femmes : culottes, ensembles, nuit et pièces très sexy.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-cat="ensembles">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="lace" width="18" height="18" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-opacity=".5"><circle cx="9" cy="9" r="4.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="0" cy="0" r="3"/><circle cx="18" cy="0" r="3"/><circle cx="0" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></g></pattern>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0f1e" stop-opacity=".4"/></linearGradient>
+</defs></svg>
+<div class="strip">Boutique en préparation : le paiement n'est pas encore ouvert</div>
+<header><div class="bar"><a class="help" href="aide.html">Aide</a><a class="logo" href="index.html"><picture><source srcset="logo/velga-mot-blanc.svg" media="(prefers-color-scheme: dark)"><img src="logo/velga-mot.svg" alt="Velga Lingerie"></picture></a><button id="openCart">Panier (<span id="count">0</span>)</button></div>
+<nav aria-label="Catégories"><a href="boutique.html">Tout</a><a href="culottes.html">Culottes</a><a href="ensembles.html" aria-current="page">Ensembles</a><a href="nuit.html">Nuit</a><a href="tres-sexy.html">Très sexy</a></nav></header>
+<main id="top">
+<div class="head"><h1>Ensembles</h1><p>Le soutien-gorge et la culotte assortis.</p></div>
+<section class="band"><div class="in"><div class="grid" id="grid"></div><p class="note">Prix provisoires, produits illustrés, couleurs et tailles à confirmer.</p></div></section>
+</main>
+<footer><img src="logo/velga-logo-blanc.svg" alt="Velga Lingerie"><div class="cols">
+<div><h3>Boutique</h3><a href="culottes.html">Culottes</a><a href="ensembles.html">Ensembles</a><a href="nuit.html">Nuit</a><a href="tres-sexy.html">Très sexy</a></div>
+<div><h3>Aide</h3><a href="aide.html#livraison">Livraison</a><a href="aide.html#retours">Retours</a><a href="aide.html#matieres">Matières</a></div>
+<div><h3>Informations</h3><a href="aide.html#mentions">Mentions légales</a></div></div><p>VELGA LINGERIE, boutique en préparation.</p></footer>
+<dialog id="prod" aria-label="Fiche produit"></dialog>
+<div class="go"><button id="goQuiz">Je fonce</button></div>
+<button id="a11yBtn" aria-label="Réglages d'accessibilité"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="1.6"/><path d="M4 8l8 1.5L20 8M12 9.5V15M12 15l-4 7M12 15l4 7"/></svg></button>
+<dialog id="quiz" aria-label="Trouver ta pièce"></dialog>
+<dialog id="a11y" aria-label="Accessibilité"><div><div class="row"><h2>Accessibilité</h2><button data-close>Fermer</button></div><div class="opts" id="opts"></div><button id="a11yReset">Tout réinitialiser</button></div></dialog>
+<dialog id="cart" aria-label="Panier"><div><div class="row"><h2>Panier</h2><button data-close>Fermer</button></div><div id="lines"></div><div class="row price"><span>Total</span><span id="total"></span></div><p><small>Hors livraison, frais affichés avant le paiement.</small></p><p id="msg" role="status" hidden></p><button class="main" id="pay">Passer commande</button><button data-close>Continuer mes achats</button></div></dialog>
+<script src="app.js"></script>
+</body></html>

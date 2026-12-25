@@ -1,195 +1,35 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>VELGA, lingerie</title>
+<title>VELGA LINGERIE</title>
 <link rel="icon" href="logo/velga-monogramme.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="logo/velga-monogramme.png">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="VELGA, lingerie pour femmes : culottes, ensembles, nuit et pièces très sexy.">
+<meta name="description" content="VELGA LINGERIE pour femmes : culottes, ensembles, nuit et pièces très sexy.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@400;500;600&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#170a11);--ink:light-dark(#2a0f1e,#fbeaf1);--tile:light-dark(#f8f3f5,#f6dde7);--blush:light-dark(#ffdde9,#3a1528);--line:light-dark(#e9dbe1,#4a2337);--hot:light-dark(#c2185b,#ff8fbb)}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:120px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,4.5vw,42px);text-transform:uppercase;letter-spacing:.04em;text-align:center}p{margin:0;max-width:62ch}a{color:inherit}[hidden]{display:none!important}
-button,.btn{font:500 14px Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:inherit;cursor:pointer;min-height:48px;border:1px solid var(--ink);background:none;padding:12px 24px;border-radius:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.in{max-width:1200px;margin:auto}.band{padding:clamp(40px,6vw,80px) 16px}
-.strip{background:#2a0f1e;color:#fff;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 16px}
-.bar>a.help{font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:12px 0}
-.logo{display:flex;align-items:center;min-height:48px}.logo img{display:block;height:26px;width:auto}
-#openCart{justify-self:end;border:0;padding:10px 0;font-size:13px}
-header nav{display:flex;justify-content:safe center;gap:clamp(14px,3.5vw,28px);overflow-x:auto;padding:0 16px;white-space:nowrap}
-header nav a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:12px 0}
-.hero{background:radial-gradient(ellipse at 75% 30%,#8a1844,transparent 65%),#2a0f1e;color:#fff;text-align:center;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:36px 16px 56px;min-height:min(600px,76vh)}
-.hero em{font:italic 500 28px "Bodoni Moda",serif;color:#ffc2d9}.hero h1{font-size:clamp(46px,9vw,92px);text-transform:uppercase;letter-spacing:.03em;margin:6px 0 14px}
-.hero p{margin:0 auto 24px;max-width:30ch;color:#ffe6f0}.hero .btn{background:#fff;border-color:#fff;color:#2a0f1e;min-width:220px}
-.hero svg{width:100%;max-width:420px;margin:auto;filter:drop-shadow(0 20px 30px #0008)}
-@media(max-width:700px){.hero .in{grid-template-columns:1fr;gap:0;min-height:0;padding-top:12px}.hero svg{max-width:300px}}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}@media(max-width:800px){.tiles{grid-template-columns:1fr 1fr}}
-.tiles a{background:var(--tile);color:#2a0f1e;text-decoration:none;text-align:center;padding:8px 8px 20px}.tiles svg{display:block;width:100%}
-.tiles span{font:500 clamp(19px,2.6vw,27px) "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:.03em}
-.pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.pick button{border-color:var(--line);padding:10px 16px;display:inline-flex;gap:8px;align-items:center}
-.pick [aria-pressed=true],.sizes [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.pick i{width:16px;height:16px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px var(--line)}
-#cats{margin:22px 0 30px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 12px}@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 8px}}
-.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px}.card:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.card svg,.shot{display:block;width:100%;aspect-ratio:4/5;background:var(--tile);transition:filter .2s}.card:hover svg{filter:brightness(.95)}
-.card small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-top:8px}
-.card h3{font:500 14px/1.35 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase}.card b{font-weight:600}
-.note{font-size:13px;margin:30px auto 0;text-align:center;opacity:.75}
-.duo{background:var(--blush)}.duo .in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px;text-align:center}@media(max-width:700px){.duo .in{grid-template-columns:1fr}}
-.duo svg{width:100%;max-width:320px;margin:auto}.duo p{margin:14px auto 22px}
-.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}@media(max-width:700px){.perks{grid-template-columns:1fr}}
-.perks b{display:block;font:500 20px "Bodoni Moda",serif;text-transform:uppercase;margin-bottom:6px}.perks p{margin:auto}
-#aide .in{max-width:760px}#aide h2{margin-bottom:24px}details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:500}details p{padding-bottom:18px}
-footer{background:#2a0f1e;color:#fff;text-align:center;padding:48px 16px 40px}footer img{width:min(230px,70%);display:block;margin:0 auto 30px}
-footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:760px;margin:auto}@media(max-width:600px){footer .cols{grid-template-columns:1fr}}
-footer h3{font:600 12px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffc2d9;margin-bottom:6px}
-footer a{display:block;text-decoration:none;padding:10px 0;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
-footer>p{margin:30px auto 0;font-size:12px;opacity:.7}
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-height:92dvh;overflow:auto;width:min(860px,calc(100% - 20px))}dialog::backdrop{background:#2a0f1eaa}
-.sheet{display:grid;grid-template-columns:1fr 1fr}.sheet>div{padding:24px;display:grid;gap:14px;align-content:center}.sheet h2{font-size:26px}@media(max-width:640px){.sheet{grid-template-columns:1fr}.shot{aspect-ratio:auto;max-height:280px}}
-.price{font-size:20px;font-weight:600;text-align:center}.sizes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.sizes button{min-width:52px;padding:8px;border-color:var(--line)}.sheet p{text-align:center}
-#cart{margin:0 0 0 auto;width:min(440px,100%);height:100dvh;max-height:none;max-width:none}#cart>div{padding:22px;min-height:100%;display:flex;flex-direction:column;gap:16px}#cart h2{font-size:24px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.line{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.line svg{background:var(--tile);width:76px}
-.qty{display:flex;align-items:center;gap:10px}.qty button{width:48px;padding:0}#lines{flex:1}#msg{background:var(--blush);padding:14px}
-body{padding-bottom:84px}
-.go{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px 84px 12px 14px;background:var(--bg);border-top:1px solid var(--line)}
-.go button{display:block;width:100%;max-width:520px;margin:auto;background:#ffc2d9;border-color:#ffc2d9;color:#2a0f1e;font-weight:600}
-#a11yBtn{position:fixed;right:14px;bottom:12px;z-index:7;width:56px;height:56px;min-height:56px;padding:0;border-radius:50%;background:#2a0f1e;color:#fff;border:2px solid #fff;display:grid;place-items:center}
-#quiz{width:100%;max-width:560px;height:100dvh;max-height:100dvh}#quiz>div{padding:16px 18px 30px;display:grid;gap:14px}
-#quiz .row button{border:0;padding:8px 0;font-size:12px}#quiz h2{font-size:26px;margin:8px 0}#quiz p{text-align:center;margin:auto;opacity:.75}
-.choice{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:104px;padding:4px 10px 4px 20px;border:0;border-radius:14px;background:var(--tile);color:#2a0f1e;text-align:left}
-.choice svg{width:96px;height:96px;flex:none}.choice i{width:52px;height:52px;border-radius:50%;margin-right:18px;border:2px solid #fff;flex:none}
-#a11y{width:min(440px,calc(100% - 20px))}#a11y>div{padding:20px;display:grid;gap:10px}#a11y h2{font-size:24px}
-#a11y .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#a11y .opts button{letter-spacing:0;text-transform:none;font-size:15px;min-height:64px;padding:8px;border-color:var(--line)}
-#a11y .opts [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-html.a11y-big1{zoom:1.15}html.a11y-big2{zoom:1.3}html.a11y-mono{filter:grayscale(1)}
-html.a11y-contrast{color-scheme:light;--ink:#000;--bg:#fff;--hot:#7a0033;--line:#000;--blush:#fff;--tile:#eee}
-html.a11y-contrast :is(.strip,.hero,footer){background:#000;color:#fff}html.a11y-contrast :is(.hero p,.hero em,footer h3){color:#fff}
-html.a11y-font body,html.a11y-font body *{font-family:Arial,Verdana,sans-serif!important}
-html.a11y-space body,html.a11y-space body *{letter-spacing:.06em!important;word-spacing:.16em!important;line-height:1.8!important}
-html.a11y-links a{text-decoration:underline!important}
-html.a11y-targets :is(button,.btn,header nav a,footer a,summary){min-height:60px}
-html.a11y-still *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-html{scroll-padding-bottom:90px}header nav a{flex:none}#openCart{white-space:nowrap}.line .row{flex-wrap:wrap}
-html.a11y-big1{--z:1.15}html.a11y-big2{--z:1.3}dialog{max-height:calc(92dvh / var(--z,1))}
-#cart{height:calc(100dvh / var(--z,1));max-height:none}#quiz{height:calc(100dvh / var(--z,1));max-height:calc(100dvh / var(--z,1))}
-html.a11y-contrast .logo img{filter:brightness(0)}html.a11y-mono dialog{filter:grayscale(1)}
-.sheet .add{position:sticky;bottom:0;box-shadow:0 0 0 10px var(--bg)}
-@media(max-width:640px){.shot{max-height:30dvh}.sheet>div{padding:18px;gap:12px}}
-</style></head><body>
+<link rel="stylesheet" href="style.css">
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <pattern id="lace" width="18" height="18" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-opacity=".5"><circle cx="9" cy="9" r="4.5"/><circle cx="9" cy="9" r="1.2"/><circle cx="0" cy="0" r="3"/><circle cx="18" cy="0" r="3"/><circle cx="0" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></g></pattern>
 <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a0f1e" stop-opacity=".4"/></linearGradient>
 </defs></svg>
 <div class="strip">Boutique en préparation : le paiement n'est pas encore ouvert</div>
-<header><div class="bar"><a class="help" href="#aide">Aide</a><a class="logo" href="#top"><picture><source srcset="logo/velga-mot-blanc.svg" media="(prefers-color-scheme: dark)"><img src="logo/velga-mot.svg" alt="Velga"></picture></a><button id="openCart">Panier (<span id="count">0</span>)</button></div>
-<nav aria-label="Catégories"><a href="#boutique" data-go="">Tout</a><a href="#boutique" data-go="culottes">Culottes</a><a href="#boutique" data-go="ensembles">Ensembles</a><a href="#boutique" data-go="nuit">Nuit</a><a href="#boutique" data-go="sexy">Très sexy</a></nav></header>
-<section class="hero" id="top"><div class="in"><svg viewBox="30 0 240 290" aria-hidden="true" id="herop"></svg><div><em>La collection</em><h1>Ose-toi</h1><p>Des culottes de tous les jours aux pièces les plus sexy.</p><a class="btn" href="#boutique" data-go="">Découvrir</a></div></div></section>
+<header><div class="bar"><a class="help" href="aide.html">Aide</a><a class="logo" href="index.html"><picture><source srcset="logo/velga-mot-blanc.svg" media="(prefers-color-scheme: dark)"><img src="logo/velga-mot.svg" alt="Velga Lingerie"></picture></a><button id="openCart">Panier (<span id="count">0</span>)</button></div>
+<nav aria-label="Catégories"><a href="boutique.html">Tout</a><a href="culottes.html">Culottes</a><a href="ensembles.html">Ensembles</a><a href="nuit.html">Nuit</a><a href="tres-sexy.html">Très sexy</a></nav></header>
+<main id="top">
+<section class="hero"><div class="in"><svg viewBox="30 0 240 290" aria-hidden="true" id="herop"></svg><div><em>La collection</em><h1>Ose-toi</h1><p>Des culottes de tous les jours aux pièces les plus sexy.</p><a class="btn" href="boutique.html">Découvrir</a></div></div></section>
 <nav class="tiles" id="tiles" aria-label="Acheter par catégorie"></nav>
-<section class="band" id="boutique"><div class="in"><h2>La boutique</h2><div class="pick" id="cats" role="group" aria-label="Choisir une catégorie"></div><div class="grid" id="grid"></div><p class="note">Prix provisoires, produits illustrés, couleurs et tailles à confirmer.</p></div></section>
-<section class="band duo"><div class="in"><svg viewBox="0 0 300 300" aria-hidden="true" id="lot"></svg><div><h2>Le lot de 3</h2><p>Trois culottes simples, 29 € les trois.</p><a class="btn main" href="#boutique" data-go="culottes">Voir les culottes</a></div></div></section>
+<section class="band duo"><div class="in"><svg viewBox="0 0 300 300" aria-hidden="true" id="lot"></svg><div><h2>Le lot de 3</h2><p>Trois culottes simples, 29 € les trois.</p><a class="btn main" href="culottes.html">Voir les culottes</a></div></div></section>
 <section class="band"><div class="in perks"><div><b>14 jours</b><p>Pour changer d'avis, sauf article descellé.</p></div><div><b>France</b><p>Frais et délai de livraison affichés avant de payer.</p></div><div><b>Paiement</b><p>Par carte, avec Stripe, dès l'ouverture.</p></div></div></section>
-<section class="band" id="aide"><div class="in"><h2>Aide</h2>
-<details id="matieres"><summary>De quelle matière sont les articles ?</summary><p>La composition exacte de chaque article sera indiquée sur sa fiche avant l'ouverture.</p></details>
-<details id="livraison"><summary>Quand vais-je recevoir ma commande ?</summary><p>Le délai exact et les frais de livraison seront affichés avant le paiement.</p></details>
-<details id="retours"><summary>Puis-je retourner un article ?</summary><p>Vous avez 14 jours après réception pour changer d'avis. Pour des raisons d'hygiène, un article scellé que vous avez descellé ne peut pas être repris. La garantie légale de conformité s'applique toujours.</p></details>
-<details id="mentions"><summary>Mentions légales</summary><p>À compléter avant l'ouverture : nom de l'entreprise, adresse, SIRET, e-mail, téléphone, hébergeur, médiateur de la consommation, conditions de vente et politique de confidentialité.</p></details></div></section>
-<footer><img src="logo/velga-logo-blanc.svg" alt="Velga lingerie"><div class="cols">
-<div><h3>Boutique</h3><a href="#boutique" data-go="culottes">Culottes</a><a href="#boutique" data-go="ensembles">Ensembles</a><a href="#boutique" data-go="nuit">Nuit</a><a href="#boutique" data-go="sexy">Très sexy</a></div>
-<div><h3>Aide</h3><a href="#livraison">Livraison</a><a href="#retours">Retours</a><a href="#matieres">Matières</a></div>
-<div><h3>Informations</h3><a href="#mentions">Mentions légales</a></div></div><p>VELGA, boutique en préparation.</p></footer>
+</main>
+<footer><img src="logo/velga-logo-blanc.svg" alt="Velga Lingerie"><div class="cols">
+<div><h3>Boutique</h3><a href="culottes.html">Culottes</a><a href="ensembles.html">Ensembles</a><a href="nuit.html">Nuit</a><a href="tres-sexy.html">Très sexy</a></div>
+<div><h3>Aide</h3><a href="aide.html#livraison">Livraison</a><a href="aide.html#retours">Retours</a><a href="aide.html#matieres">Matières</a></div>
+<div><h3>Informations</h3><a href="aide.html#mentions">Mentions légales</a></div></div><p>VELGA LINGERIE, boutique en préparation.</p></footer>
 <dialog id="prod" aria-label="Fiche produit"></dialog>
 <div class="go"><button id="goQuiz">Je fonce</button></div>
 <button id="a11yBtn" aria-label="Réglages d'accessibilité"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="1.6"/><path d="M4 8l8 1.5L20 8M12 9.5V15M12 15l-4 7M12 15l4 7"/></svg></button>
 <dialog id="quiz" aria-label="Trouver ta pièce"></dialog>
 <dialog id="a11y" aria-label="Accessibilité"><div><div class="row"><h2>Accessibilité</h2><button data-close>Fermer</button></div><div class="opts" id="opts"></div><button id="a11yReset">Tout réinitialiser</button></div></dialog>
 <dialog id="cart" aria-label="Panier"><div><div class="row"><h2>Panier</h2><button data-close>Fermer</button></div><div id="lines"></div><div class="row price"><span>Total</span><span id="total"></span></div><p><small>Hors livraison, frais affichés avant le paiement.</small></p><p id="msg" role="status" hidden></p><button class="main" id="pay">Passer commande</button><button data-close>Continuer mes achats</button></div></dialog>
-
-<script>
-{
-const $=i=>document.getElementById(i),eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
-const C={rose:['Rose poudré','#f58fb4'],rouge:['Rouge','#d81e4a'],noir:['Noir','#2a1420'],bordeaux:['Bordeaux','#8a1844']};
-const G={culottes:'Culottes',ensembles:'Ensembles',nuit:'Nuit',sexy:'Très sexy'};
-const letters=['XS','S','M','L','XL'],bra=['S','M','L','XL'];
-const brief='M62 92Q150 112 238 92L234 122Q182 152 170 212Q150 222 130 212Q118 152 66 122Z';
-const cups='M56 66Q100 50 140 92L150 100L160 92Q200 50 244 66Q238 122 188 122Q166 120 150 104Q134 120 112 122Q62 122 56 66Z';
-const P=[
-{id:'culotte',g:'culottes',n:'Culotte simple',p:12,d:"La culotte de tous les jours, à taille confortable.",s:letters,f:[brief],l:'M66 106Q150 126 234 106'},
-{id:'lot3',g:'culottes',n:'Lot de 3 culottes',p:29,d:"Trois culottes simples de la même couleur.",s:letters,f:[brief],l:'M66 106Q150 126 234 106',three:1},
-{id:'tanga',bow:[150,129],g:'culottes',n:'Tanga en dentelle',p:15,d:"Un tanga en dentelle, échancré sur les hanches.",s:letters,lace:1,f:['M48 104Q150 142 252 104L250 118Q190 150 162 214Q150 222 138 214Q110 150 50 118Z'],l:'M48 104Q150 142 252 104'},
-{id:'ensemble',bow:[150,101],g:'ensembles',n:'Ensemble en dentelle',p:39,d:"Soutien-gorge et culotte en dentelle assortis.",s:bra,lace:1,f:[cups,'M82 180Q150 196 218 180L214 200Q176 222 164 258Q150 266 136 258Q124 222 86 200Z'],l:'M56 66L70 24M244 66L230 24'},
-{id:'nuisette',bow:[150,114],g:'nuit',n:'Nuisette',p:39,d:"Courte, à fines bretelles, avec un décolleté en V.",s:bra,f:['M100 66Q125 60 150 112Q175 60 200 66L204 118Q192 150 228 254Q150 276 72 254Q108 150 96 118Z'],l:'M100 66L108 22M200 66L192 22M102 132Q150 148 198 132'},
-{id:'body',bow:[150,152],g:'sexy',n:'Body en dentelle',p:45,d:"Décolleté plongeant et jambes très échancrées.",s:bra,lace:1,f:['M92 54Q120 52 150 148Q180 52 208 54Q214 100 196 140Q192 168 228 196Q178 214 164 262Q150 268 136 262Q122 214 72 196Q108 168 104 140Q86 100 92 54Z'],l:'M92 54L102 20M208 54L198 20M106 152Q150 166 194 152'},
-{id:'jarretelles',bow:[150,101],g:'sexy',n:'Ensemble porte-jarretelles',p:49,d:"Soutien-gorge, porte-jarretelles et string assortis.",s:bra,lace:1,f:[cups,'M84 150Q150 164 216 150L220 184Q150 198 80 184Z','M112 204Q150 214 188 204L158 238Q150 244 142 238Z'],l:'M56 66L70 24M244 66L230 24M94 185L84 268M122 190L118 268M178 190L182 268M206 185L216 268'}];
-const bow=(x,y)=>`<g transform="translate(${x} ${y})" fill="#fff" stroke="#d6346f" stroke-width="2" stroke-linejoin="round"><path d="M0 0C-8-14-24-12-22 0C-24 12-8 14 0 0C8-14 24-12 22 0C24 12 8 14 0 0"/><path fill="none" d="M-2 3l-8 18M2 3l8 18"/><circle r="4.5"/></g>`;
-const shapes=(p,c)=>{let g=p.f.map(d=>`<path d="${d}" fill="${C[c][1]}" stroke="#b8386a" stroke-opacity=".45" stroke-width="2"/>${p.lace?`<path d="${d}" fill="url(#lace)"/>`:''}<path d="${d}" fill="url(#sheen)" opacity=".45"/>`).join('')+`<path d="${p.l}" fill="none" stroke="${C[c][1]}" stroke-width="3" stroke-linecap="round"/>`;
-if(!p.three)g+=bow(...(p.bow||[150,110]));
-return p.three?[[-8,-26],[78,48],[-8,118]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.75)">${g}</g>`).join(''):g};
-const art=(p,c,cls='')=>`<svg class="${cls}" viewBox="0 0 300 300" role="img" aria-label="${p.n}, couleur ${C[c][0]}">${shapes(p,c)}</svg>`;
-let color='noir',cat='',cart=[],cur,size;
-try{const c=JSON.parse(localStorage.getItem('velga-cart-2'));if(Array.isArray(c))cart=c.filter(x=>P.some(p=>p.id===x.id&&p.s.includes(x.s))&&Object.hasOwn(C,x.c)&&Number.isInteger(x.q)&&x.q>0&&x.q<=10)}catch{}
-const pick=()=>Object.keys(C).map(k=>`<button data-c="${k}" aria-pressed="${k===color}"><i style="background:${C[k][1]}"></i>${C[k][0]}</button>`).join('');
-const shop=()=>{$('cats').innerHTML=[['','Tout'],...Object.entries(G)].map(([k,n])=>`<button data-g="${k}" aria-pressed="${k===cat}">${n}</button>`).join('');$('grid').innerHTML=P.filter(p=>!cat||p.g===cat).map(p=>`<button class="card" data-p="${p.id}">${art(p,color)}<small>${G[p.g]}</small><h3>${p.n}</h3><b>${eur(p.p)}</b></button>`).join('')};
-const sheet=()=>{$('prod').innerHTML=`<div class="sheet">${art(cur,color,'shot')}<div><h2>${cur.n}</h2><span class="price">${eur(cur.p)}</span><p>${cur.d}</p><div class="pick" role="group" aria-label="Couleur">${pick()}</div><div class="sizes" role="group" aria-label="Taille">${cur.s.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div><p id="sizeHint" role="status">Les mesures de chaque taille seront indiquées avant l'ouverture.</p><button class="main add" data-add>Ajouter au panier</button><button data-close>Fermer</button></div></div>`};
-const draw=()=>{try{localStorage.setItem('velga-cart-2',JSON.stringify(cart))}catch{}
-const g=x=>P.find(p=>p.id===x.id);$('count').textContent=cart.reduce((a,x)=>a+x.q,0);$('total').textContent=eur(cart.reduce((a,x)=>a+x.q*g(x).p,0));$('pay').disabled=!cart.length;$('pay').style.opacity=cart.length?1:.45;$('msg').hidden=true;
-$('lines').innerHTML=cart.map((x,i)=>`<div class="line">${art(g(x),x.c)}<div><b>${g(x).n}</b><br>${C[x.c][0]}, ${x.s}<div class="row"><span class="qty"><button data-q="-1" data-i="${i}" aria-label="Retirer un article : ${g(x).n}">−</button>${x.q}<button data-q="1" data-i="${i}" aria-label="Ajouter un article : ${g(x).n}">+</button></span><span>${eur(x.q*g(x).p)}</span></div></div></div>`).join('')||'<p>Votre panier est vide. Choisissez une pièce dans la boutique.</p>'};
-document.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){cat=go.dataset.go;shop()}
-const b=e.target.closest('button');
-if(e.target.tagName==='DIALOG')return e.target.close();if(!b)return;const d=b.dataset;
-if(d.c){color=d.c;shop();sheet();$('prod').querySelector(`[data-c=${color}]`).focus()}
-else if('g'in d){cat=d.g;shop();$('cats').querySelector('[aria-pressed=true]').focus()}
-else if(d.p){cur=P.find(p=>p.id===d.p);size=cur.s.length===1?cur.s[0]:'';sheet();$('prod').showModal()}
-else if(d.s){size=d.s;sheet();$('prod').querySelector('.sizes [aria-pressed=true]').focus()}
-else if('add'in d){if(!size){$('sizeHint').textContent='Choisis ta taille.';$('prod').querySelector('.sizes button').focus();return}const x=cart.find(x=>x.id===cur.id&&x.c===color&&x.s===size);x?x.q=Math.min(10,x.q+1):cart.push({id:cur.id,c:color,s:size,q:1});draw();$('prod').close();$('cart').showModal()}
-else if(d.q){const x=cart[d.i];x.q=Math.min(10,x.q+ +d.q);if(x.q<1)cart.splice(d.i,1);draw();($('lines').querySelector(`[data-i="${d.i}"][data-q="${d.q}"]`)||$('cart').querySelector('[data-close]')).focus()}
-else if('close'in d)b.closest('dialog').close();
-else if(b.id==='openCart')$('cart').showModal();
-else if(b.id==='pay')pay()});
-const closed="Le paiement n'est pas encore ouvert. Rien n'a été débité et aucune commande n'a été passée.";
-const pay=async()=>{const say=t=>{$('msg').textContent=t;$('msg').hidden=false};$('pay').disabled=true;
-try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:cart.map(x=>({id:x.id,color:x.c,size:x.s,quantity:x.q}))})});
-const j=await r.json();if(!r.ok||!j.url)return say(j.error||closed);location.assign(j.url)}
-catch{say(closed)}finally{$('pay').disabled=!cart.length}};
-addEventListener('pageshow',()=>{$('pay').disabled=!cart.length});
-shop();draw();
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');const t=a&&$(a.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true});
-let pushed=false;history.scrollRestoration='manual';
-const sync=()=>{const open=!!document.querySelector('dialog[open]');if(open&&!pushed){history.pushState({velga:1},'');pushed=true}else if(!open&&pushed){pushed=false;history.back()}};
-new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
-addEventListener('popstate',()=>{if(pushed){pushed=false;document.querySelectorAll('dialog[open]').forEach(x=>x.close())}});
-// mini quiz : envie, puis couleur
-const quizPage=(title,sub,choices)=>{$('quiz').innerHTML=`<div><div class="row"><button data-quiz="skip">Passer le quiz</button><button data-close>Fermer</button></div><p>${sub}</p><h2>${title}</h2>${choices}</div>`;$('quiz').querySelector('.choice').focus()};
-const toShop=()=>{$('quiz').close();shop();$('boutique').scrollIntoView()};
-let wanted='';
-const askCat=()=>quizPage("Qu'est-ce que tu cherches aujourd'hui ?","C'est parti, ce sera rapide.",[['culottes','Culottes','culotte'],['ensembles','Ensembles','ensemble'],['nuit','Nuit','nuisette'],['sexy','Très sexy','body'],['','Je regarde juste','lot3']].map(([g,n,id])=>`<button class="choice" data-quiz="cat" data-v="${g}">${n}${art(P.find(p=>p.id===id),'rose')}</button>`).join(''));
-const askColor=()=>quizPage('Quelle couleur te fait envie ?','Dernière question.',Object.entries(C).map(([k,[n,h]])=>`<button class="choice" data-quiz="color" data-v="${k}">${n}<i style="background:${h}"></i></button>`).join(''));
-$('goQuiz').onclick=()=>{$('quiz').showModal();askCat()};
-$('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-quiz]');if(!b)return;const {quiz,v}=b.dataset;
-if(quiz==='skip'){cat='';toShop()}else if(quiz==='color'){cat=wanted;color=v;toShop()}else if(v){wanted=v;askColor()}else{cat='';toShop()}});
-// réglages d'accessibilité, mémorisés sur l'appareil
-const A={big1:'Texte plus grand',big2:'Texte très grand',contrast:'Contraste élevé',mono:'Sans couleurs',font:'Police lisible',space:'Texte aéré',links:'Liens soulignés',targets:'Gros boutons',still:'Sans animations'};
-let prefs=[];try{const v=JSON.parse(localStorage.getItem('velga-a11y'));if(Array.isArray(v))prefs=v.filter(k=>Object.hasOwn(A,k))}catch{}
-const apply=()=>{for(const k in A)document.documentElement.classList.toggle('a11y-'+k,prefs.includes(k));
-$('opts').innerHTML=Object.entries(A).map(([k,n])=>`<button data-a="${k}" aria-pressed="${prefs.includes(k)}">${n}</button>`).join('');
-try{localStorage.setItem('velga-a11y',JSON.stringify(prefs))}catch{}};
-$('a11yBtn').onclick=()=>$('a11y').showModal();
-$('a11yReset').onclick=()=>{prefs=[];apply()};
-$('opts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.stopPropagation();const k=b.dataset.a;
-if(prefs.includes(k))prefs=prefs.filter(x=>x!==k);else prefs=[...prefs.filter(x=>!(k.startsWith('big')&&x.startsWith('big'))),k];
-apply();$('opts').querySelector(`[data-a=${k}]`).focus()});
-apply();
-$('herop').innerHTML=shapes(P[6],'rose');
-$('tiles').innerHTML=[['culottes','culotte','rouge'],['ensembles','ensemble','noir'],['nuit','nuisette','rose'],['sexy','body','bordeaux']].map(([g,id,c])=>`<a href="#boutique" data-go="${g}">${art(P.find(p=>p.id===id),c)}<span>${G[g]}</span></a>`).join('');
-$('lot').innerHTML=shapes(P[1],'rouge');
-}
-</script></body></html>
+<script src="app.js"></script>
+</body></html>
