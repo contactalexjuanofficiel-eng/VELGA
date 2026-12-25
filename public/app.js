@@ -15,10 +15,10 @@ const P=[
 {id:'jarretelles',bow:[150,101],g:'sexy',n:'Ensemble porte-jarretelles',p:49,d:"Soutien-gorge, porte-jarretelles et string assortis.",s:bra,lace:1,f:[cups,'M84 150Q150 164 216 150L220 184Q150 198 80 184Z','M112 204Q150 214 188 204L158 238Q150 244 142 238Z'],l:'M56 66L70 24M244 66L230 24M94 185L84 268M122 190L118 268M178 190L182 268M206 185L216 268'}];
 const art=(p,c,cls='')=>`<svg class="${cls}" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.n}, couleur ${C[c][0]} (photo à venir)"><image href="img/${c}.jpg" width="300" height="400" preserveAspectRatio="xMidYMid slice"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#e6d3ae" stroke-opacity=".55"/><text x="150" y="212" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="54" fill="#fff" style="paint-order:stroke" stroke="#1d0a12" stroke-opacity=".25" stroke-width="6">V</text><text x="150" y="362" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" letter-spacing="4" fill="#fff" stroke="#1d0a12" stroke-opacity=".45" stroke-width="3" style="paint-order:stroke">PHOTO À VENIR</text></svg>`;
 const pageCat=document.body.dataset.cat;const asked=new URLSearchParams(location.search).get('couleur');
-let color=Object.hasOwn(C,asked)?asked:'noir',cat=pageCat||'',cart=[],cur,size;
+let selection=Object.hasOwn(C,asked)?asked:'noir',color,cat=pageCat||'',cart=[],cur,size;
 const load=()=>{try{const c=JSON.parse(localStorage.getItem('velga-cart-2'));cart=!Array.isArray(c)?[]:c.filter(x=>P.some(p=>p.id===x.id&&p.s.includes(x.s))&&Object.hasOwn(C,x.c)&&Number.isInteger(x.q)&&x.q>0&&x.q<=10)}catch{}};load();
 const pick=()=>Object.keys(C).map(k=>`<button data-c="${k}" aria-pressed="${k===color}"><i style="background:${C[k][1]}"></i>${C[k][0]}</button>`).join('');
-const shop=()=>{if($('grid'))$('grid').innerHTML=P.filter(p=>!cat||p.g===cat).map(p=>`<button class="card" data-p="${p.id}">${art(p,color)}<small>${G[p.g]}</small><h2>${p.n}</h2><b>${eur(p.p)}</b></button>`).join('')};
+const shop=()=>{if($('grid'))$('grid').innerHTML=P.filter(p=>!cat||p.g===cat).map(p=>`<button class="card" data-p="${p.id}">${art(p,selection)}<small>${G[p.g]}</small><h2>${p.n}</h2><b>${eur(p.p)}</b></button>`).join('')};
 const sheet=()=>{$('prod').innerHTML=`<div class="sheet"><button class="x" data-close aria-label="Fermer">Fermer</button>${art(cur,color,'shot')}<div><h2>${cur.n}</h2><span class="price">${eur(cur.p)}</span><p>${cur.d}</p><div class="pick" role="group" aria-label="Couleur">${pick()}</div><div class="sizes" role="group" aria-label="Taille">${cur.s.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div><p id="sizeHint" role="status">Les mesures de chaque taille seront indiquées avant l'ouverture.</p><button class="main add" data-add>Ajouter au panier</button></div></div>`};
 const draw=()=>{try{localStorage.setItem('velga-cart-2',JSON.stringify(cart))}catch{}
 const g=x=>P.find(p=>p.id===x.id);$('count').textContent=cart.reduce((a,x)=>a+x.q,0);$('total').textContent=eur(cart.reduce((a,x)=>a+x.q*g(x).p,0));$('pay').disabled=!cart.length;$('pay').style.opacity=cart.length?1:.45;$('msg').hidden=true;
@@ -26,7 +26,7 @@ $('lines').innerHTML=cart.map((x,i)=>`<div class="line">${art(g(x),x.c)}<div><b>
 document.addEventListener('click',e=>{const b=e.target.closest('button');
 if(e.target.tagName==='DIALOG')return e.target.close();if(!b)return;const d=b.dataset;
 if(d.c){color=d.c;sheet();$('prod').querySelector(`[data-c=${color}]`).focus()}
-else if(d.p){cur=P.find(p=>p.id===d.p);size=cur.s.length===1?cur.s[0]:'';sheet();$('prod').showModal()}
+else if(d.p){color=selection;cur=P.find(p=>p.id===d.p);size=cur.s.length===1?cur.s[0]:'';sheet();$('prod').showModal()}
 else if(d.s){size=d.s;sheet();$('prod').querySelector('.sizes [aria-pressed=true]').focus()}
 else if('add'in d){if(!size){$('sizeHint').textContent='Choisis ta taille.';$('prod').querySelector('.sizes button').focus();return}const x=cart.find(x=>x.id===cur.id&&x.c===color&&x.s===size);x?x.q=Math.min(10,x.q+1):cart.push({id:cur.id,c:color,s:size,q:1});draw();$('prod').close();$('cart').showModal()}
 else if(d.q){const x=cart[d.i];x.q=Math.min(10,x.q+ +d.q);if(x.q<1)cart.splice(d.i,1);draw();($('lines').querySelector(`[data-i="${d.i}"][data-q="${d.q}"]`)||$('cart').querySelector('[data-close]')).focus()}
@@ -45,16 +45,73 @@ let pushed=false;history.scrollRestoration='auto';
 const sync=()=>{const open=!!document.querySelector('dialog[open]');if(open&&!pushed){history.scrollRestoration='manual';history.pushState({velga:1},'');pushed=true}else if(!open&&pushed){pushed=false;history.back()}};
 new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
 addEventListener('popstate',()=>{setTimeout(()=>{if(!pushed)history.scrollRestoration='auto'});if(pushed){pushed=false;document.querySelectorAll('dialog[open]').forEach(x=>x.close())}});
-// mini quiz : envie, puis couleur
-const quizPage=(title,sub,choices)=>{$('quiz').innerHTML=`<div><div class="row"><button data-quiz="skip">Tout voir</button><button data-close>Fermer</button></div><p>${sub}</p><h2>${title}</h2>${choices}</div>`;$('quiz').querySelector('.choice').focus()};
+// Deux étapes. La couleur de la sélection reste indépendante des essayages dans la fiche.
 const pages={'':'boutique',culottes:'culottes',ensembles:'ensembles',nuit:'nuit',sexy:'tres-sexy'};
-const toShop=(g,c)=>{location.replace(pages[g]+'.html'+(c?'?couleur='+c:''))};
+const moods=[
+  ['culottes','Douce','Envie de confort','rose'],
+  ['ensembles','Coordonnée','Tout assorti','noir'],
+  ['nuit','Rêveuse','Pour la nuit','rouge'],
+  ['sexy','Audacieuse',"Envie d'oser",'bordeaux'],
+  ['','Curieuse','Montre-moi tout','ivoire']
+];
+const satin=k=>`<span class="swatch"><img src="img/${k}.jpg" alt=""></span>`;
 let wanted='';
-const askCat=()=>quizPage("Ce soir, tu te sens plutôt…","Deux questions pour trouver ta pièce.",[['culottes','Douce','Envie de confort','rose'],['ensembles','Coordonnée','Tout assorti','noir'],['nuit','Rêveuse','Pour la nuit','rouge'],['sexy','Audacieuse','Envie d\'oser','bordeaux'],['','Curieuse','Montre-moi tout','ivoire']].map(([g,n,d,img])=>`<button class="choice" data-quiz="cat" data-v="${g}"><span>${n}<small>${d}</small></span><img src="img/${img}.jpg" alt=""></button>`).join(''));
-const askColor=()=>quizPage('Et ta couleur ?','Encore une.',Object.entries(C).map(([k,[n,h]])=>`<button class="choice" data-quiz="color" data-v="${k}">${n}<i style="background:${h}"></i></button>`).join(''));
+const quizPage=(title,choices,back=false)=>{
+  const dialog=$('quiz');
+  dialog.innerHTML=`<div>
+    <div class="row">
+      <button data-quiz="${back?'back':'skip'}">${back?'Retour':'Tout voir'}</button>
+      <button data-close>Fermer</button>
+    </div>
+    <p class="step">Étape ${back?'2':'1'} sur 2 · ${back?G[wanted]:'Ton envie'}</p>
+    <h2 tabindex="-1">${title}</h2>
+    ${choices}
+  </div>`;
+  dialog.scrollTop=0;
+  dialog.querySelector('h2').focus({preventScroll:true});
+};
+const askCat=()=>quizPage('Ce soir, tu te sens plutôt…',moods.map(([g,name,desc,img])=>
+  `<button class="choice" data-quiz="cat" data-v="${g}"><span>${name}<small>${desc}</small></span>${satin(img)}</button>`
+).join(''));
+const askColor=()=>quizPage('Et ta couleur ?',Object.entries(C).map(([k,[name]])=>
+  `<button class="choice" data-quiz="color" data-v="${k}">${name}${satin(k)}</button>`
+).join(''),true);
 $('goQuiz').onclick=()=>{$('quiz').showModal();askCat()};
-$('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-quiz]');if(!b)return;const {quiz,v}=b.dataset;
-if(quiz==='color')toShop(wanted,v);else if(quiz==='cat'&&v){wanted=v;askColor()}else toShop('')});
+$('quiz').addEventListener('click',e=>{
+  const b=e.target.closest('[data-quiz]');
+  if(!b)return;
+  const {quiz,v}=b.dataset;
+  if(quiz==='back')return askCat();
+  if(quiz==='cat'&&v){wanted=v;return askColor()}
+  // Remplacer l'entrée d'historique de la fenêtre pour revenir à la page d'origine.
+  if(quiz==='color')location.replace(pages[wanted]+'.html?couleur='+v);
+  else location.replace('boutique.html');
+});
+
+// Présenter les pièces directement, sans faire défiler de nouveau la bannière.
+if($('grid')&&Object.hasOwn(C,asked)&&Object.hasOwn(G,pageCat)){
+  const head=document.querySelector('.head');
+  head.classList.add('selection');
+  head.querySelector('p').remove();
+  head.insertAdjacentHTML('afterbegin','<span class="kicker">Ta sélection</span>');
+  head.insertAdjacentHTML('beforeend',`
+    <div class="tones" role="group" aria-label="Changer de couleur">
+      ${Object.keys(C).map(k=>`<button aria-label="${C[k][0]}" aria-pressed="${k===selection}" data-tone="${k}">${satin(k)}</button>`).join('')}
+    </div>
+    <p role="status">${C[selection][0]}</p>`);
+  const tones=head.querySelector('.tones');
+  tones.addEventListener('click',e=>{
+    const button=e.target.closest('[data-tone]');
+    if(!button||button.dataset.tone===selection)return;
+    selection=button.dataset.tone;
+    for(const option of tones.children)option.setAttribute('aria-pressed',option===button);
+    head.querySelector('[role=status]').textContent=C[selection][0];
+    const url=new URL(location.href);
+    url.searchParams.set('couleur',selection);
+    history.replaceState(history.state,'',url);
+    shop();
+  });
+}
 // réglages d'accessibilité, mémorisés sur l'appareil
 const A={big1:'Texte plus grand',big2:'Texte très grand',contrast:'Contraste élevé',mono:'Sans couleurs',font:'Police lisible',space:'Texte aéré',links:'Liens soulignés',targets:'Gros boutons',still:'Sans animations'};
 let prefs=[];try{const v=JSON.parse(localStorage.getItem('velga-a11y'));if(Array.isArray(v))prefs=v.filter(k=>Object.hasOwn(A,k))}catch{}
