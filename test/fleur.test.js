@@ -20,3 +20,14 @@ test('aucune pièce de l’avant-première ne peut être commandée', () => {
     assert.equal(buildParams([row],'https://shop.test',690),null,p.nom);
   }
 });
+
+import { views } from '../public/galerie.js';
+test('les vues de la capsule ont un libellé et une image locale', () => {
+  const photos = collection.flatMap(views);
+  assert.equal(photos.length,37);
+  assert.equal(collection.filter(p=>views(p).length>1).length,12);
+  for(const v of photos){
+    assert.ok(v.label);
+    assert.ok(existsSync(new URL('../public/'+v.src,import.meta.url)),v.src);
+  }
+});

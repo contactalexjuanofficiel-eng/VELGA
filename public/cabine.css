@@ -1,0 +1,45 @@
+.atelier .head{padding-block:26px 18px}
+.atelier .head::after{display:none}
+.cab-tabs{display:flex;justify-content:center;max-width:470px;margin:0 auto 26px}
+.cab-tabs button,#cab-favs,#cab-grid button,.cab-row button{font:400 15px/1.35 Jost,sans-serif;letter-spacing:normal;text-transform:none;padding:0;border:0}
+.cab-tabs button{flex:1;border:1px solid var(--line);min-height:44px}
+.cab-tabs button[aria-pressed=true]{background:var(--wine);color:white;border-color:var(--wine)}
+#cabine{display:grid;grid-template-columns: minmax(320px, .8fr) 1.25fr;align-items:start;gap:clamp(20px,4vw,60px);max-width:1080px;margin:auto}
+.cab-board{background:var(--paper);padding:0 20px 20px;border:1px solid var(--line)}
+.cab-heading,.cab-total{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cab-heading{min-height:72px;margin-bottom:12px}
+.cab-heading h2{font-size:clamp(24px,3vw,30px)}
+.cab-board .cab-heading{margin:0 -20px 4px;padding:0 20px;color:white;background:linear-gradient(#28051166,#28051177),url(img/bordeaux.jpg) center/cover}
+.cab-heading span{color:#ffe5bd;letter-spacing:.1em}
+.cab-row{display:grid;grid-template-columns:32% auto 38px;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}
+.cab-row small{display:block;color:var(--soft);font-size:13px}
+.cab-row select{display:block;width:100%;max-width:170px;padding:6px;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:0;font:400 16px Jost,sans-serif;margin-top:6px}
+.cab-row button{font-size:25px;align-self:start;min-width:44px;margin-right:-6px}
+.cab-photo{display:grid;position:relative;place-items:center;aspect-ratio:1;background:white;text-decoration:none}
+.cab-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cab-photo .f-wait{display:grid;place-items:center;position:absolute;inset:0;text-align:center;background:var(--wine);color:white;font-size:12px;padding:6px}
+.cab-name{display:block;font:400 23px/1.3 "Bodoni Moda",serif;text-underline-offset:4px;text-decoration-thickness:1px}
+.cab-total{padding-top:14px;font-weight:400}
+.cab-total strong{font:400 24px "Bodoni Moda",serif}
+.cab-note,#cab-status{font-size:14px;color:var(--soft);margin-top:7px}
+#cab-status{font-weight:400;color:var(--gold-ink)}
+#cab-status:empty{margin:0}
+.cab-more{display:none}
+#cab-favs[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+#cab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}
+#cab-grid button{font-size:14px;text-align:left;background:none}
+#cab-grid .cab-name{margin:8px 0 3px;font-size:21px}
+#cab-grid b{position:absolute;right:5px;bottom:5px;border-radius:50%;font:400 20px Jost,sans-serif;display:grid;place-items:center;width:34px;height:34px;background:var(--bg);color:var(--wine)}
+#cab-grid [aria-pressed=true] b{color:white;background:var(--wine)}
+#cab-grid [aria-pressed=true] .cab-photo{outline:2px solid var(--gold-ink)}
+@media(max-width:760px){
+  #cabine{display:block;max-width:540px}
+  .cab-board{padding:0 14px 12px}
+  .cab-note,#cab-status{padding-right:34px}
+  .cab-board .cab-heading{margin:0 -14px;padding-inline:14px}
+  .cab-heading{min-height:56px;margin:12px 0}
+  .cab-more{display:grid;place-content:center;min-height:44px;text-underline-offset:5px}
+  #cab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cab-row{gap:9px;grid-template-columns:31% 1fr 36px}
+  .cab-tabs{margin-bottom:16px}
+}

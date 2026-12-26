@@ -18,7 +18,7 @@ Couleurs prévues : ${Object.values(COLORS).join(', ')}. Couleurs et tailles res
 Collections : Les Douces (culottes), Les Accordées (ensembles), Les Nocturnes (nuit), Les Interdites (très sexy), Les Soyeuses (bas et collants).
 
 Avant-première « À fleur de peau » dans La boutique, séparée du catalogue ci-dessus.
-Ces pièces sont uniquement à découvrir et à enregistrer en favoris sur l'appareil, sans panier, réservation ni commande. Prix et teintes envisagés, tailles à confirmer. Certains visuels montrent une autre teinte.
+Ces pièces sont à découvrir, à enregistrer en favoris ou à assembler dans le Dressing (jusqu’à cinq, sauvegarde locale), sans panier, réservation ni commande. Prix et teintes envisagés, tailles à confirmer. Certains visuels montrent une autre teinte.
 ${collection.map(p => `- ${p.nom}, ${p.type}, ${p.teinte}, ${(p.prix / 100).toFixed(2).replace('.', ',')} €, ${p.tailles.join('/')}`).join('\n')}
 
 État réel : boutique en préparation, le paiement n'est pas encore ouvert, certaines photos restent à venir.

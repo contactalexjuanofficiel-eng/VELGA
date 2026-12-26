@@ -1,3 +1,4 @@
+import { views, preview } from './galerie.js';
 import { collection } from './fleur-data.js';
 
 const root = document.querySelector('#fleur');
@@ -17,9 +18,6 @@ function readLikes(){
 readLikes();
 const heart = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21 3.3 12.4C-2 6.7 5.3-.8 12 5.8 18.7-.8 26 6.7 20.7 12.4Z"/></svg>';
 const price = p => (p.prix/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
-const image = (p, detail=false) => p.photo
-  ? `<img loading="lazy" src="img/fleur/${p.id}${detail?'-detail':''}.png" alt="${p.nom} · ${p.photo}${detail?' · seconde vue':''}">`
-  : '<span class="f-wait">Photo à venir</span>';
 const starLabel = p => saved.has(p.id) ? 'Retirer des favoris' : 'Ajouter aux favoris';
 const sizes = ['XS','S','M','L','XL','XXL','Unique'].filter(t=>pieces.some(p=>p.tailles.includes(t)));
 let likedOnly = false;
@@ -40,6 +38,7 @@ root.innerHTML = `
     <p class="sr" role="status" id="f-notice"></p>
     <div class="f-grid"></div>
     <div class="f-empty" hidden><p></p><button>Tout afficher</button></div>
+    <a class="f-all" href="dressing.html">Ouvrir mon Dressing →</a>
     <p class="f-fine">Les couleurs, tailles et compositions restent à confirmer. Les favoris de l’avant-première sont conservés sur cet appareil.</p>
     ${category?'<a class="f-all" href="boutique.html">Toute l’avant-première →</a>':''}
   </div>`;
@@ -73,7 +72,7 @@ function refresh(){
 }
 grid.innerHTML=pieces.map(p=>`<article data-item="${p.id}">
   <button class="f-open" aria-haspopup="dialog">
-    <span class="f-image">${image(p)}</span>
+    <span class="f-image">${preview(p)}</span>
     <span class="f-family">${families[p.famille]}</span>
     <span class="f-name">${p.nom}</span>
     <span class="f-type">${p.type}</span>
@@ -96,12 +95,13 @@ function changeLike(p){
 }
 function showPiece(p){
   current=p;
+  const gallery=views(p);
   dialog.innerHTML=`<div class="f-box">
     <div class="row f-close"><button data-close aria-label="Fermer">Fermer</button></div>
     <div class="f-visual">
-      <div class="f-image">${image(p)}</div>
-      ${p.detail?'<button class="f-alternate" aria-pressed="false">Autre vue</button>':''}
-      ${p.photo?`<small>Visuel · ${p.photo}</small>`:''}
+      <div class="f-image">${preview(p)}</div>
+      ${gallery.length>1?`<div class="f-photos" role="group" aria-label="Photos de ${p.nom}">${gallery.map((v,index)=>`<button data-shot="${index}" aria-pressed="${index===0}" aria-label="${v.label}"><img src="${v.src}" alt=""></button>`).join('')}</div>`:''}
+      ${p.photo?`<small aria-live="polite">Photo · ${gallery[0].label}</small>`:''}
     </div>
     <div class="f-details">
       <span class="f-family">Avant-première · ${families[p.famille]}</span>
@@ -113,6 +113,7 @@ function showPiece(p){
       <div class="f-sizes" aria-label="Tailles envisagées">${p.tailles.map(t=>`<span>${t==='Unique'?'Taille unique':t}</span>`).join('')}</div>
       <p>${p.matiere}</p>
       <small>Tailles et composition à confirmer. Les ventes ne sont pas encore ouvertes.</small>
+      <a class="f-dress" href="dressing.html?piece=${p.id}">Composer dans le Dressing →</a>
       <button class="f-save main" aria-pressed="${saved.has(p.id)}">${heart} <span>${starLabel(p)}</span></button>
       <span class="f-feedback sr" role="status"></span>
       <div class="f-nav" ${visible.length<2 || !visible.includes(p)?'hidden':''}><button data-step="-1">← Précédent</button><button data-step="1">Suivant →</button></div>
@@ -133,11 +134,11 @@ dialog.addEventListener('click',e=>{
   if(!btn) return;
   if(btn.classList.contains('f-save')) changeLike(current);
   if(btn.dataset.step) showPiece(visible[(visible.indexOf(current)+Number(btn.dataset.step)+visible.length)%visible.length]);
-  if(btn.classList.contains('f-alternate')){
-    const next=btn.getAttribute('aria-pressed')!=='true';
-    dialog.querySelector('.f-image').innerHTML=image(current,next);
-    btn.textContent=next?'Vue principale':'Autre vue';
-    btn.setAttribute('aria-pressed',next);
+  if(btn.hasAttribute('data-shot')){
+    const view=views(current)[Number(btn.dataset.shot)];
+    dialog.querySelector('.f-image').innerHTML=preview(current,view);
+    dialog.querySelector('.f-visual small').textContent='Photo · '+view.label;
+    for(const shot of dialog.querySelectorAll('[data-shot]')) shot.setAttribute('aria-pressed',shot===btn);
   }
 });
 dialog.addEventListener('close',()=>{if(current&&!visible.includes(current))favFilter.focus({preventScroll:true})});
@@ -153,3 +154,6 @@ window.addEventListener('storage', e=>{
   refresh();
   if(dialog.open && current) showPiece(current);
 });
+
+const deepLink = pieces.find(p=>p.id===new URLSearchParams(location.search).get('modele'));
+if (deepLink) showPiece(deepLink);
