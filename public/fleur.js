@@ -20,7 +20,7 @@ const heart = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
 const price = p => (p.prix/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 const starLabel = p => saved.has(p.id) ? 'Retirer des favoris' : 'Ajouter aux favoris';
 const sizes = ['XS','S','M','L','XL','XXL','Unique'].filter(t=>pieces.some(p=>p.tailles.includes(t)));
-let likedOnly = false;
+let likedOnly = new URLSearchParams(location.search).get('favoris')==='1';
 let visible = [];
 let current;
 root.innerHTML = `
@@ -157,3 +157,5 @@ window.addEventListener('storage', e=>{
 
 const deepLink = pieces.find(p=>p.id===new URLSearchParams(location.search).get('modele'));
 if (deepLink) showPiece(deepLink);
+
+window.addEventListener('velga-favorites',()=>{readLikes();refresh()});

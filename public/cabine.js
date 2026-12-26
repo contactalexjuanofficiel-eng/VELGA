@@ -119,3 +119,5 @@ window.addEventListener('storage',e=>{
   if(e.key===likes)renderGrid();
   if(e.key===key){if(!restore())look=[];render();status('Sélection mise à jour.')}
 });
+
+window.addEventListener('velga-favorites',renderGrid);

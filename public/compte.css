@@ -1,0 +1,24 @@
+#account {border-radius:0;width:min(440px,calc(100% - 24px))}
+#account>div {padding:0 24px 24px;gap:0}
+#account .v-top {background:linear-gradient(#27091455,#27091488),url(img/bordeaux.jpg) center/cover;color:#fff;margin:0 -24px 18px;padding:24px;min-height:108px;position:relative}
+#account .v-top h2 {font:italic 400 34px/1.26 "Bodoni Moda",serif;text-align:left}
+#account .v-top span,#account .v-device {font:400 10px/1.6 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#f8dcaf}
+#account .row.v-top button {position:absolute;top:10px;right:10px;background:var(--bg);color:var(--wine)}
+#account .v-device {color:var(--gold-ink)}
+#account .v-link {text-decoration:none;font-size:17px;border-bottom:1px solid var(--line);min-height:52px;display:flex;align-items:center;justify-content:space-between}
+#account .v-link span {font-size:14px;color:var(--soft)}
+#account .v-link:after {content:'→';margin-left:12px}
+#v-count {margin-left:auto}
+#v-auth {padding-top:22px;display:grid;gap:10px;overflow-wrap:anywhere}
+#v-auth h3 {font-size:25px}
+#v-auth form {display:grid;gap:8px}
+#v-auth p,#v-status {font-size:15px;line-height:1.55}
+#v-auth label {font-size:15px;font-weight:400}
+#v-auth input {background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:12px;font:400 16px Jost,system-ui;width:100%;border-radius:0}
+#v-auth button {font-size:13px;letter-spacing:.05em;padding:12px;text-transform:none}
+#v-auth button.main {letter-spacing:.1em;text-transform:uppercase}
+#v-auth .v-help {font-size:14px;text-align:center;text-underline-offset:4px;padding:7px}
+#v-status:not(:empty) {margin-top:12px;padding:12px;background:var(--tile);color:var(--ink)}
+#cart .soon-pay {padding:9px;line-height:1.5}
+#cart #pay:disabled {opacity:.55}
+@media(max-width:375px){#account>div{padding-inline:16px}#account .v-top{margin-inline:-16px;padding:20px 16px}}

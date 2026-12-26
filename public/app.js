@@ -24,7 +24,7 @@ const pick=()=>Object.keys(C).map(k=>`<button data-c="${k}" aria-pressed="${k===
 const shop=()=>{if($('grid'))$('grid').innerHTML=P.filter(p=>!cat||p.g===cat).map(p=>`<button class="card" data-p="${p.id}">${art(p,selection)}<small>${G[p.g]}</small><h2>${p.n}</h2><b>${eur(p.p)}</b></button>`).join('')};
 const sheet=()=>{$('prod').innerHTML=`<div class="sheet"><button class="x" data-close aria-label="Fermer">Fermer</button>${art(cur,color,'shot')}<div><h2>${cur.n}</h2><span class="price">${eur(cur.p)}</span><p>${cur.d}</p><div class="pick" role="group" aria-label="Couleur">${pick()}</div><div class="sizes" role="group" aria-label="Taille">${cur.s.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div><p id="sizeHint" role="status">Les mesures de chaque taille seront indiquées avant l’ouverture.</p><button class="main add" data-add>Ajouter au panier</button></div></div>`};
 const draw=()=>{try{localStorage.setItem('velga-cart-2',JSON.stringify(cart))}catch{}
-const g=x=>P.find(p=>p.id===x.id);$('count').textContent=cart.reduce((a,x)=>a+x.q,0);$('total').textContent=eur(cart.reduce((a,x)=>a+x.q*g(x).p,0));$('pay').disabled=!cart.length;$('pay').style.opacity=cart.length?1:.45;$('msg').hidden=true;
+const g=x=>P.find(p=>p.id===x.id);$('count').textContent=cart.reduce((a,x)=>a+x.q,0);$('total').textContent=eur(cart.reduce((a,x)=>a+x.q*g(x).p,0));refreshPay();$('msg').hidden=true;
 $('lines').innerHTML=cart.map((x,i)=>`<div class="line">${art(g(x),x.c)}<div><b>${g(x).n}</b><br>${C[x.c][0]}, ${x.s}<div class="row"><span class="qty"><button data-q="-1" data-i="${i}" aria-label="Retirer un article : ${g(x).n}">−</button>${x.q}<button data-q="1" data-i="${i}" aria-label="Ajouter un article : ${g(x).n}">+</button></span><span>${eur(x.q*g(x).p)}</span></div></div></div>`).join('')||'<p>Ton panier est vide. Choisis une pièce dans la boutique.</p>'};
 document.addEventListener('click',e=>{const b=e.target.closest('button');
 if(e.target.tagName==='DIALOG')return e.target.close();if(!b)return;const d=b.dataset;
@@ -36,12 +36,61 @@ else if(d.q){const x=cart[d.i];x.q=Math.min(10,x.q+ +d.q);if(x.q<1)cart.splice(d
 else if('close'in d)b.closest('dialog').close();
 else if(b.id==='openCart')$('cart').showModal();
 else if(b.id==='pay')pay()});
-const closed="Le paiement n’est pas encore ouvert. Rien n’a été débité et aucune commande n’a été passée.";
-const pay=async()=>{const say=t=>{$('msg').textContent=t;$('msg').hidden=false};$('pay').disabled=true;
-try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:cart.map(x=>({id:x.id,color:x.c,size:x.s,quantity:x.q}))})});
-const j=await r.json();if(!r.ok||!j.url)return say(j.error||closed);location.assign(j.url)}
-catch{say(closed)}finally{$('pay').disabled=!cart.length}};
-addEventListener('pageshow',()=>{$('pay').disabled=!cart.length});
+const notice=$('cart').querySelector('.soon-pay');
+let stripeMode=false,busy=false,shipping=0,returning=false;
+function refreshPay(){
+  $('pay').disabled=!cart.length||!stripeMode||busy;
+  $('pay').textContent=busy?'Ouverture…':stripeMode?'Tester avec Stripe':'Paiement fermé';
+  const total=cart.reduce((sum,x)=>sum+x.q*P.find(p=>p.id===x.id).p,0);
+  notice.textContent=stripeMode?
+    `Test uniquement · Utilise des données fictives. Livraison simulée ${eur(shipping/100)}. Total du test ${eur(total+shipping/100)}. Aucun débit ni envoi.`:
+    'Les ventes ne sont pas encore ouvertes. Ton panier est conservé.';
+}
+function sayPay(t){$('msg').textContent=t;$('msg').hidden=false}
+async function checkMode(){
+  try{
+    const res=await fetch('/api/checkout',{cache:'no-store',signal:AbortSignal.timeout(7000)});
+    const mode=await res.json();
+    stripeMode=res.ok&&mode.enabled===true&&Number.isSafeInteger(mode.shipping);
+    shipping=mode.shipping;
+  }catch{stripeMode=false}
+  refreshPay();
+}
+async function stripe(payload){
+  const res=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
+  const result=await res.json();
+  if(!res.ok)throw new Error('Stripe indisponible');
+  return result;
+}
+async function pay(){
+  if(!cart.length||!stripeMode||busy||returning)return;
+  busy=true;refreshPay();
+  try{
+    const result=await stripe({items:cart.map(x=>({id:x.id,color:x.c,size:x.s,quantity:x.q}))});
+    if(new URL(result.url).origin!=='https://checkout.stripe.com')throw new Error();
+    location.assign(result.url);
+  }catch{sayPay('Impossible de lancer le test. Ton panier est conservé.');busy=false;refreshPay()}
+}
+async function checkReturn(){
+  const url=new URL(location.href);
+  const status=url.searchParams.get('retour');
+  if(!['stripe','annule'].includes(status))return;
+  const sessionId=url.searchParams.get('session_id');
+  url.searchParams.delete('retour');
+  url.searchParams.delete('session_id');
+  history.replaceState(history.state,'',url);
+  $('cart').showModal();
+  if(status==='annule')return sayPay('Test annulé. Ton panier est conservé.');
+  returning=true;busy=true;refreshPay();
+  sayPay('Vérification du test auprès de Stripe…');
+  try{
+    const result=await stripe({action:'verify',sessionId});
+    sayPay(result.confirmed===true?'Simulation Stripe réussie. Aucun débit, aucune commande. Ton panier est conservé.':'Test non confirmé. Aucune commande réelle.');
+  }catch{sayPay('Impossible de confirmer le test. Aucune commande réelle.')}
+  finally{busy=false;returning=false;refreshPay()}
+}
+new MutationObserver(()=>{if($('cart').open)checkMode()}).observe($('cart'),{attributes:true,attributeFilter:['open']});
+addEventListener('pageshow',e=>{if(e.persisted){busy=false;refreshPay();if($('cart').open)checkMode()}});
 shop();draw();
 if($('coeurs')&&typeof mountHearts==='function')mountHearts({products:P,colors:C,eur,art});
 if($('looks')){
@@ -258,7 +307,7 @@ $('asChips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')send(e.
 box.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t)return;for(const b of box.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b===t);$('asChat').hidden=t.dataset.tab!=='chat';$('asView').hidden=t.dataset.tab!=='view'});
 }
 
-// Menu à trois traits et compte (la connexion viendra plus tard).
+// Menu à trois traits et ouverture de secours du compte.
 if($('menu')){
 $('openMenu').onclick=()=>$('menu').showModal();
 $('openAccount').onclick=()=>$('account').showModal();
@@ -309,6 +358,7 @@ let from=null;menu.addEventListener('touchstart',e=>{from=[e.touches[0].clientX,
 menu.addEventListener('touchend',e=>{if(!from)return;const dx=e.changedTouches[0].clientX-from[0],dy=e.changedTouches[0].clientY-from[1];from=null;if(dx<-60&&Math.abs(dy)<50)menu.close()},{passive:true});
 if($('menuQuiz'))$('menuQuiz').onclick=()=>{menu.close();$('quiz').showModal();askCat()};
 }
+checkReturn();
 }
 // Le bouton de l'assistante se range quand on descend la page et revient quand on remonte.
 {let last=scrollY;addEventListener('scroll',()=>{const y=Math.max(0,scrollY);if(Math.abs(y-last)<8)return;document.getElementById('a11yBtn')?.classList.toggle('tuck',y>last&&y>200);last=y},{passive:true})}
