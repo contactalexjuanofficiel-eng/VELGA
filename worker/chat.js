@@ -1,4 +1,5 @@
 // Assistante de la boutique : Workers AI (offre gratuite, quota quotidien). Aucune clé à gérer.
+import { collection } from '../public/fleur-data.js';
 import { COLORS, PRODUCTS } from './catalog.js';
 
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
@@ -16,7 +17,11 @@ ${catalog}
 Couleurs prévues : ${Object.values(COLORS).join(', ')}. Couleurs et tailles restent à confirmer.
 Collections : Les Douces (culottes), Les Accordées (ensembles), Les Nocturnes (nuit), Les Interdites (très sexy), Les Soyeuses (bas et collants).
 
-État réel : boutique en préparation, le paiement n'est pas encore ouvert, les photos arrivent bientôt.
+Avant-première « À fleur de peau » dans La boutique, séparée du catalogue ci-dessus.
+Ces pièces sont uniquement à découvrir et à enregistrer en favoris sur l'appareil, sans panier, réservation ni commande. Prix et teintes envisagés, tailles à confirmer. Certains visuels montrent une autre teinte.
+${collection.map(p => `- ${p.nom}, ${p.type}, ${p.teinte}, ${(p.prix / 100).toFixed(2).replace('.', ',')} €, ${p.tailles.join('/')}`).join('\n')}
+
+État réel : boutique en préparation, le paiement n'est pas encore ouvert, certaines photos restent à venir.
 Livraison : en France ; frais et délai pas encore fixés, ils seront affichés avant le paiement.
 Retours : 14 jours après réception ; pour l'hygiène, un article scellé puis descellé n'est pas repris. La garantie légale de conformité s'applique.
 Matières : la composition sera indiquée sur chaque fiche avant l'ouverture.

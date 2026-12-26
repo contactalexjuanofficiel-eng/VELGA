@@ -1,0 +1,68 @@
+/* Avant-première À fleur de peau */
+#fleur {border-bottom:1px solid var(--line);text-align:center}
+.f-intro {padding:clamp(23px,2.4vw,32px) 12px;color:white;background:linear-gradient(#23061355,#23061388),url(img/bordeaux.jpg) center 46%/cover}
+.f-intro h1 {font-size:clamp(32px,6.6vw,66px);margin:10px auto 8px;line-height:1.16}
+.f-intro i {color:#f3d9ae}
+.f-intro .kicker,.f-family {font:400 10px/1.5 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.f-intro p {margin:auto;font-size:14px;letter-spacing:.03em}
+.f-content {max-width:1024px;margin:auto;padding:0 clamp(12px,3vw,26px) 36px}
+.f-tools,.f-filter,.f-heart,.f-save,.f-nav,.f-sizes {display:flex;align-items:center;justify-content:center;gap:7px}
+.f-tools {justify-content:space-between;margin:9px 0 18px;border-bottom:1px solid var(--line);padding-bottom:7px;color:var(--soft);font-size:14px}
+.f-tools select,.f-filter,.f-open,.f-nav button,.f-alternate,.f-empty button {padding:0;border:0;text-transform:none;letter-spacing:normal;font:400 14px/1.3 Jost,sans-serif;color:var(--ink);background:none;min-height:44px}
+.f-tools select {border-radius:0;font-size:16px;cursor:pointer;max-width:44%}
+.f-tools button[aria-pressed=true] {border-bottom:2px solid var(--gold-ink)}
+.f-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+.f-grid article {position:relative}
+.f-open {width:100%;display:block;text-align:left}
+.f-image {background:#fff;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.f-image img {position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+.f-open img {transition:transform .65s ease}
+@media (hover:hover){.f-open:hover img {transform:scale(1.04)}}
+.f-wait {background:linear-gradient(#23061355,#23061388),url(img/bordeaux.jpg) center/cover;color:#fff;position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:400 10px Jost;letter-spacing:.15em;text-transform:uppercase}
+.f-wait:before {content:'V';font:400 48px "Bodoni Moda",serif;margin-bottom:12px}
+.f-family {display:block;color:var(--gold-ink);margin:13px 0 3px}
+.f-name,.f-cost {display:block;font:400 clamp(22px,3vw,28px)/1.3 "Bodoni Moda",serif}
+.f-type,.f-price {display:block;margin-top:3px}
+.f-type {font-weight:300;color:var(--soft)}
+.f-price {margin-top:7px}
+.f-heart {position:absolute;right:0;top:0;width:44px;height:44px;min-height:44px;padding:0;border:0}
+.f-heart:before {content:'';position:absolute;inset:5px;border-radius:50%;background:#fffcf9eb;box-shadow:0 1px 5px #34132216}
+.f-heart svg {position:relative}
+:is(#fleur,#fiche-fleur) [aria-pressed=true] svg {fill:currentColor}
+.f-fine,.f-empty p {margin:30px auto 0;color:var(--soft);font-size:14px}
+.f-all {display:inline-block;margin-top:18px;text-underline-offset:5px}
+.f-empty button,.f-alternate {text-decoration:underline;text-underline-offset:4px}
+#fiche-fleur {width:min(720px,calc(100% - 24px))}
+.f-box {display:grid;grid-template-columns:42% 1fr;position:relative}
+.f-close {position:absolute;top:7px;right:7px;z-index:2}
+.f-close button {background:var(--bg)!important}
+.f-visual {background:var(--tile);padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.f-visual .f-image {width:100%;max-width:240px;aspect-ratio:4/5}
+.f-visual small {margin-top:7px}
+.f-details {padding:42px 28px 20px;display:grid;gap:11px;font-size:15px}
+.f-details .f-family {margin:0 14px 0 0}
+#nom-fleur {text-align:left;font-size:36px;outline:none}
+.f-details strong {font-weight:400}
+.f-cost {font-size:22px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.f-cost small,.f-details small,.f-visual small {font:300 13px/1.4 Jost,sans-serif;color:var(--soft)}
+.f-details i {display:inline-block;width:16px;height:16px;border:1px solid #0002;border-radius:50%;vertical-align:middle;margin:0 3px}
+.f-sizes {justify-content:start;flex-wrap:wrap}
+.f-sizes span {padding:4px 10px;border:1px solid var(--line)}
+.f-save {letter-spacing:.09em;font-size:12px;padding:10px 6px}
+.f-save svg {flex:none}
+.f-nav {justify-content:space-between}
+@media(max-width:840px){.f-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:620px){
+  .f-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+  .f-box {display:block}
+  .f-visual {padding:14px 0 9px}
+  .f-visual .f-image {width:min(50vw,21dvh);aspect-ratio:1}
+  .f-details {gap:8px;padding:18px}
+  #nom-fleur {font-size:30px}
+  .f-tools {font-size:13px;margin:6px 0 14px;padding-bottom:5px}
+  .f-tools select {font-size:14px}
+  .f-family {letter-spacing:.12em;font-size:9px}
+  .f-type {font-size:13px}
+}
+@media(max-width:355px){.f-tools>span {position:absolute;clip-path:inset(50%)}}
+@media(max-width:280px){.f-grid {grid-template-columns:1fr}}

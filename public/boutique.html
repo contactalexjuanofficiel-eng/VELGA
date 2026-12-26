@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="fleur.css?v=1">
 </head><body data-cat="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <pattern id="lace" width="22" height="22" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e8cfa6" stroke-opacity=".34" stroke-width=".7"><path d="M11 2q5 4 0 9q-5-5 0-9M11 20q5-4 0-9q-5 5 0 9M2 11q4-5 9 0q-5 5-9 0M20 11q-4-5-9 0q5 5 9 0"/><circle cx="0" cy="0" r="3.4"/><circle cx="22" cy="0" r="3.4"/><circle cx="0" cy="22" r="3.4"/><circle cx="22" cy="22" r="3.4"/></g></pattern>
@@ -18,6 +19,8 @@
 <nav class="tabs" aria-label="Collections"><a href="boutique.html" aria-current="page">Tout</a><a href="culottes.html">Douces</a><a href="ensembles.html">Accordées</a><a href="nuit.html">Nocturnes</a><a href="tres-sexy.html">Interdites</a><a href="bas.html">Soyeuses</a></nav>
 </header>
 <main id="top">
+<section id="fleur" aria-labelledby="titre-fleur" hidden></section>
+<dialog id="fiche-fleur" aria-labelledby="nom-fleur"></dialog>
 <div class="head"><h1>La collection</h1><p>Toutes les pièces VELGA LINGERIE.</p></div>
 <section class="band"><div class="in"><div class="grid" id="grid"></div><p class="note">Prix provisoires, photos à venir, couleurs et tailles à confirmer.</p></div></section>
 </main>
@@ -34,4 +37,5 @@
 <dialog id="menu" aria-label="Menu"><div><div class="row"><span class="kicker">Menu</span><button data-close>Fermer</button></div><nav aria-label="Pages"><a href="index.html" style="--i:0"><em>Accueil</em></a><a href="boutique.html" style="--i:1" aria-current="page"><em>La collection</em><small>Tout voir</small></a><a href="culottes.html" style="--i:2"><em>Les Douces</em><small>Culottes</small></a><a href="ensembles.html" style="--i:3"><em>Les Accordées</em><small>Ensembles</small></a><a href="nuit.html" style="--i:4"><em>Les Nocturnes</em><small>Nuit</small></a><a href="tres-sexy.html" style="--i:5"><em>Les Interdites</em><small>Très sexy</small></a><a href="bas.html" style="--i:6"><em>Les Soyeuses</em><small>Bas et collants</small></a><a href="dressing.html" style="--i:7"><em>Le Dressing</em><small>Composer</small></a><a href="aide.html" style="--i:8"><em>Aide</em><small>Livraison, retours</small></a></nav><button class="menu-quiz" id="menuQuiz">Trouver ma Velga</button></div></dialog>
 <dialog id="account" aria-label="Mon compte"><div><div class="row"><h2>Mon compte</h2><button data-close>Fermer</button></div><p>Bientôt, tu pourras créer ton compte et te connecter ici pour suivre tes commandes.</p><p class="soon">La connexion n’est pas encore ouverte.</p></div></dialog>
 <script src="app.js?v=7"></script>
+<script type="module" src="fleur.js?v=1"></script>
 </body></html>
